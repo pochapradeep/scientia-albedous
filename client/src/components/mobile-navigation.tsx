@@ -1,13 +1,14 @@
-import { Home, Book, Trophy, Calendar, User } from "lucide-react";
+import { Home, Book, Trophy, Calendar, User, Info } from "lucide-react";
 
 interface MobileNavigationProps {
   activeSection: string;
-  onSectionChange: (section: 'profile' | 'learn' | 'events') => void;
+  onSectionChange: (section: 'profile' | 'about' | 'learn' | 'events') => void;
 }
 
 export default function MobileNavigation({ activeSection, onSectionChange }: MobileNavigationProps) {
   const navItems = [
     { icon: User, label: "Dashboard", id: "profile" as const },
+    { icon: Info, label: "About", id: "about" as const },
     { icon: Book, label: "Learn", id: "learn" as const },
     { icon: Calendar, label: "Events", id: "events" as const },
   ];

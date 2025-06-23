@@ -1,4 +1,4 @@
-import { Bell, Menu, Coins, User, BookOpen, Award, Calendar } from "lucide-react";
+import { Bell, Menu, Coins, User, BookOpen, Award, Calendar, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -10,12 +10,13 @@ interface HeaderProps {
     profileImage?: string;
   };
   activeSection?: string;
-  onSectionChange?: (section: 'profile' | 'learn' | 'events') => void;
+  onSectionChange?: (section: 'profile' | 'about' | 'learn' | 'events') => void;
 }
 
 export default function Header({ user, activeSection, onSectionChange }: HeaderProps) {
   const navigationItems = [
     { id: 'profile', label: 'Dashboard', icon: User },
+    { id: 'about', label: 'About Us', icon: Info },
     { id: 'learn', label: 'Learn', icon: BookOpen },
     { id: 'events', label: 'Events', icon: Calendar },
   ];
