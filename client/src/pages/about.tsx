@@ -63,8 +63,11 @@ export default function About() {
                     <Globe className="w-5 h-5 mr-2" />
                     The Challenge
                   </h3>
+                  <p className="text-slate-700 mb-3">
+                    India faces a critical moment in its energy future. With climate change accelerating and our nation's energy demands soaring, we urgently need a new generation of sustainability leaders who understand clean technology.
+                  </p>
                   <p className="text-slate-700">
-                    India faces a critical moment in its energy future. With climate change accelerating and our nation's energy demands soaring, we urgently need a new generation of sustainability leaders.
+                    As the world's third-largest energy consumer, India must transition rapidly to sustainable energy sources while meeting the growing needs of 1.4 billion people. This transformation requires young minds equipped with cutting-edge renewable energy knowledge.
                   </p>
                 </div>
                 
@@ -73,8 +76,11 @@ export default function About() {
                     <Zap className="w-5 h-5 mr-2" />
                     The Solution
                   </h3>
+                  <p className="text-slate-700 mb-3">
+                    SCIENTIA was born from this challenge – combining cutting-edge education with India's most promising renewable technology: <strong>Green Hydrogen</strong>. India has announced ambitious plans to become a global green hydrogen hub, creating millions of jobs and positioning our nation as a clean energy superpower.
+                  </p>
                   <p className="text-slate-700">
-                    <strong>Green Hydrogen</strong> – India's most promising renewable technology. Our nation plans to become a global green hydrogen hub, creating millions of jobs.
+                    Through competitive learning, interactive challenges, and real-world industry partnerships, we're empowering high school students to master renewable energy technologies and become the sustainability leaders India needs.
                   </p>
                 </div>
               </div>
