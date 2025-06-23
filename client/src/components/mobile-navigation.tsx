@@ -7,7 +7,7 @@ interface MobileNavigationProps {
 
 export default function MobileNavigation({ activeSection, onSectionChange }: MobileNavigationProps) {
   const navItems = [
-    { icon: User, label: "Profile", id: "profile" as const },
+    { icon: User, label: "Dashboard", id: "profile" as const },
     { icon: Book, label: "Learn", id: "learn" as const },
     { icon: Trophy, label: "Achievements", id: "achievements" as const, hasNotification: true },
     { icon: Calendar, label: "Events", id: "events" as const },

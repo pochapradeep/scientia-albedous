@@ -40,7 +40,7 @@ export default function Dashboard() {
   }
 
   const navigationItems = [
-    { id: 'profile', label: 'Your Profile', icon: User },
+    { id: 'profile', label: 'Dashboard', icon: User },
     { id: 'learn', label: 'Learn', icon: BookOpen },
     { id: 'achievements', label: 'Achievements', icon: Award },
     { id: 'events', label: 'Events', icon: Calendar },
