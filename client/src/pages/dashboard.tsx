@@ -9,15 +9,16 @@ import UpcomingEvents from "@/components/upcoming-events";
 import UpcomingEventCard from "@/components/upcoming-event-card";
 import SchoolLeaderboard from "@/components/school-leaderboard";
 import About from "@/pages/about";
+import Community from "@/pages/community";
 import MobileNavigation from "@/components/mobile-navigation";
 import { Button } from "@/components/ui/button";
-import { User, BookOpen, Award, Calendar, Info } from "lucide-react";
+import { User, BookOpen, Award, Calendar, Info, Users } from "lucide-react";
 import { DashboardData } from "@/lib/types";
 
 export default function Dashboard() {
   // Mock user ID for demo - in real app this would come from auth
   const userId = 2;
-  const [activeSection, setActiveSection] = useState<'profile' | 'about' | 'learn' | 'events'>('profile');
+  const [activeSection, setActiveSection] = useState<'profile' | 'learn' | 'community' | 'events' | 'about'>('profile');
 
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: [`/api/user/${userId}/dashboard`],
@@ -44,9 +45,10 @@ export default function Dashboard() {
 
   const navigationItems = [
     { id: 'profile', label: 'Dashboard', icon: User },
-    { id: 'about', label: 'About Us', icon: Info },
     { id: 'learn', label: 'Learn', icon: BookOpen },
+    { id: 'community', label: 'Community', icon: Users },
     { id: 'events', label: 'Events', icon: Calendar },
+    { id: 'about', label: 'About Us', icon: Info },
   ];
 
   const renderSection = () => {
@@ -97,12 +99,14 @@ export default function Dashboard() {
             </section>
           </div>
         );
-      case 'about':
-        return <About />;
       case 'learn':
         return <LearningModules />;
+      case 'community':
+        return <Community />;
       case 'events':
         return <UpcomingEvents />;
+      case 'about':
+        return <About />;
       default:
         return null;
     }

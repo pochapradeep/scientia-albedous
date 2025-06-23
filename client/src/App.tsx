@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/dashboard";
 import About from "@/pages/about";
+import Community from "@/pages/community";
 import ModuleDetail from "@/pages/module-detail";
 import NotFound from "@/pages/not-found";
 
@@ -13,6 +14,8 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/community" component={Community} />
+      <Route path="/about" component={About} />
       <Route path="/module/:id" component={ModuleDetail} />
       <Route component={NotFound} />
     </Switch>
