@@ -52,10 +52,10 @@ export default function About() {
       {/* About Section */}
       <section className="py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
-          <Card className="mb-12">
+          <Card className="mb-12 bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold text-slate-900 mb-6 text-center">Our Mission</h2>
-              <div className="prose prose-lg mx-auto text-slate-700">
+              <h2 className="text-2xl font-bold text-green-800 mb-6 text-center">Our Mission</h2>
+              <div className="prose prose-lg mx-auto text-slate-800">
                 <p className="text-lg leading-relaxed">
                   India faces a critical moment in its energy future. With climate change accelerating and our nation's energy demands soaring, we urgently need a new generation of sustainability leaders who understand clean technology. 
                 </p>
