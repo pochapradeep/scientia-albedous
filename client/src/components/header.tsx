@@ -10,14 +10,13 @@ interface HeaderProps {
     profileImage?: string;
   };
   activeSection?: string;
-  onSectionChange?: (section: 'profile' | 'learn' | 'achievements' | 'events') => void;
+  onSectionChange?: (section: 'profile' | 'learn' | 'events') => void;
 }
 
 export default function Header({ user, activeSection, onSectionChange }: HeaderProps) {
   const navigationItems = [
     { id: 'profile', label: 'Dashboard', icon: User },
     { id: 'learn', label: 'Learn', icon: BookOpen },
-    { id: 'achievements', label: 'Achievements', icon: Award },
     { id: 'events', label: 'Events', icon: Calendar },
   ];
   return (

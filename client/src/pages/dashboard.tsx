@@ -14,7 +14,7 @@ import { DashboardData } from "@/lib/types";
 export default function Dashboard() {
   // Mock user ID for demo - in real app this would come from auth
   const userId = 2;
-  const [activeSection, setActiveSection] = useState<'profile' | 'learn' | 'achievements' | 'events'>('profile');
+  const [activeSection, setActiveSection] = useState<'profile' | 'learn' | 'events'>('profile');
 
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: [`/api/user/${userId}/dashboard`],
@@ -42,7 +42,6 @@ export default function Dashboard() {
   const navigationItems = [
     { id: 'profile', label: 'Dashboard', icon: User },
     { id: 'learn', label: 'Learn', icon: BookOpen },
-    { id: 'achievements', label: 'Achievements', icon: Award },
     { id: 'events', label: 'Events', icon: Calendar },
   ];
 
@@ -60,12 +59,11 @@ export default function Dashboard() {
               currentModule={dashboardData.currentModule}
               dailyChallenge={dashboardData.dailyChallenge}
             />
+            <Achievements />
           </div>
         );
       case 'learn':
         return <LearningModules />;
-      case 'achievements':
-        return <Achievements />;
       case 'events':
         return <UpcomingEvents />;
       default:
