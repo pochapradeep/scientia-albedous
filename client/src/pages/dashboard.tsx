@@ -65,6 +65,7 @@ export default function Dashboard() {
             <QuickActions 
               currentModule={dashboardData.currentModule}
               dailyChallenge={dashboardData.dailyChallenge}
+              onNavigateToLearn={() => setActiveSection('learn')}
             />
             <Achievements />
             

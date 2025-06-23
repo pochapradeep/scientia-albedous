@@ -2,6 +2,7 @@ import { Play, Trophy, Clock, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { useLocation } from "wouter";
 
 interface QuickActionsProps {
   currentModule?: {
@@ -16,9 +17,27 @@ interface QuickActionsProps {
     points: number;
     estimatedTime: number;
   };
+  onNavigateToLearn?: () => void;
 }
 
-export default function QuickActions({ currentModule, dailyChallenge }: QuickActionsProps) {
+export default function QuickActions({ currentModule, dailyChallenge, onNavigateToLearn }: QuickActionsProps) {
+  const [, setLocation] = useLocation();
+
+  const handleContinueModule = () => {
+    if (currentModule) {
+      setLocation(`/module/${currentModule.id}`);
+    } else {
+      // If no current module, go to learn page to select one
+      onNavigateToLearn?.();
+    }
+  };
+
+  const handleStartChallenge = () => {
+    if (dailyChallenge) {
+      // For now, navigate to learn page - could be enhanced to go to specific challenge
+      onNavigateToLearn?.();
+    }
+  };
   return (
     <section className="py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -52,7 +71,10 @@ export default function QuickActions({ currentModule, dailyChallenge }: QuickAct
                   ></div>
                 </div>
               </div>
-              <Button className="bg-white text-primary font-semibold hover:bg-slate-100 w-full">
+              <Button 
+                className="bg-white text-primary font-semibold hover:bg-slate-100 w-full"
+                onClick={handleContinueModule}
+              >
                 Continue Module
               </Button>
             </div>
@@ -91,7 +113,10 @@ export default function QuickActions({ currentModule, dailyChallenge }: QuickAct
                 </div>
               </div>
               
-              <Button className="bg-secondary text-white hover:bg-secondary/90 w-full">
+              <Button 
+                className="bg-secondary text-white hover:bg-secondary/90 w-full"
+                onClick={handleStartChallenge}
+              >
                 Start Challenge
               </Button>
             </CardContent>
