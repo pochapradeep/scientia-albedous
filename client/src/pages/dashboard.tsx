@@ -8,6 +8,7 @@ import Achievements from "@/components/achievements";
 import UpcomingEvents from "@/components/upcoming-events";
 import UpcomingEventCard from "@/components/upcoming-event-card";
 import SchoolLeaderboard from "@/components/school-leaderboard";
+import UserCommunities from "@/components/user-communities";
 import About from "@/pages/about";
 import Community from "@/pages/community";
 import MobileNavigation from "@/components/mobile-navigation";
@@ -97,6 +98,9 @@ export default function Dashboard() {
                 <SchoolLeaderboard currentUser={dashboardData.user} />
               </div>
             </section>
+
+            {/* User Communities Section */}
+            <UserCommunities />
           </div>
         );
       case 'learn':
