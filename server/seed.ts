@@ -93,7 +93,7 @@ export async function seedDatabase() {
         ]
       },
       {
-        title: "Electrolysers Technology",
+        title: "Electrolyser Technology",
         description: "Deep dive into electrolyser design, operation, and manufacturing for green hydrogen production.",
         category: "Electrolysers",
         difficulty: "Advanced",

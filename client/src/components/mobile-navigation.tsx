@@ -1,12 +1,16 @@
-import { Home, Book, Trophy, Users, User } from "lucide-react";
+import { Home, Book, Trophy, Calendar, User } from "lucide-react";
 
-export default function MobileNavigation() {
+interface MobileNavigationProps {
+  activeSection: string;
+  onSectionChange: (section: 'profile' | 'learn' | 'achievements' | 'events') => void;
+}
+
+export default function MobileNavigation({ activeSection, onSectionChange }: MobileNavigationProps) {
   const navItems = [
-    { icon: Home, label: "Home", href: "/", active: true },
-    { icon: Book, label: "Learn", href: "/learn" },
-    { icon: Trophy, label: "Compete", href: "/compete", hasNotification: true },
-    { icon: Users, label: "Community", href: "/community" },
-    { icon: User, label: "Profile", href: "/profile" },
+    { icon: User, label: "Profile", id: "profile" as const },
+    { icon: Book, label: "Learn", id: "learn" as const },
+    { icon: Trophy, label: "Achievements", id: "achievements" as const, hasNotification: true },
+    { icon: Calendar, label: "Events", id: "events" as const },
   ];
 
   return (
@@ -14,26 +18,27 @@ export default function MobileNavigation() {
       <div className="flex items-center justify-around py-2">
         {navItems.map((item) => {
           const IconComponent = item.icon;
+          const isActive = activeSection === item.id;
           
           return (
-            <a 
+            <button 
               key={item.label}
-              href={item.href}
+              onClick={() => onSectionChange(item.id)}
               className={`flex flex-col items-center py-2 px-3 relative ${
-                item.active 
+                isActive 
                   ? 'text-primary' 
                   : 'text-slate-500 hover:text-slate-700'
               }`}
             >
               <IconComponent className="w-5 h-5 mb-1" />
-              <span className={`text-xs ${item.active ? 'font-medium' : ''}`}>
+              <span className={`text-xs ${isActive ? 'font-medium' : ''}`}>
                 {item.label}
               </span>
               
               {item.hasNotification && (
                 <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></div>
               )}
-            </a>
+            </button>
           );
         })}
       </div>
