@@ -6,6 +6,8 @@ import QuickActions from "@/components/quick-actions";
 import LearningModules from "@/components/learning-modules";
 import Achievements from "@/components/achievements";
 import UpcomingEvents from "@/components/upcoming-events";
+import UpcomingEventCard from "@/components/upcoming-event-card";
+import SchoolLeaderboard from "@/components/school-leaderboard";
 import MobileNavigation from "@/components/mobile-navigation";
 import { Button } from "@/components/ui/button";
 import { User, BookOpen, Award, Calendar } from "lucide-react";
@@ -60,6 +62,37 @@ export default function Dashboard() {
               dailyChallenge={dashboardData.dailyChallenge}
             />
             <Achievements />
+            
+            {/* Upcoming Event Section */}
+            <section className="py-8 bg-slate-50">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 className="text-2xl font-bold text-slate-900 mb-6">Upcoming Event</h2>
+                <UpcomingEventCard 
+                  event={{
+                    id: 1,
+                    title: "Regional Renewable Energy Innovation Challenge",
+                    description: "Design and present a renewable energy solution for rural communities. Top teams advance to state competition.",
+                    startDate: "2025-06-28T09:00:00Z",
+                    location: "DPS Vizag Innovation Lab",
+                    maxParticipants: 50,
+                    currentParticipants: 32,
+                    isRegistered: false
+                  }}
+                  onRegister={(eventId) => {
+                    console.log(`Registering for event ${eventId}`);
+                    // Handle registration logic
+                  }}
+                />
+              </div>
+            </section>
+
+            {/* School Leaderboard Section */}
+            <section className="py-8 bg-white">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 className="text-2xl font-bold text-slate-900 mb-6">School Rankings</h2>
+                <SchoolLeaderboard currentUser={dashboardData.user} />
+              </div>
+            </section>
           </div>
         );
       case 'learn':
