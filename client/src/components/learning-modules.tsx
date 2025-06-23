@@ -137,6 +137,7 @@ export default function LearningModules() {
                   ? 'border-2 border-primary/20' 
                   : 'border-2 border-transparent hover:border-primary/20'
               } ${module.isLocked ? 'opacity-75' : ''}`}
+              onClick={() => !module.isLocked && (window.location.href = `/module/${module.id}`)}
             >
               <CardContent className="p-6">
                 <div className="relative">

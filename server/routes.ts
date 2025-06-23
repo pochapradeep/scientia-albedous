@@ -172,6 +172,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Module lesson routes
+  app.get("/api/modules/:moduleId/lessons", async (req, res) => {
+    try {
+      const moduleId = parseInt(req.params.moduleId);
+      const lessons = await storage.getModuleLessons(moduleId);
+      res.json(lessons);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch lessons" });
+    }
+  });
+
+  app.get("/api/lessons/:lessonId/questions", async (req, res) => {
+    try {
+      const lessonId = parseInt(req.params.lessonId);
+      const questions = await storage.getLessonQuestions(lessonId);
+      res.json(questions);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch questions" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

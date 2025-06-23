@@ -1,4 +1,4 @@
-import { users, modules, userProgress, badges, userBadges, challenges, userChallenges, events, eventRegistrations, type User, type InsertUser, type Module, type InsertModule, type UserProgress, type InsertUserProgress, type Badge, type UserBadge, type Challenge, type UserChallenge, type Event, type EventRegistration } from "@shared/schema";
+import { users, modules, userProgress, badges, userBadges, challenges, userChallenges, events, eventRegistrations, lessons, questions, type User, type InsertUser, type Module, type InsertModule, type UserProgress, type InsertUserProgress, type Badge, type UserBadge, type Challenge, type UserChallenge, type Event, type EventRegistration, type Lesson, type Question } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sql } from "drizzle-orm";
 import { DashboardData, LeaderboardEntry, ModuleWithProgress, Achievement, UpcomingEvent } from "@/lib/types";
@@ -11,6 +11,8 @@ export interface IStorage {
   getUserDashboard(userId: number): Promise<DashboardData>;
   getModules(): Promise<ModuleWithProgress[]>;
   getModule(id: number): Promise<Module | undefined>;
+  getModuleLessons(moduleId: number): Promise<Lesson[]>;
+  getLessonQuestions(lessonId: number): Promise<Question[]>;
   getUserProgress(userId: number): Promise<UserProgress[]>;
   updateProgress(progressData: InsertUserProgress): Promise<UserProgress>;
   getUserBadges(userId: number): Promise<Achievement[]>;
@@ -253,6 +255,22 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return registration;
+  }
+
+  async getModuleLessons(moduleId: number): Promise<Lesson[]> {
+    return await db
+      .select()
+      .from(lessons)
+      .where(eq(lessons.moduleId, moduleId))
+      .orderBy(lessons.order);
+  }
+
+  async getLessonQuestions(lessonId: number): Promise<Question[]> {
+    return await db
+      .select()
+      .from(questions)
+      .where(eq(questions.lessonId, lessonId))
+      .orderBy(questions.order);
   }
 }
 

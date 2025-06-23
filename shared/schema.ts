@@ -30,7 +30,35 @@ export const modules = pgTable("modules", {
   imageUrl: text("image_url"),
   isLocked: boolean("is_locked").notNull().default(false),
   prerequisiteModuleId: integer("prerequisite_module_id"),
-  content: jsonb("content"), // stores lessons, quizzes, etc.
+  content: jsonb("content"), // stores lessons, case studies, experiments, diagrams
+  learningObjectives: text("learning_objectives").array(),
+  realWorldApplications: text("real_world_applications").array(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const lessons = pgTable("lessons", {
+  id: serial("id").primaryKey(),
+  moduleId: integer("module_id").notNull(),
+  title: text("title").notNull(),
+  type: text("type").notNull(), // "theory", "case_study", "experiment", "diagram", "simulation"
+  content: jsonb("content").notNull(), // lesson content with interactive elements
+  order: integer("order").notNull(),
+  estimatedTime: integer("estimated_time").notNull(), // in minutes
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const questions = pgTable("questions", {
+  id: serial("id").primaryKey(),
+  lessonId: integer("lesson_id").notNull(),
+  type: text("type").notNull(), // "multiple_choice", "drag_drop", "diagram_label", "case_analysis", "calculation"
+  question: text("question").notNull(),
+  options: jsonb("options"), // for multiple choice questions
+  correctAnswer: text("correct_answer").notNull(),
+  explanation: text("explanation").notNull(),
+  diagram: text("diagram_url"), // URL to diagram image
+  caseStudyData: jsonb("case_study_data"), // additional data for case studies
+  points: integer("points").notNull().default(10),
+  order: integer("order").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -120,9 +148,25 @@ export const usersRelations = relations(users, ({ many }) => ({
 
 export const modulesRelations = relations(modules, ({ many, one }) => ({
   progress: many(userProgress),
+  lessons: many(lessons),
   prerequisiteModule: one(modules, {
     fields: [modules.prerequisiteModuleId],
     references: [modules.id],
+  }),
+}));
+
+export const lessonsRelations = relations(lessons, ({ one, many }) => ({
+  module: one(modules, {
+    fields: [lessons.moduleId],
+    references: [modules.id],
+  }),
+  questions: many(questions),
+}));
+
+export const questionsRelations = relations(questions, ({ one }) => ({
+  lesson: one(lessons, {
+    fields: [questions.lessonId],
+    references: [lessons.id],
   }),
 }));
 
@@ -193,6 +237,16 @@ export const insertModuleSchema = createInsertSchema(modules).omit({
   createdAt: true,
 });
 
+export const insertLessonSchema = createInsertSchema(lessons).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertQuestionSchema = createInsertSchema(questions).omit({
+  id: true,
+  createdAt: true,
+});
+
 export const insertUserProgressSchema = createInsertSchema(userProgress).omit({
   id: true,
   lastAccessedAt: true,
@@ -244,3 +298,7 @@ export type Event = typeof events.$inferSelect;
 export type InsertEvent = z.infer<typeof insertEventSchema>;
 export type EventRegistration = typeof eventRegistrations.$inferSelect;
 export type InsertEventRegistration = z.infer<typeof insertEventRegistrationSchema>;
+export type Lesson = typeof lessons.$inferSelect;
+export type InsertLesson = z.infer<typeof insertLessonSchema>;
+export type Question = typeof questions.$inferSelect;
+export type InsertQuestion = z.infer<typeof insertQuestionSchema>;
