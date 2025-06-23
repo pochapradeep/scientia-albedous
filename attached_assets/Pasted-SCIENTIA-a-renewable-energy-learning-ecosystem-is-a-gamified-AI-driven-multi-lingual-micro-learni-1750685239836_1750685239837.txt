@@ -1,0 +1,80 @@
+SCIENTIA, a renewable energy learning ecosystem is a gamified, AI-driven, multi-lingual micro-learning platform that inspires, educates, and connects high school students to sustainability and green hydrogen careers. Designed with users at its core, it integrates seamlessly with CBSE, ICSE, and State Board curricula, adapting to individual learning paces and regional languages. Our ecosystem offers immersive workshops, internships, and a National Renewable Energy Olympiad, ensuring every stakeholder—students, teachers, administrators, parents, and industry—thrives. 
+The product engages the user at each touch point of the journey to create a positive, inclusive, empathetic experience enabling the user to accomplish the desired goal.
+Student Persona: Priya
+Profile: Priya is a 16-year-old 10th-grade student at a CBSE school in a semi-urban town in Gujarat, India. She’s curious about science, worried about effects of climate change, and dreams of a career that could help her make an impact but is unsure about opportunities in renewable energy. She speaks Hindi and English and has access to a smartphone but limited internet in her area.
+Journey Overview
+The Renewable Energy Learning Ecosystem transforms Priya’s curiosity into a pathway to a sustainable career through a gamified, AI-driven, multi-lingual platform integrated with her school curriculum. From discovery to certification and real-world opportunities, Priya’s journey is engaging, inclusive, and future-focused, preparing her for India’s 2.6 million renewable energy jobs by 2030.
+Stage 1: Discovery – Sparking Curiosity
+Touchpoint:
+Priya hears about the ecosystem through a school assembly where her science teacher introduces the platform, highlighting its gamified learning and the National Renewable Energy Olympiad.
+A vibrant poster with solar panels and wind turbines catches her eye on Instagram
+She sees a short video featuring a young solar engineer from Gujarat on YouTube influencer channel.
+Product capabilities:
+Engaging Outreach: The platform is promoted via school campaigns, social media (Instagram, YouTube), and influencer videos showcasing renewable energy careers. Hashtags like #GreenFutureIndia trend locally, piquing Priya’s interest.
+Accessible Design: The mobile-first app, with offline mode for low-bandwidth areas like Priya’s town, ensures she can explore it on her smartphone.
+Priya’s Experience:
+Excited by the idea of “playing to learn,” Priya downloads the app using her school’s Wi-Fi. The colourful interface, featuring green energy motifs, feels like a game she already loves. She signs up with her school ID, selecting Hindi as her language.
+Stage 2: Onboarding – Personalized Welcome
+Touchpoint:
+Priya logs into the app and completes a short quiz to assess her interests (e.g., solar energy, climate solutions) and learning style. She also enters basic details about her grade, curriculum and interests
+The AI recommends a starter module on “Solar Power Basics.”
+Capabilities and Services:
+AI-Driven Personalization: Adaptive algorithms tailor content to Priya’s pace, interests, and performance, offering 5–10 minute micro-learning modules in Hindi or English.
+Multilingual Support: Content in regional languages (e.g., Hindi, Gujarati) ensures accessibility for diverse students.
+Curriculum Integration: Modules align with CBSE science topics (e.g., energy sources), making learning relevant to Priya’s studies.
+Priya’s Experience:
+The app welcomes her with a badge, “Eco Explorer,” and suggests a fun quiz on solar panels. She loves the interactive visuals and earns 50 points for completing her first module, feeling motivated to continue.
+Stage 3: Learning – Gamified Exploration
+Touchpoint:
+Priya spends 15 minutes daily on the app, completing modules on solar, wind, green hydrogen, and smart grids. She joins her school’s “Green Innovators Club” to discuss projects with peers. Priya has been exploring graduation university options and career opportunities in green hydrogen. 
+Capabilities and Services:
+Gamified Learning: Interactive quizzes, simulations (e.g., designing a mini solar grid), and challenges keep Priya engaged.
+Sensing Priya’s interest in green hydrogen, the app provides her advanced courses in the green hydrogen technology and supply chain
+Leaderboards show her ranking among classmates, and badges (e.g., “Hydrogen Hero”) reward progress.
+Industry-Aligned Content: Modules reflect global research and India’s renewable energy goals, with virtual tours of solar farms and case studies on green hydrogen projects.
+AI integration with KM hubs of leading research journals, academia and industry success stories and case studies ensures that the learning is not only up to date and relevant but curated for the student’s level.
+Integration with college search & admission portals helps Priya research the colleges for higher education and understand their admission criteria.
+Teacher Facilitation: Priya’s teacher integrates platform activities into class, assigning group projects on renewable energy applications.
+Priya’s Experience:
+Priya completes a module on green hydrogen, fascinated by its role in India’s National Green Hydrogen Mission. She earns 200 points for a simulation where she powers a virtual village with renewables. Her teacher praises her progress, boosting her confidence.
+Priya has shortlisted 3 universities that offer a technology graduation in renewable energy with concentration in green hydrogen. She has curated a list of skills and internships that will help her with admission and a scholarship
+ 
+Stage 4: Competition – National Renewable Energy Olympiad
+Touchpoint:
+·       Priya registers for the National Renewable Energy Olympiad through the app, competing at the district level. She prepares using practice quizzes and study guides provided by the platform.
+Capabilities and Services:
+·       Olympiad Platform: A dedicated system supports registration, assessments, and results for 5,000 participants in Year 1, scaling to 200,000 by 2030. Questions cover solar, wind, and AI in energy systems.
+·       Awards and Recognition: Top performers win scholarships, gadgets, or international internships, with results shared on the app and social media.
+Priya’s Experience:
+·       Priya excels in the district round, answering questions on smart grids. She advances to the state level, earning a “Rising Star” badge and a certificate. Her school celebrates her achievement, and her parents share her success on WhatsApp.
+Stage 5: Skill Building – Workshops and Certifications
+Touchpoint:
+Priya enrolls in a summer lab on green hydrogen, hosted by a local university partnered with the ecosystem. She earns a “Certified Solar Innovator” credential after completing advanced modules.
+Capabilities and Services:
+Immersive Workshops: Curated summer labs (100 participants in Year 1) offer hands-on learning with industry experts, covering topics like battery storage and renewable integration.
+Academy Certifications: Digital credentials validate skills, enhancing employability for renewable energy careers.
+Community Engagement: Online forums and school clubs connect Priya with peers and mentors, fostering collaboration.
+Priya’s Experience:
+·       At the summer lab, Priya builds a model solar-wind hybrid system, guided by an engineer from Tata Power. She earns her certification, proudly sharing it on LinkedIn. The forum connects her with other students, inspiring a group project on rural electrification.
+Stage 6: Career Connection – Internships and Beyond
+Touchpoint:
+·       Priya applies for an internship through the platform, securing a spot with a renewable energy startup. She continues using the app in 11th grade to explore advanced topics like AI in smart grids.
+Capabilities and Services:
+·       Internship Opportunities: The platform facilitates 50 internships in Year 1, scaling to 1,000 by 2030, with partners like Adani Green and IITs.
+·       Career Pathways: Virtual mentorship and career guides highlight roles (e.g., solar engineer, data analyst), with 60% of participants pursuing renewable energy careers by 2030.
+·       Scalable Learning: Advanced modules prepare Priya for higher education or vocational training in renewables.
+Priya’s Experience:
+·       During her internship, Priya learns about solar panel installation, gaining practical skills. She decides to pursue engineering with a focus on green hydrogen, inspired by her mentor’s advice. The platform’s career guide helps her plan for IIT entrance exams.
+Stage 7: Impact and Reflection
+Touchpoint:
+·       Priya reflects on her journey at a school event, where she’s recognized as a “Green Ambassador.” Her success story is featured in a platform video, inspiring younger students.
+Capabilities and Services:
+·       Recognition and Community: The platform celebrates achievements through awards, social media features, and school events, building a community of green innovators.
+·       Data-Driven Feedback: Analytics track Priya’s progress (70% module completion, Olympiad ranking), shared with her and her parents for motivation.
+Priya’s Experience:
+·       Priya feels empowered, knowing her skills contribute to India’s 2030 renewable energy goals. She mentors younger students in her Green Innovators Club, paying it forward.
+Key accomplishments for Priya
+Engagement: Completes 20+ modules, earning 1,000 points and 5 badges, staying motivated through gamification.
+Skills: Gains expertise in renewable energy technologies, validated by certifications and hands-on experience.
+Opportunities: Secures an internship and a pathway to a high-demand career
+Inclusivity: As a semi-urban student, Priya benefits from offline access and Hindi content, ensuring equitable learning.
