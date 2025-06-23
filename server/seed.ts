@@ -91,6 +91,30 @@ export async function seedDatabase() {
           "Industrial hydrogen for steel production",
           "Hydrogen export opportunities from India"
         ]
+      },
+      {
+        title: "Electrolysers Technology",
+        description: "Deep dive into electrolyser design, operation, and manufacturing for green hydrogen production.",
+        category: "Electrolysers",
+        difficulty: "Advanced",
+        estimatedTime: 75,
+        points: 350,
+        imageUrl: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=200&fit=crop",
+        isLocked: false,
+        learningObjectives: [
+          "Master electrolyser fundamentals and thermodynamics",
+          "Compare Alkali vs PEM electrolyser technologies",
+          "Analyze industrial-scale electrolyser manufacturing",
+          "Evaluate electrolyser efficiency and performance metrics",
+          "Design electrolyser systems for specific applications"
+        ],
+        realWorldApplications: [
+          "Siemens Silyzer PEM electrolysers in Germany",
+          "thyssenkrupp Nucera's alkaline electrolysers for NEOM project",
+          "Industrial electrolyser plants by Nel Hydrogen",
+          "Green hydrogen production facilities in Gujarat and Rajasthan",
+          "Offshore wind-to-hydrogen projects"
+        ]
       }
     ];
 
@@ -373,8 +397,316 @@ export async function seedDatabase() {
       }
     ];
 
+    const electrolyserLessons = [
+      {
+        moduleId: insertedModules[3].id,
+        title: "Electrolyser Fundamentals & Thermodynamics",
+        type: "theory",
+        content: {
+          sections: [
+            {
+              title: "Electrochemical Principles",
+              content: "Electrolysis uses electrical energy to drive non-spontaneous chemical reactions. The process splits water (H₂O) into hydrogen (H₂) and oxygen (O₂) through electrochemical decomposition.",
+              equations: [
+                "Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻ (Alkaline)",
+                "Anode: 2OH⁻ → H₂O + ½O₂ + 2e⁻ (Alkaline)",
+                "Overall: H₂O → H₂ + ½O₂"
+              ],
+              diagrams: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop"]
+            },
+            {
+              title: "Thermodynamic Requirements",
+              content: "Theoretical minimum energy: 1.23 V per cell. Practical systems require 1.8-2.2 V due to overpotentials and resistances.",
+              keyMetrics: {
+                "Theoretical voltage": "1.23 V",
+                "Practical voltage": "1.8-2.2 V",
+                "Energy consumption": "50-55 kWh/kg H₂ (best systems)",
+                "Operating temperature": "60-80°C (PEM), 70-90°C (Alkaline)"
+              }
+            }
+          ]
+        },
+        order: 1,
+        estimatedTime: 20
+      },
+      {
+        moduleId: insertedModules[3].id,
+        title: "Alkaline vs PEM Electrolyser Comparison",
+        type: "diagram",
+        content: {
+          mainDiagram: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&h=400&fit=crop",
+          comparisonMatrix: {
+            "Technology": {
+              "Alkaline": "KOH electrolyte, porous separator",
+              "PEM": "Solid polymer membrane, pure water"
+            },
+            "Efficiency": {
+              "Alkaline": "60-70% (HHV)",
+              "PEM": "65-75% (HHV)"
+            },
+            "Current Density": {
+              "Alkaline": "200-400 mA/cm²",
+              "PEM": "1000-2000 mA/cm²"
+            },
+            "Response Time": {
+              "Alkaline": "Minutes to hours",
+              "PEM": "Seconds to minutes"
+            },
+            "Operating Pressure": {
+              "Alkaline": "1-30 bar",
+              "PEM": "1-80 bar"
+            },
+            "Capital Cost": {
+              "Alkaline": "Lower (€800-1500/kW)",
+              "PEM": "Higher (€1400-2800/kW)"
+            },
+            "Maturity": {
+              "Alkaline": "Mature, >100 years",
+              "PEM": "Developing, ~30 years"
+            }
+          },
+          detailedComponents: {
+            "Alkaline Electrolyser": [
+              { name: "Cathode", material: "Nickel-based", function: "Hydrogen evolution reaction" },
+              { name: "Anode", material: "Nickel-cobalt oxide", function: "Oxygen evolution reaction" },
+              { name: "Separator", material: "Zirfon/Asbestos-free", function: "Ion transport, gas separation" },
+              { name: "Electrolyte", material: "20-30% KOH solution", function: "Ion conduction" }
+            ],
+            "PEM Electrolyser": [
+              { name: "Cathode", material: "Platinum on carbon", function: "Hydrogen evolution reaction" },
+              { name: "Anode", material: "Iridium oxide", function: "Oxygen evolution reaction" },
+              { name: "Membrane", material: "Nafion (PFSA)", function: "Proton conduction, gas separation" },
+              { name: "Electrolyte", material: "Pure water", function: "Proton source" }
+            ]
+          }
+        },
+        order: 2,
+        estimatedTime: 25
+      },
+      {
+        moduleId: insertedModules[3].id,
+        title: "Case Study: Siemens Silyzer Technology",
+        type: "case_study",
+        content: {
+          scenario: "Analyze Siemens' PEM electrolyser technology and its deployment in industrial projects",
+          background: "Siemens Energy's Silyzer series represents advanced PEM technology with high efficiency and rapid response capabilities for renewable energy integration.",
+          companyProfile: {
+            name: "Siemens Energy",
+            technology: "PEM Electrolysis",
+            product_line: "Silyzer 200, Silyzer 300",
+            market_position: "Leading PEM technology provider"
+          },
+          projectData: {
+            "Silyzer 300": {
+              capacity: "Up to 17.5 MW per module",
+              efficiency: "75% (HHV)",
+              current_density: "2000 mA/cm²",
+              operating_pressure: "Up to 35 bar",
+              response_time: "<1 second",
+              hydrogen_purity: "99.999%"
+            },
+            "Reference Projects": {
+              "Fukushima Project (Japan)": {
+                capacity: "10 MW",
+                application: "Renewable energy storage",
+                hydrogen_production: "200 Nm³/h"
+              },
+              "H2Future (Austria)": {
+                capacity: "6 MW",
+                application: "Industrial hydrogen for steel",
+                partner: "voestalpine"
+              }
+            }
+          },
+          advantages: [
+            "Excellent part-load efficiency",
+            "Fast response to renewable energy fluctuations",
+            "High hydrogen purity without purification",
+            "Compact design with high power density",
+            "Proven reliability in industrial applications"
+          ],
+          challenges: [
+            "High capital costs due to precious metal catalysts",
+            "Limited stack lifetime (60,000-80,000 hours)",
+            "Membrane degradation over time",
+            "Complex balance of plant requirements"
+          ],
+          technicalInnovations: [
+            "Advanced membrane electrode assembly (MEA)",
+            "Optimized bipolar plate design",
+            "Integrated power electronics",
+            "Smart control systems for grid integration"
+          ]
+        },
+        order: 3,
+        estimatedTime: 20
+      },
+      {
+        moduleId: insertedModules[3].id,
+        title: "Case Study: thyssenkrupp Nucera Alkaline Technology",
+        type: "case_study",
+        content: {
+          scenario: "Examine thyssenkrupp Nucera's industrial-scale alkaline electrolyser technology and major projects",
+          background: "thyssenkrupp Nucera (formerly thyssenkrupp Electrolysis) is a global leader in alkaline water electrolysis with over 600 projects worldwide.",
+          companyProfile: {
+            name: "thyssenkrupp Nucera",
+            technology: "Advanced Alkaline Electrolysis",
+            experience: "Over 60 years in electrolysis",
+            market_share: "Leading position in alkaline technology"
+          },
+          projectData: {
+            "NEOM Green Hydrogen Project": {
+              location: "Saudi Arabia",
+              capacity: "2.2 GW electrolyser capacity",
+              hydrogen_production: "600 tonnes/day",
+              status: "Under construction",
+              completion: "2026",
+              significance: "World's largest green hydrogen project"
+            },
+            "Air Products Louisiana": {
+              location: "USA",
+              capacity: "750 MW electrolyser",
+              application: "Industrial hydrogen production",
+              investment: "$4.5 billion"
+            },
+            "Reliance Industries": {
+              location: "India",
+              capacity: "Multiple GW-scale projects planned",
+              application: "Green hydrogen for petrochemicals"
+            }
+          },
+          technologyFeatures: {
+            "Advanced Alkaline Technology": {
+              efficiency: "Up to 70% (HHV)",
+              current_density: "Up to 400 mA/cm²",
+              operating_pressure: "Up to 30 bar",
+              stack_lifetime: ">90,000 hours",
+              cell_area: "Up to 4 m²"
+            },
+            "Scalability": {
+              single_stack_power: "Up to 20 MW",
+              hydrogen_production: "Up to 4,000 Nm³/h per stack",
+              modular_design: "Multiple stacks in parallel"
+            }
+          },
+          manufacturingCapabilities: [
+            "Gigawatt-scale production facilities",
+            "Automated stack assembly",
+            "In-house electrode production",
+            "Advanced quality control systems",
+            "Global service network"
+          ],
+          competitiveAdvantages: [
+            "Lower capital costs compared to PEM",
+            "Proven long-term reliability",
+            "No precious metal catalysts required",
+            "Excellent scalability to GW levels",
+            "Established supply chain",
+            "Lower operating costs"
+          ],
+          challengesAndSolutions: [
+            {
+              challenge: "Lower current density vs PEM",
+              solution: "Advanced electrode designs and optimized cell geometry"
+            },
+            {
+              challenge: "Slower response to load changes",
+              solution: "Improved control systems and electrolyte management"
+            },
+            {
+              challenge: "Corrosive electrolyte handling",
+              solution: "Advanced materials and containment systems"
+            }
+          ]
+        },
+        order: 4,
+        estimatedTime: 25
+      },
+      {
+        moduleId: insertedModules[3].id,
+        title: "Electrolyser Stack Design & Manufacturing Experiment",
+        type: "experiment",
+        content: {
+          objective: "Design and analyze a laboratory-scale electrolyser to understand component functions and performance optimization",
+          background: "This experiment demonstrates the key principles of electrolyser design including electrode selection, electrolyte optimization, and performance measurement.",
+          materials: [
+            "Electrolyser test cell (transparent)",
+            "Nickel mesh electrodes (cathode and anode)",
+            "Platinum wire electrodes (for comparison)",
+            "KOH pellets (analytical grade)",
+            "Distilled water",
+            "DC power supply (0-10V, 0-5A)",
+            "Multimeter",
+            "Gas collection tubes",
+            "Thermometer",
+            "pH meter",
+            "Safety equipment (gloves, goggles)"
+          ],
+          safetyPrecautions: [
+            "Handle KOH with extreme care (caustic)",
+            "Work in well-ventilated area",
+            "No open flames near hydrogen gas",
+            "Use proper electrical safety procedures",
+            "Wear appropriate PPE at all times"
+          ],
+          procedure: [
+            {
+              step: 1,
+              action: "Prepare electrolyte solutions",
+              details: "Mix KOH solutions at 10%, 20%, and 30% concentrations by weight"
+            },
+            {
+              step: 2,
+              action: "Set up electrolyser cell",
+              details: "Install electrodes with 2 cm spacing, fill with electrolyte"
+            },
+            {
+              step: 3,
+              action: "Measure IV characteristics",
+              details: "Record current and voltage from 0V to 5V in 0.2V steps"
+            },
+            {
+              step: 4,
+              action: "Calculate efficiency",
+              details: "Measure gas production rates and calculate energy efficiency"
+            },
+            {
+              step: 5,
+              action: "Test different conditions",
+              details: "Vary temperature (25°C, 40°C, 60°C) and electrolyte concentration"
+            },
+            {
+              step: 6,
+              action: "Compare electrode materials",
+              details: "Test nickel vs platinum electrodes for performance differences"
+            }
+          ],
+          expectedResults: {
+            "Optimal KOH concentration": "20-30% for maximum conductivity",
+            "Temperature effect": "Higher temperature reduces overpotential",
+            "Electrode comparison": "Platinum shows lower overpotential but higher cost",
+            "Typical efficiency": "60-65% at laboratory scale"
+          },
+          dataAnalysis: [
+            "Plot IV curves for different conditions",
+            "Calculate energy consumption (kWh/Nm³ H₂)",
+            "Determine optimal operating parameters",
+            "Compare with industrial benchmarks"
+          ],
+          industrialConnections: [
+            "Scaling principles from lab to MW systems",
+            "Material selection criteria for commercial applications",
+            "Cost optimization strategies",
+            "Performance prediction models"
+          ]
+        },
+        order: 5,
+        estimatedTime: 30
+      }
+    ];
+
     // Insert all lessons
-    const allLessons = [...solarLessons, ...windLessons, ...hydrogenLessons];
+    const allLessons = [...solarLessons, ...windLessons, ...hydrogenLessons, ...electrolyserLessons];
     const insertedLessons = await db.insert(lessons).values(allLessons).returning();
 
     // Create interactive questions for lessons
@@ -465,6 +797,123 @@ export async function seedDatabase() {
         },
         points: 25,
         order: 2
+      },
+      // Electrolyser technology questions
+      {
+        lessonId: insertedLessons[7].id, // Electrolyser fundamentals
+        type: "calculation",
+        question: "An alkaline electrolyser operates at 2.0V with 65% efficiency (HHV). Calculate the energy consumption in kWh per kg of hydrogen produced. Given: H₂ HHV = 39.4 kWh/kg",
+        correctAnswer: "60.6 kWh/kg H₂",
+        explanation: "Energy consumption = (Cell voltage × 26.8 Ah/mol H₂ × 2 mol/kg) / Efficiency = (2.0V × 53.6 Ah/kg) / 0.65 = 164.9 Wh/kg = 60.6 kWh/kg",
+        caseStudyData: {
+          formula: "Energy = (Voltage × Faraday constant × moles) / Efficiency",
+          given_values: { voltage: "2.0V", efficiency: "65%", hhv: "39.4 kWh/kg" },
+          theoretical_minimum: "39.4 kWh/kg at 100% efficiency"
+        },
+        points: 20,
+        order: 1
+      },
+      {
+        lessonId: insertedLessons[8].id, // Alkaline vs PEM comparison
+        type: "diagram_label",
+        question: "Label the key components of both alkaline and PEM electrolysers and explain the fundamental differences in their operation.",
+        diagram: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&h=400&fit=crop",
+        correctAnswer: "Alkaline: KOH electrolyte, nickel electrodes, porous separator. PEM: Solid membrane, platinum catalysts, pure water feed.",
+        explanation: "Alkaline uses liquid electrolyte and operates at lower current density but lower cost. PEM uses solid membrane for faster response and higher power density.",
+        caseStudyData: {
+          key_differences: {
+            electrolyte: "Alkaline: 20-30% KOH liquid, PEM: Solid polymer membrane",
+            catalysts: "Alkaline: Nickel-based (low cost), PEM: Platinum/Iridium (precious metals)",
+            operating_conditions: "Alkaline: 70-90°C, 1-30 bar, PEM: 60-80°C, 1-80 bar"
+          }
+        },
+        points: 15,
+        order: 2
+      },
+      {
+        lessonId: insertedLessons[9].id, // Siemens case study
+        type: "case_analysis",
+        question: "Analyze Siemens Silyzer 300 technology advantages and calculate hydrogen production cost assuming 4¢/kWh electricity price and 75% efficiency.",
+        correctAnswer: "Electricity cost: $2.13/kg H₂. Total production cost: $3-4/kg H₂ including CAPEX/OPEX.",
+        explanation: "At 75% efficiency: 39.4 kWh/kg ÷ 0.75 = 52.5 kWh/kg actual consumption. Cost = 52.5 × $0.04 = $2.10/kg for electricity alone.",
+        caseStudyData: {
+          silyzer_300_specs: {
+            capacity: "17.5 MW per module",
+            efficiency: "75% HHV",
+            hydrogen_purity: "99.999%",
+            response_time: "<1 second"
+          },
+          cost_breakdown: {
+            electricity: "$2.10/kg (largest component)",
+            capex_amortization: "$0.50-0.80/kg",
+            opex_maintenance: "$0.20-0.30/kg",
+            water_other: "$0.10-0.20/kg"
+          },
+          market_applications: ["Grid balancing", "Industrial hydrogen", "Renewable energy storage"]
+        },
+        points: 25,
+        order: 3
+      },
+      {
+        lessonId: insertedLessons[10].id, // thyssenkrupp case study
+        type: "case_analysis",
+        question: "Evaluate thyssenkrupp Nucera's role in the NEOM project and analyze the scalability challenges for 2.2 GW electrolyser deployment.",
+        correctAnswer: "NEOM represents unprecedented scale requiring 110+ stacks of 20 MW each. Key challenges: manufacturing capacity, supply chain, grid integration, and hydrogen storage/transport.",
+        explanation: "The NEOM project's 2.2 GW capacity will produce 600 tonnes H₂/day, requiring massive manufacturing scale-up and new approaches to electrolyser deployment.",
+        caseStudyData: {
+          neom_project_scale: {
+            electrolyser_capacity: "2.2 GW",
+            hydrogen_production: "600 tonnes/day",
+            renewable_power: "4 GW wind + solar",
+            ammonia_production: "1.2 million tonnes/year",
+            investment: "$5 billion"
+          },
+          scaling_challenges: [
+            "Manufacturing capacity: Need 100x current production rates",
+            "Supply chain: Secure materials for thousands of stacks",
+            "Quality control: Maintain performance at massive scale",
+            "Installation: Coordinate construction of massive facility",
+            "Grid integration: Handle 2.2 GW variable load",
+            "Hydrogen handling: Store and process 600 tonnes/day safely"
+          ],
+          competitive_advantages: [
+            "Proven alkaline technology at scale",
+            "Lower CAPEX than PEM alternatives",
+            "Established supply chain partnerships",
+            "Long operational experience"
+          ]
+        },
+        points: 30,
+        order: 4
+      },
+      {
+        lessonId: insertedLessons[11].id, // Electrolyser experiment
+        type: "multiple_choice",
+        question: "In the electrolyser design experiment, which factor would have the GREATEST impact on improving hydrogen production efficiency?",
+        options: [
+          "Increasing KOH concentration from 20% to 30%",
+          "Raising temperature from 25°C to 60°C",
+          "Switching from nickel to platinum electrodes",
+          "Reducing electrode spacing from 2cm to 1cm"
+        ],
+        correctAnswer: "Raising temperature from 25°C to 60°C",
+        explanation: "Temperature increase significantly reduces overpotentials and improves kinetics. Every 10°C increase can reduce cell voltage by 20-30 mV, directly improving efficiency.",
+        caseStudyData: {
+          efficiency_factors: {
+            temperature: "Major impact - reduces overpotentials, improves kinetics",
+            electrolyte_concentration: "Moderate impact - optimizes conductivity",
+            electrode_material: "Significant but costly - reduces overpotentials",
+            electrode_spacing: "Minor impact - mainly affects resistance"
+          },
+          industrial_implications: [
+            "Heat management critical in large stacks",
+            "Temperature control systems essential",
+            "Heat recovery opportunities",
+            "Balance between efficiency and equipment lifetime"
+          ]
+        },
+        points: 15,
+        order: 5
       }
     ];
 
