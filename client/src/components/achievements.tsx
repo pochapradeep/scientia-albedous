@@ -7,7 +7,7 @@ import { Achievement, LeaderboardEntry } from "@/lib/types";
 
 export default function Achievements() {
   const { data: achievements } = useQuery<Achievement[]>({
-    queryKey: ["/api/user/1/badges"], // Mock user ID
+    queryKey: ["/api/user/2/badges"], // Mock user ID
   });
 
   const { data: leaderboard } = useQuery<LeaderboardEntry[]>({

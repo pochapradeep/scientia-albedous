@@ -216,7 +216,7 @@ export class DatabaseStorage implements IStorage {
         profileImage: user.profileImage || undefined
       },
       points: user.points,
-      isCurrentUser: user.id === 1 // Mock current user
+      isCurrentUser: user.id === 2 // Mock current user
     }));
   }
 

@@ -10,7 +10,7 @@ import { DashboardData } from "@/lib/types";
 
 export default function Dashboard() {
   // Mock user ID for demo - in real app this would come from auth
-  const userId = 1;
+  const userId = 2;
 
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: [`/api/user/${userId}/dashboard`],
