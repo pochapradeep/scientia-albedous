@@ -44,10 +44,12 @@ SCIENTIA is a comprehensive gamified renewable energy learning platform targetin
 - **Electrolyser Technology** (Advanced, 75min, 350 points)
 
 ### AI Chatbot - Hydro
-- Specialized in green hydrogen and sustainable technology
-- Educational responses about electrolysers, solar, wind, climate
-- Fallback responses when OpenAI API key not available
-- Context-aware conversations with learning focus
+- Personalized conversational AI companion for renewable energy learning
+- Knows user's name, progress, points, and learning streak
+- Contextual responses based on current modules and achievements
+- Engaging, question-driven conversations rather than info dumps
+- Specialized knowledge in green hydrogen, electrolysers, solar, wind, climate
+- Educational fallback responses when OpenAI API key not available
 
 ### Community System
 - **Public Communities**: Green Hydrogen in Aviation, PEM Electrolysers, Automobile & Fuel Cells, Marine Hydrogen Systems
@@ -70,10 +72,12 @@ SCIENTIA is a comprehensive gamified renewable energy learning platform targetin
 - Updated all navigation components (header, mobile, dashboard)
 
 ### Chatbot Implementation
-- Created comprehensive Hydro AI chatbot page
-- Integrated OpenAI GPT-4o with specialized renewable energy prompts
-- Added fallback educational responses for offline functionality
-- Designed conversational interface with message history
+- Created comprehensive Hydro AI chatbot page with personalized conversations
+- Integrated user context (name, progress, points, badges) for personalized responses
+- Conversational AI that asks questions and engages rather than just providing information
+- OpenAI GPT-4o integration with specialized renewable energy prompts
+- Intelligent fallback responses using user data when API key unavailable
+- Designed responsive conversational interface with message history and typing indicators
 
 ### Dashboard Enhancements
 - Connected Quick Actions to actual lesson navigation

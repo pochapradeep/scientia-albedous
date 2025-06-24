@@ -20,7 +20,7 @@ export default function Chatbot() {
     {
       id: '1',
       type: 'bot',
-      content: "Hello! I'm Hydro, your AI assistant specializing in green hydrogen technology and sustainable energy solutions. I'm here to help you learn about hydrogen production, electrolysers, solar energy, wind power, climate change, and sustainable technologies. What would you like to explore today?",
+      content: "Hi there! I'm Hydro, your renewable energy learning companion! 🌱 I love having real conversations about sustainable technology, green hydrogen, solar power, and how these amazing innovations are shaping our future. What's on your mind today?",
       timestamp: new Date()
     }
   ]);
@@ -59,7 +59,8 @@ export default function Chatbot() {
         },
         body: JSON.stringify({
           message: inputMessage,
-          conversationHistory: messages.slice(-10) // Send last 10 messages for context
+          conversationHistory: messages.slice(-10), // Send last 10 messages for context
+          userId: 2 // Mock user ID - in real app this would come from auth
         })
       });
 
@@ -101,12 +102,12 @@ export default function Chatbot() {
   };
 
   const suggestionQuestions = [
-    "How do electrolysers produce green hydrogen?",
-    "What are the main types of renewable energy?",
-    "How can hydrogen help reduce carbon emissions?",
-    "What is the efficiency of modern solar panels?",
-    "Explain PEM electrolyser technology",
-    "How does wind energy complement hydrogen production?"
+    "Hi Hydro! What's exciting about green hydrogen?",
+    "Can you explain how electrolysers work?",
+    "Tell me about solar energy in India",
+    "How can I contribute to renewable energy?",
+    "What's the coolest clean tech innovation?",
+    "Why should students care about hydrogen?"
   ];
 
   const handleSuggestionClick = (question: string) => {

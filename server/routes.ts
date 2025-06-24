@@ -197,13 +197,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Chatbot endpoint
   app.post("/api/chatbot", async (req, res) => {
     try {
-      const { message, conversationHistory } = req.body;
+      const { message, conversationHistory, userId } = req.body;
 
       if (!message || typeof message !== 'string') {
         return res.status(400).json({ message: "Message is required" });
       }
 
-      const reply = await getChatbotResponse(message, conversationHistory);
+      // Get user context for personalization
+      let userContext = null;
+      if (userId) {
+        try {
+          const user = await storage.getUser(userId);
+          const userProgress = await storage.getUserProgress(userId);
+          const userBadges = await storage.getUserBadges(userId);
+          const dashboardData = await storage.getUserDashboard(userId);
+          
+          userContext = {
+            user,
+            progress: userProgress,
+            badges: userBadges,
+            dashboard: dashboardData
+          };
+        } catch (contextError) {
+          console.log("Could not fetch user context:", contextError);
+        }
+      }
+
+      const reply = await getChatbotResponse(message, conversationHistory, userContext);
       res.json({ reply });
     } catch (error: any) {
       console.error("Chatbot error:", error);
