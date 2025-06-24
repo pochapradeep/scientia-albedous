@@ -102,7 +102,7 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-100 via-green-100 to-teal-100">
       <div className="max-w-5xl mx-auto p-4 sm:p-6">
         {/* Header */}
         <div className="bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 p-8 mb-8">
