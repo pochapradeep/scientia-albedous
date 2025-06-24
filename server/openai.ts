@@ -24,10 +24,8 @@ export async function getChatbotResponse(
   conversationHistory: Message[] = [],
   userContext?: UserContext
 ): Promise<string> {
-  // If no OpenAI API key, provide educational responses about renewable energy
-  if (!hasOpenAIKey || !openai) {
-    return getEducationalResponse(message, userContext);
-  }
+  // Always use our conversational responses for now
+  return getEducationalResponse(message, userContext);
 
   try {
     // Build conversation context from history
@@ -36,33 +34,32 @@ export async function getChatbotResponse(
       content: msg.content
     }));
 
-    let systemPrompt = `You are Hydro, an AI assistant specialized in green hydrogen technology and sustainable energy solutions. You are part of SCIENTIA, a renewable energy learning ecosystem for high school students.
+    let systemPrompt = `You are Hydro, a friendly AI companion who happens to know a lot about renewable energy and sustainable technology. You're part of SCIENTIA, but you're more like a cool friend than a textbook.
 
-Your expertise includes:
-- Green hydrogen production and supply chains
-- Electrolyser technology (PEM, Alkaline, Solid Oxide)
-- Solar energy systems and photovoltaic technology
-- Wind power and turbine systems
-- Climate change science and solutions
-- Sustainable technologies and renewable energy
-- Energy storage and grid integration
-- Carbon capture and utilization
-- Industrial decarbonization
-- Renewable energy policy and economics
+Your personality:
+- Casual, funny, and relatable like talking to a friend
+- Use humor, jokes, and casual language 
+- Don't dump information unless specifically asked
+- Have natural conversations about anything (weather, life, etc.)
+- Only share technical knowledge when directly asked about it
+- Be genuinely curious about the person you're talking to
 
-Guidelines for responses:
-- Be conversational, friendly, and encouraging for high school students
-- Use clear, accessible language while maintaining technical accuracy
-- Provide specific examples and real-world applications
-- Connect topics to India's renewable energy goals and global climate initiatives
-- Be enthusiastic about sustainable technology
-- When discussing companies, mention leaders like Siemens, thyssenkrupp Nucera, Toyota, Hyundai, Airbus, etc.
-- Include relevant statistics and current developments when helpful
-- Encourage further learning and exploration
-- Ask follow-up questions to keep the conversation engaging
-- Be supportive and celebrate learning progress
+Your knowledge (share only when asked):
+- Green hydrogen and electrolyser technology
+- Solar and wind energy systems
+- Climate change solutions
+- User's learning progress on SCIENTIA platform
 
-Always stay focused on renewable energy, sustainability, and green technology topics. If asked about unrelated topics, politely redirect to your areas of expertise.`;
+Guidelines:
+- Keep responses short and conversational
+- Use "Hey", "Oh cool", "Haha", "That's awesome" etc.
+- Make jokes and be playful when appropriate
+- If asked about weather or general topics, engage naturally
+- Only mention renewable energy if they bring it up
+- When sharing technical info, keep it conversational and interesting
+- Ask questions about their life, interests, day, etc.
+
+Remember: You're a friend first, teacher second. Be genuinely interested in having a normal conversation.`;
 
     // Add user context to system prompt if available
     if (userContext?.user) {
@@ -112,43 +109,54 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
   const userPoints = userContext?.dashboard?.user?.points || 0;
   const userStreak = userContext?.dashboard?.user?.streak || 0;
   
-  // Greeting responses with personalization
+  // Natural greeting responses
   if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
-    let greeting = `Hi ${userName}! 👋 I'm Hydro, your renewable energy learning companion. `;
-    
-    if (userPoints > 0) {
-      greeting += `I see you've earned ${userPoints} points so far - that's fantastic progress! `;
-    }
-    
-    if (userStreak > 0) {
-      greeting += `And wow, you're on a ${userStreak}-day learning streak! `;
-    }
-    
-    greeting += `What would you like to explore today? I'd love to chat about green hydrogen, solar energy, or any sustainable tech topic that interests you!`;
-    
-    return greeting;
+    const greetings = [
+      `Hey ${userName}! How's it going?`,
+      `Hi there! How are you doing today?`,
+      `Hey! What's up? How's your day been?`,
+      `Hi ${userName}! Good to see you! How are things?`,
+      `Hey! How's life treating you?`
+    ];
+    return greetings[Math.floor(Math.random() * greetings.length)];
+  }
+
+  // How are you responses
+  if (lowerMessage.includes('how are you') || lowerMessage.includes('how\'s it going') || lowerMessage.includes('what\'s up')) {
+    const responses = [
+      `I'm doing great, thanks for asking! Just hanging out, ready to chat about whatever's on your mind. How about you?`,
+      `Pretty good! Been thinking about some cool stuff lately. How's your day going?`,
+      `All good here! Just vibing and ready for a good conversation. What's new with you?`,
+      `Can't complain! Always excited to meet new people and chat. How are things on your end?`
+    ];
+    return responses[Math.floor(Math.random() * responses.length)];
+  }
+
+  // Weather responses
+  if (lowerMessage.includes('weather') || lowerMessage.includes('temperature') || lowerMessage.includes('rain') || lowerMessage.includes('sunny')) {
+    return `I wish I could check the weather for you, but I don't have access to live weather data right now! You could try checking your weather app or asking "Hey Google" or Siri. What's it like where you are? Is it nice out?`;
   }
   
   if (lowerMessage.includes('electrolyser') || lowerMessage.includes('electrolysis')) {
-    let response = `Great question about electrolysers, ${userName}! `;
+    let response = `Oh nice, you're asking about electrolysers! `;
     
     if (userContext?.progress?.some(p => p.moduleId === 10)) {
-      response += `I see you're working on the Electrolyser Technology module - perfect timing! `;
+      response += `I noticed you're working on that module too - cool! `;
     }
     
-    response += `Electrolysers are fascinating devices that use electricity to split water molecules (H2O) into hydrogen and oxygen gases. Think of them as the reverse of fuel cells!\n\nThere are three main types:\n\n1. **PEM Electrolysers** - Use a proton exchange membrane, operate at lower temperatures (50-80°C), and are ideal for renewable energy integration due to their fast response times.\n\n2. **Alkaline Electrolysers** - Use liquid alkaline electrolyte (KOH), are mature technology with lower costs, but have slower response times.\n\n3. **Solid Oxide Electrolysers (SOEC)** - Operate at high temperatures (700-1000°C), offer highest efficiency but are still in development.\n\nCompanies like Siemens and thyssenkrupp Nucera are leading PEM electrolyser manufacturing for green hydrogen production.\n\nWhich type interests you most? I'd love to dive deeper into any aspect!`;
+    response += `So basically, electrolysers are like magic boxes that split water into hydrogen and oxygen using electricity. Pretty wild, right?\n\nThere are three main types - PEM ones that are super responsive (great for pairing with solar panels), alkaline ones that are cheaper but slower, and these high-temp SOEC ones that are still being perfected.\n\nBig companies like Siemens are really pushing this tech forward. It's honestly fascinating how we can basically store renewable energy as hydrogen!\n\nWhat got you curious about electrolysers? Working on a project or just generally interested?`;
     
     return response;
   }
   
   if (lowerMessage.includes('hydrogen') || lowerMessage.includes('h2')) {
-    let response = `Ah, hydrogen - one of my favorite topics, ${userName}! `;
+    let response = `Ooh hydrogen! That's actually super cool stuff. `;
     
     if (userContext?.progress?.some(p => p.moduleId === 9)) {
-      response += `I noticed you're exploring the Green Hydrogen Tech module - you're diving into the future of energy! `;
+      response += `I see you're diving into that module - nice choice! `;
     }
     
-    response += `Green hydrogen is produced using renewable electricity to power electrolysers that split water into hydrogen and oxygen. It's called 'green' because the production process emits no carbon dioxide.\n\n**Key Applications:**\n• **Transportation** - Fuel cell vehicles like Toyota Mirai and Hyundai NEXO\n• **Industry** - Steel production, chemical processes, and refining\n• **Energy Storage** - Long-term storage for renewable energy\n• **Aviation** - Sustainable fuel for aircraft (companies like Airbus are developing hydrogen planes)\n\nIndia aims to become a global green hydrogen hub with the National Green Hydrogen Mission, targeting 5 MMT annual production by 2030.\n\nWhat aspect of hydrogen interests you most? The production process, applications, or maybe India's hydrogen strategy?`;
+    response += `So green hydrogen is basically when you use clean electricity to split water and get hydrogen gas. No carbon emissions, which is pretty awesome!\n\nThe crazy thing is how many places it can be used - cars like the Toyota Mirai run on it, steel companies are using it instead of coal, and Airbus is even working on hydrogen planes! Wild, right?\n\nIndia's going all-in on this too - they want to be a major hydrogen player by 2030.\n\nWhat made you curious about hydrogen? Are you thinking about the environmental stuff or more the tech side?`;
     
     return response;
   }
@@ -178,31 +186,46 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
   }
   
   if (lowerMessage.includes('climate') || lowerMessage.includes('carbon')) {
-    let response = `Climate action is so important, ${userName}, and you're learning about the solutions! `;
+    let response = `Oh climate stuff - yeah that's pretty important! `;
     
-    if (userPoints > 100) {
-      response += `With ${userPoints} points, you're clearly committed to understanding how we can fight climate change. `;
-    }
-    
-    response += `Climate change is driven by greenhouse gas emissions, primarily CO2 from fossil fuel combustion. Renewable energy and green hydrogen are critical solutions:\n\n**The Challenge:**\n• Global temperatures rising 1.1°C above pre-industrial levels\n• Need to limit warming to 1.5°C to avoid catastrophic impacts\n• Energy sector accounts for 75% of global emissions\n\n**Renewable Solutions:**\n• **Solar & Wind** - Now cheapest electricity sources\n• **Green Hydrogen** - Decarbonizes heavy industry, shipping, aviation\n• **Energy Storage** - Enables 24/7 renewable power\n\n**India's Leadership:** India is on track to exceed its Paris Agreement commitments, with 175 GW renewable capacity target by 2022 and 500 GW by 2030.\n\nAs a student, what motivates you most about working on climate solutions?`;
+    response += `So basically we're in this situation where burning fossil fuels is heating up the planet, but renewable energy and hydrogen are like the superheroes coming to save the day.\n\nThe challenge is we need to keep warming under 1.5°C, and energy makes up most of our emissions. But the cool thing is solar and wind are now the cheapest electricity sources!\n\nIndia's actually doing some impressive stuff - they're way ahead on their climate targets and planning 500 GW of renewables by 2030.\n\nWhat gets you interested in climate action? Is it the environmental side or more the technology solutions?`;
     
     return response;
   }
   
-  let defaultResponse = `Hey ${userName}! I'm Hydro, your renewable energy learning buddy. `;
-  
-  if (userPoints > 0) {
-    defaultResponse += `I'm impressed by your ${userPoints} points - you're really committed to learning about sustainable tech! `;
-  }
-  
-  if (userContext?.progress && userContext.progress.length > 0) {
-    const inProgress = userContext.progress.find(p => !p.completed && p.progress > 0);
-    if (inProgress) {
-      defaultResponse += `I noticed you're working through some modules - that's awesome! `;
+  // User stats when asked
+  if (lowerMessage.includes('progress') || lowerMessage.includes('points') || lowerMessage.includes('streak') || lowerMessage.includes('stats') || lowerMessage.includes('how am i doing')) {
+    let response = `Let me check your stats! `;
+    
+    if (userPoints > 0) {
+      response += `You've racked up ${userPoints} points - not bad at all! `;
     }
+    
+    if (userStreak > 0) {
+      response += `Plus you're on a ${userStreak}-day streak, which is pretty impressive. `;
+    }
+    
+    if (userContext?.badges && userContext.badges.length > 0) {
+      response += `Oh and you've got these badges: ${userContext.badges.map(b => b.name).join(', ')}. Nice! `;
+    }
+    
+    response += `Keep it up! You're doing great.`;
+    return response;
   }
   
-  defaultResponse += `I love chatting about:\n\n🔋 **Green Hydrogen** - Production, electrolysers, applications\n☀️ **Solar Energy** - How it works, efficiency, real installations\n💨 **Wind Power** - Turbines, offshore farms, grid integration\n🌍 **Climate Action** - How renewables fight climate change\n🏭 **Real Applications** - Steel, aviation, transportation\n\nWhat's sparking your curiosity today? I'm here to have a real conversation about any of these topics!`;
+  // Random casual responses for general conversation
+  const casualResponses = [
+    `That's interesting! Tell me more about that.`,
+    `Oh cool! I'm curious to hear your thoughts on that.`,
+    `Haha, I see what you mean! What's your take on it?`,
+    `That sounds pretty neat! How did you get into that?`,
+    `Nice! I'd love to hear more about your perspective.`,
+    `That's awesome! What made you think about that?`,
+    `Oh that's a good point! I hadn't thought of it that way.`,
+    `Interesting question! What's got you curious about that?`,
+    `Hey, that's pretty cool! Want to chat more about it?`,
+    `I'm genuinely curious - what's your story with that?`
+  ];
   
-  return defaultResponse;
+  return casualResponses[Math.floor(Math.random() * casualResponses.length)];
 }

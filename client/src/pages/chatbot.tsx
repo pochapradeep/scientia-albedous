@@ -20,7 +20,7 @@ export default function Chatbot() {
     {
       id: '1',
       type: 'bot',
-      content: "Hi there! I'm Hydro, your renewable energy learning companion! 🌱 I love having real conversations about sustainable technology, green hydrogen, solar power, and how these amazing innovations are shaping our future. What's on your mind today?",
+      content: "Hey! I'm Hydro. Just hanging out here, ready to chat about whatever's on your mind. Could be renewable energy stuff, could be anything really. How's it going?",
       timestamp: new Date()
     }
   ]);
@@ -102,12 +102,12 @@ export default function Chatbot() {
   };
 
   const suggestionQuestions = [
-    "Hi Hydro! What's exciting about green hydrogen?",
-    "Can you explain how electrolysers work?",
-    "Tell me about solar energy in India",
-    "How can I contribute to renewable energy?",
-    "What's the coolest clean tech innovation?",
-    "Why should students care about hydrogen?"
+    "Hey! How's it going?",
+    "What's the weather like today?",
+    "Tell me something cool about hydrogen",
+    "How am I doing with my progress?",
+    "What's new with clean energy?",
+    "Any interesting tech news lately?"
   ];
 
   const handleSuggestionClick = (question: string) => {
