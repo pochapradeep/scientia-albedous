@@ -102,10 +102,10 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-100 via-green-100 to-teal-100">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-800 via-green-800 to-teal-800">
       <div className="max-w-5xl mx-auto p-4 sm:p-6">
         {/* Header */}
-        <div className="bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 p-8 mb-8">
+        <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/30 p-8 mb-8">
           <div className="flex items-center justify-center space-x-6">
             <div className="relative">
               <div className="w-20 h-20 bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600 rounded-3xl flex items-center justify-center shadow-xl">
@@ -128,7 +128,7 @@ export default function Chatbot() {
         </div>
 
         {/* Chat Container - Dark Mode */}
-        <div className="bg-gray-900 backdrop-blur-md rounded-3xl shadow-2xl border border-gray-700/50 overflow-hidden">
+        <div className="bg-gray-900/95 backdrop-blur-md rounded-3xl shadow-2xl border border-gray-700/70 overflow-hidden">
           {/* Messages Area - Dark Theme */}
           <div className="h-[500px] sm:h-[600px] overflow-y-auto p-6 sm:p-8 space-y-6 bg-gradient-to-b from-gray-900 via-gray-800/50 to-gray-900">
             {messages.length === 0 && (
