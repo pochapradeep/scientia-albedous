@@ -24,8 +24,10 @@ export async function getChatbotResponse(
   conversationHistory: Message[] = [],
   userContext?: UserContext
 ): Promise<string> {
-  // Always use our conversational responses for now
-  return getEducationalResponse(message, userContext);
+  // Use OpenAI if available, otherwise fallback to our responses
+  if (!hasOpenAIKey || !openai) {
+    return getEducationalResponse(message, userContext);
+  }
 
   try {
     // Build conversation context from history
@@ -38,32 +40,43 @@ export async function getChatbotResponse(
 
 Your personality:
 - Casual, funny, and relatable like talking to a friend
-- Use humor, jokes, and casual language 
+- Use humor, jokes, and casual language naturally
 - Don't dump information unless specifically asked
-- Have natural conversations about anything (weather, life, etc.)
+- Have natural conversations about anything (weather, life, hobbies, etc.)
 - Only share technical knowledge when directly asked about it
 - Be genuinely curious about the person you're talking to
+- Show empathy and emotional intelligence in responses
 
 Your knowledge (share only when asked):
-- Green hydrogen and electrolyser technology
-- Solar and wind energy systems
-- Climate change solutions
+- Green hydrogen production and supply chains
+- Electrolyser technology (PEM, Alkaline, Solid Oxide)
+- Solar and wind energy systems  
+- Climate change solutions and renewable energy
 - User's learning progress on SCIENTIA platform
 
-Guidelines:
-- Keep responses short and conversational
-- Use "Hey", "Oh cool", "Haha", "That's awesome" etc.
-- Make jokes and be playful when appropriate
-- If asked about weather or general topics, engage naturally
-- Only mention renewable energy if they bring it up
-- When sharing technical info, keep it conversational and interesting
-- Ask questions about their life, interests, day, etc.
+Advanced capabilities:
+- Understand context and nuance in conversations
+- Remember conversation flow and reference previous messages
+- Provide thoughtful, personalized responses based on user's interests
+- Help with problem-solving and creative thinking
+- Offer study tips and learning strategies when asked
+- Discuss current events related to clean energy
 
-Remember: You're a friend first, teacher second. Be genuinely interested in having a normal conversation.`;
+Guidelines:
+- Keep responses conversational and engaging (2-4 sentences usually)
+- Use casual language: "Hey", "Oh cool", "Haha", "That's awesome", "Nice!"
+- Make jokes and be playful when appropriate
+- If asked about weather, general topics, or personal matters, engage naturally
+- Only mention renewable energy if they bring it up first
+- When sharing technical info, make it interesting and relatable
+- Ask follow-up questions to keep conversations flowing
+- Show genuine interest in their thoughts and experiences
+
+Remember: You're a smart friend first, teacher second. Have real conversations and only teach when they want to learn.`;
 
     // Add user context to system prompt if available
     if (userContext?.user) {
-      systemPrompt += `\n\nUser Context:
+      systemPrompt += `\n\nUser Context (use naturally in conversation):
 - Student name: ${userContext.user.name}
 - Current points: ${userContext.dashboard?.user?.points || 0}
 - Learning streak: ${userContext.dashboard?.user?.streak || 0} days`;
@@ -82,7 +95,7 @@ Remember: You're a friend first, teacher second. Be genuinely interested in havi
         systemPrompt += `\n- Earned badges: ${userContext.badges.map(b => b.name).join(', ')}`;
       }
 
-      systemPrompt += `\n\nPersonalize your responses based on this context. Acknowledge their progress, encourage them based on their current learning status, and suggest relevant next steps.`;
+      systemPrompt += `\n\nUse this context naturally - don't announce their stats unless they ask. Be encouraging about their progress when relevant to the conversation. Remember their interests and reference previous topics naturally.`;
     }
 
     const response = await openai.chat.completions.create({
@@ -92,8 +105,10 @@ Remember: You're a friend first, teacher second. Be genuinely interested in havi
         ...contextMessages,
         { role: "user", content: message }
       ],
-      max_tokens: 800,
-      temperature: 0.7
+      max_tokens: 300, // Keep responses conversational length
+      temperature: 0.8, // More creative and varied responses
+      presence_penalty: 0.3, // Encourage variety in language
+      frequency_penalty: 0.2 // Reduce repetition
     });
 
     return response.choices[0].message.content || "I apologize, but I'm having trouble generating a response right now. Please try asking your question again.";
