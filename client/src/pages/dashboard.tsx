@@ -11,15 +11,16 @@ import SchoolLeaderboard from "@/components/school-leaderboard";
 import UserCommunities from "@/components/user-communities";
 import About from "@/pages/about";
 import Community from "@/pages/community";
+import Chatbot from "@/pages/chatbot";
 import MobileNavigation from "@/components/mobile-navigation";
 import { Button } from "@/components/ui/button";
-import { User, BookOpen, Award, Calendar, Info, Users } from "lucide-react";
+import { User, BookOpen, Award, Calendar, Info, Users, Bot } from "lucide-react";
 import { DashboardData } from "@/lib/types";
 
 export default function Dashboard() {
   // Mock user ID for demo - in real app this would come from auth
   const userId = 2;
-  const [activeSection, setActiveSection] = useState<'profile' | 'learn' | 'community' | 'events' | 'about'>('profile');
+  const [activeSection, setActiveSection] = useState<'profile' | 'learn' | 'community' | 'events' | 'chatbot' | 'about'>('profile');
 
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: [`/api/user/${userId}/dashboard`],
@@ -49,6 +50,7 @@ export default function Dashboard() {
     { id: 'learn', label: 'Learn', icon: BookOpen },
     { id: 'community', label: 'Community', icon: Users },
     { id: 'events', label: 'Events', icon: Calendar },
+    { id: 'chatbot', label: 'Your Chatbot', icon: Bot },
     { id: 'about', label: 'About Us', icon: Info },
   ];
 
@@ -110,6 +112,8 @@ export default function Dashboard() {
         return <Community />;
       case 'events':
         return <UpcomingEvents />;
+      case 'chatbot':
+        return <Chatbot />;
       case 'about':
         return <About />;
       default:

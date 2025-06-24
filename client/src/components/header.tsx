@@ -1,4 +1,4 @@
-import { Bell, Menu, Coins, User, BookOpen, Award, Calendar, Info, Users } from "lucide-react";
+import { Bell, Menu, Coins, User, BookOpen, Award, Calendar, Info, Users, Bot } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -10,7 +10,7 @@ interface HeaderProps {
     profileImage?: string;
   };
   activeSection?: string;
-  onSectionChange?: (section: 'profile' | 'learn' | 'community' | 'events' | 'about') => void;
+  onSectionChange?: (section: 'profile' | 'learn' | 'community' | 'events' | 'chatbot' | 'about') => void;
 }
 
 export default function Header({ user, activeSection, onSectionChange }: HeaderProps) {
@@ -19,6 +19,7 @@ export default function Header({ user, activeSection, onSectionChange }: HeaderP
     { id: 'learn', label: 'Learn', icon: BookOpen },
     { id: 'community', label: 'Community', icon: Users },
     { id: 'events', label: 'Events', icon: Calendar },
+    { id: 'chatbot', label: 'Your Chatbot', icon: Bot },
     { id: 'about', label: 'About Us', icon: Info },
   ];
   return (

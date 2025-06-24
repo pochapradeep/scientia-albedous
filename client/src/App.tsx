@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/dashboard";
 import About from "@/pages/about";
 import Community from "@/pages/community";
+import Chatbot from "@/pages/chatbot";
 import ModuleDetail from "@/pages/module-detail";
 import NotFound from "@/pages/not-found";
 
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/community" component={Community} />
+      <Route path="/chatbot" component={Chatbot} />
       <Route path="/about" component={About} />
       <Route path="/module/:id" component={ModuleDetail} />
       <Route component={NotFound} />

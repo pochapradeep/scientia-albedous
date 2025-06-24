@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertUserSchema, insertUserProgressSchema, insertEventRegistrationSchema } from "@shared/schema";
 import { z } from "zod";
+import { getChatbotResponse } from "./openai";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
@@ -190,6 +191,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(questions);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch questions" });
+    }
+  });
+
+  // Chatbot endpoint
+  app.post("/api/chatbot", async (req, res) => {
+    try {
+      const { message, conversationHistory } = req.body;
+
+      if (!message || typeof message !== 'string') {
+        return res.status(400).json({ message: "Message is required" });
+      }
+
+      const reply = await getChatbotResponse(message, conversationHistory);
+      res.json({ reply });
+    } catch (error: any) {
+      console.error("Chatbot error:", error);
+      res.status(500).json({ 
+        message: "Sorry, I'm having trouble responding right now. Please try again." 
+      });
     }
   });
 

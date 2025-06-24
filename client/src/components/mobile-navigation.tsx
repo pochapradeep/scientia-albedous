@@ -1,8 +1,8 @@
-import { Home, Book, Trophy, Calendar, User, Info, Users } from "lucide-react";
+import { Home, Book, Trophy, Calendar, User, Info, Users, Bot } from "lucide-react";
 
 interface MobileNavigationProps {
   activeSection: string;
-  onSectionChange: (section: 'profile' | 'learn' | 'community' | 'events' | 'about') => void;
+  onSectionChange: (section: 'profile' | 'learn' | 'community' | 'events' | 'chatbot' | 'about') => void;
 }
 
 export default function MobileNavigation({ activeSection, onSectionChange }: MobileNavigationProps) {
@@ -11,6 +11,7 @@ export default function MobileNavigation({ activeSection, onSectionChange }: Mob
     { icon: Book, label: "Learn", id: "learn" as const },
     { icon: Users, label: "Community", id: "community" as const },
     { icon: Calendar, label: "Events", id: "events" as const },
+    { icon: Bot, label: "Chatbot", id: "chatbot" as const },
   ];
 
   return (
