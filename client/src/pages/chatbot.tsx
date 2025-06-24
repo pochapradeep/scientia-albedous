@@ -1,11 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Send, Bot, User, Loader2 } from "lucide-react";
-
+import { Send, MessageCircle, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface Message {
@@ -16,14 +10,7 @@ interface Message {
 }
 
 export default function Chatbot() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: '1',
-      type: 'bot',
-      content: "Hey! I'm Hydro. Just hanging out here, ready to chat about whatever's on your mind. Could be renewable energy stuff, could be anything really. How's it going?",
-      timestamp: new Date()
-    }
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [inputMessage, setInputMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -59,8 +46,8 @@ export default function Chatbot() {
         },
         body: JSON.stringify({
           message: inputMessage,
-          conversationHistory: messages.slice(-10), // Send last 10 messages for context
-          userId: 2 // Mock user ID - in real app this would come from auth
+          conversationHistory: messages.slice(-10),
+          userId: 2
         })
       });
 
@@ -115,144 +102,167 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Header */}
-      <section className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <div className="flex items-center justify-center mb-4">
-              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mr-4">
-                <Bot className="w-8 h-8 text-white" />
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 dark:from-gray-900 dark:via-emerald-900/20 dark:to-teal-900/20">
+      <div className="max-w-5xl mx-auto p-4 sm:p-6">
+        {/* Header */}
+        <div className="bg-white/90 dark:bg-gray-800/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 dark:border-gray-700/50 p-8 mb-8">
+          <div className="flex items-center justify-center space-x-6">
+            <div className="relative">
+              <div className="w-20 h-20 bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600 rounded-3xl flex items-center justify-center shadow-xl">
+                <MessageCircle className="w-10 h-10 text-white" />
               </div>
-              <div>
-                <h1 className="text-3xl font-bold">Meet Hydro</h1>
-                <p className="text-blue-100">Your AI Guide to Sustainable Technology</p>
+              <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-green-400 border-3 border-white dark:border-gray-800 rounded-full animate-pulse"></div>
+            </div>
+            <div className="text-center">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 bg-clip-text text-transparent mb-2">
+                Meet Hydro
+              </h1>
+              <p className="text-gray-600 dark:text-gray-300 text-lg">
+                Your renewable energy companion
+              </p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                Powered by advanced AI • Always ready to chat
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Chat Container */}
+        <div className="bg-white/95 dark:bg-gray-800/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 dark:border-gray-700/50 overflow-hidden">
+          {/* Messages Area */}
+          <div className="h-[500px] sm:h-[600px] overflow-y-auto p-6 sm:p-8 space-y-6 bg-gradient-to-b from-transparent via-emerald-50/30 to-green-50/40 dark:via-emerald-900/10 dark:to-green-900/10">
+            {messages.length === 0 && (
+              <div className="text-center mt-20 mb-12">
+                <div className="w-24 h-24 bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl">
+                  <MessageCircle className="w-12 h-12 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+                  Hey there! I'm Hydro
+                </h3>
+                <p className="text-gray-600 dark:text-gray-300 max-w-lg mx-auto leading-relaxed text-lg">
+                  Ready to chat about renewable energy, the weather, or just have a friendly conversation? 
+                  I'm here to help and learn together!
+                </p>
+              </div>
+            )}
+            
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'} mb-6`}
+              >
+                <div className={`flex items-end space-x-3 max-w-xs sm:max-w-md lg:max-w-lg ${
+                  message.type === 'user' ? 'flex-row-reverse space-x-reverse' : ''
+                }`}>
+                  {/* Avatar */}
+                  <div className={`flex-shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg ${
+                    message.type === 'user' 
+                      ? 'bg-gradient-to-br from-blue-500 to-purple-600' 
+                      : 'bg-gradient-to-br from-emerald-400 to-green-500'
+                  }`}>
+                    {message.type === 'user' ? (
+                      <span className="text-white text-sm font-bold">P</span>
+                    ) : (
+                      <MessageCircle className="w-5 h-5 text-white" />
+                    )}
+                  </div>
+                  
+                  {/* Message Bubble */}
+                  <div className={`relative px-5 py-4 rounded-3xl shadow-xl ${
+                    message.type === 'user'
+                      ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-br-lg'
+                      : 'bg-white dark:bg-gray-700 text-gray-800 dark:text-white border border-gray-200 dark:border-gray-600 rounded-bl-lg'
+                  }`}>
+                    <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                      {message.content}
+                    </p>
+                    <p className={`text-xs mt-2 ${
+                      message.type === 'user' 
+                        ? 'text-blue-100' 
+                        : 'text-gray-500 dark:text-gray-400'
+                    }`}>
+                      {formatTime(message.timestamp)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+            
+            {/* Typing Indicator */}
+            {isLoading && (
+              <div className="flex justify-start mb-6">
+                <div className="flex items-end space-x-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-500 rounded-2xl flex items-center justify-center shadow-lg">
+                    <MessageCircle className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="bg-white dark:bg-gray-700 px-5 py-4 rounded-3xl rounded-bl-lg shadow-xl border border-gray-200 dark:border-gray-600">
+                    <div className="flex items-center space-x-2">
+                      <div className="flex space-x-1">
+                        <div className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce"></div>
+                        <div className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                        <div className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                      </div>
+                      <span className="text-sm text-gray-600 dark:text-gray-300 ml-2">Hydro is thinking...</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Suggestions */}
+          {messages.length === 0 && (
+            <div className="px-6 sm:px-8 pb-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50">
+              <div className="pt-6">
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 font-medium">Try asking:</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {suggestionQuestions.map((suggestion, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleSuggestionClick(suggestion)}
+                      className="px-4 py-3 text-sm bg-gradient-to-r from-emerald-100 to-green-100 dark:from-emerald-800/30 dark:to-green-800/30 text-emerald-700 dark:text-emerald-300 rounded-2xl hover:from-emerald-200 hover:to-green-200 dark:hover:from-emerald-700/40 dark:hover:to-green-700/40 transition-all duration-200 border border-emerald-200 dark:border-emerald-700/50 shadow-md hover:shadow-lg transform hover:scale-105 text-left"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
-            <p className="text-lg text-blue-100 max-w-2xl mx-auto">
-              Ask me anything about green hydrogen, renewable energy, electrolysers, 
-              climate solutions, and sustainable technologies. I'm here to help you learn!
+          )}
+
+          {/* Input Area */}
+          <div className="border-t border-gray-200 dark:border-gray-700 p-6 sm:p-8 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm">
+            <div className="flex space-x-4">
+              <div className="flex-1 relative">
+                <input
+                  type="text"
+                  value={inputMessage}
+                  onChange={(e) => setInputMessage(e.target.value)}
+                  onKeyPress={handleKeyPress}
+                  placeholder="Type your message..."
+                  className="w-full px-6 py-4 pr-12 border-2 border-gray-200 dark:border-gray-600 rounded-3xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 shadow-lg transition-all duration-200 text-sm"
+                  disabled={isLoading}
+                />
+              </div>
+              <button
+                onClick={handleSendMessage}
+                disabled={!inputMessage.trim() || isLoading}
+                className="px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-600 text-white rounded-3xl hover:from-emerald-600 hover:to-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:transform-none flex items-center justify-center min-w-[4rem]"
+              >
+                {isLoading ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Send className="w-5 h-5" />
+                )}
+              </button>
+            </div>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 text-center">
+              Hydro specializes in renewable energy and sustainable technology
             </p>
           </div>
         </div>
-      </section>
-
-      {/* Main Chat Interface */}
-      <section className="py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Card className="h-[600px] flex flex-col">
-            <CardHeader className="border-b">
-              <CardTitle className="flex items-center">
-                <Bot className="w-5 h-5 mr-2 text-blue-600" />
-                Chat with Hydro
-                <span className="ml-auto text-sm text-slate-500 font-normal">
-                  Powered by AI
-                </span>
-              </CardTitle>
-            </CardHeader>
-            
-            <CardContent className="flex-1 flex flex-col p-0">
-              {/* Messages Area */}
-              <ScrollArea className="flex-1 p-4">
-                <div className="space-y-4">
-                  {messages.map((message) => (
-                    <div
-                      key={message.id}
-                      className={`flex items-start space-x-3 ${
-                        message.type === 'user' ? 'flex-row-reverse space-x-reverse' : ''
-                      }`}
-                    >
-                      <Avatar className="w-8 h-8">
-                        <AvatarFallback className={
-                          message.type === 'user' 
-                            ? 'bg-primary text-white' 
-                            : 'bg-blue-100 text-blue-600'
-                        }>
-                          {message.type === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
-                        </AvatarFallback>
-                      </Avatar>
-                      
-                      <div className={`flex-1 max-w-md ${message.type === 'user' ? 'text-right' : ''}`}>
-                        <div className={`inline-block px-4 py-2 rounded-lg ${
-                          message.type === 'user'
-                            ? 'bg-primary text-white rounded-br-none'
-                            : 'bg-slate-100 text-slate-900 rounded-bl-none'
-                        }`}>
-                          <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
-                        </div>
-                        <p className="text-xs text-slate-500 mt-1 px-1">
-                          {formatTime(message.timestamp)}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                  
-                  {isLoading && (
-                    <div className="flex items-start space-x-3">
-                      <Avatar className="w-8 h-8">
-                        <AvatarFallback className="bg-blue-100 text-blue-600">
-                          <Bot className="w-4 h-4" />
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="bg-slate-100 rounded-lg rounded-bl-none px-4 py-2">
-                        <div className="flex items-center space-x-2">
-                          <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
-                          <span className="text-sm text-slate-600">Hydro is thinking...</span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                <div ref={messagesEndRef} />
-              </ScrollArea>
-
-              {/* Suggestion Questions */}
-              {messages.length === 1 && (
-                <div className="border-t bg-slate-50 p-4">
-                  <p className="text-sm text-slate-600 mb-3 font-medium">Quick questions to get started:</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {suggestionQuestions.map((question, index) => (
-                      <Button
-                        key={index}
-                        variant="outline"
-                        size="sm"
-                        className="text-left justify-start h-auto py-2 px-3 text-xs"
-                        onClick={() => handleSuggestionClick(question)}
-                      >
-                        {question}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Input Area */}
-              <div className="border-t p-4">
-                <div className="flex space-x-2">
-                  <Input
-                    placeholder="Ask Hydro about green hydrogen, solar energy, electrolysers..."
-                    value={inputMessage}
-                    onChange={(e) => setInputMessage(e.target.value)}
-                    onKeyPress={handleKeyPress}
-                    disabled={isLoading}
-                    className="flex-1"
-                  />
-                  <Button 
-                    onClick={handleSendMessage}
-                    disabled={!inputMessage.trim() || isLoading}
-                    className="bg-blue-600 hover:bg-blue-700"
-                  >
-                    <Send className="w-4 h-4" />
-                  </Button>
-                </div>
-                <p className="text-xs text-slate-500 mt-2">
-                  Hydro specializes in sustainable technology and renewable energy topics
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }
