@@ -102,44 +102,44 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 dark:from-gray-900 dark:via-emerald-900/20 dark:to-teal-900/20">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50">
       <div className="max-w-5xl mx-auto p-4 sm:p-6">
         {/* Header */}
-        <div className="bg-white/90 dark:bg-gray-800/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 dark:border-gray-700/50 p-8 mb-8">
+        <div className="bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 p-8 mb-8">
           <div className="flex items-center justify-center space-x-6">
             <div className="relative">
               <div className="w-20 h-20 bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600 rounded-3xl flex items-center justify-center shadow-xl">
                 <MessageCircle className="w-10 h-10 text-white" />
               </div>
-              <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-green-400 border-3 border-white dark:border-gray-800 rounded-full animate-pulse"></div>
+              <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-green-400 border-3 border-white rounded-full animate-pulse"></div>
             </div>
             <div className="text-center">
               <h1 className="text-4xl font-bold bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 bg-clip-text text-transparent mb-2">
                 Meet Hydro
               </h1>
-              <p className="text-gray-600 dark:text-gray-300 text-lg">
+              <p className="text-gray-600 text-lg">
                 Your renewable energy companion
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+              <p className="text-sm text-gray-500 mt-2">
                 Powered by advanced AI • Always ready to chat
               </p>
             </div>
           </div>
         </div>
 
-        {/* Chat Container */}
-        <div className="bg-white/95 dark:bg-gray-800/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 dark:border-gray-700/50 overflow-hidden">
-          {/* Messages Area */}
-          <div className="h-[500px] sm:h-[600px] overflow-y-auto p-6 sm:p-8 space-y-6 bg-gradient-to-b from-transparent via-emerald-50/30 to-green-50/40 dark:via-emerald-900/10 dark:to-green-900/10">
+        {/* Chat Container - Dark Mode */}
+        <div className="bg-gray-900 backdrop-blur-md rounded-3xl shadow-2xl border border-gray-700/50 overflow-hidden">
+          {/* Messages Area - Dark Theme */}
+          <div className="h-[500px] sm:h-[600px] overflow-y-auto p-6 sm:p-8 space-y-6 bg-gradient-to-b from-gray-900 via-gray-800/50 to-gray-900">
             {messages.length === 0 && (
               <div className="text-center mt-20 mb-12">
                 <div className="w-24 h-24 bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl">
                   <MessageCircle className="w-12 h-12 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+                <h3 className="text-2xl font-bold text-white mb-4">
                   Hey there! I'm Hydro
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300 max-w-lg mx-auto leading-relaxed text-lg">
+                <p className="text-gray-300 max-w-lg mx-auto leading-relaxed text-lg">
                   Ready to chat about renewable energy, the weather, or just have a friendly conversation? 
                   I'm here to help and learn together!
                 </p>
@@ -171,7 +171,7 @@ export default function Chatbot() {
                   <div className={`relative px-5 py-4 rounded-3xl shadow-xl ${
                     message.type === 'user'
                       ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-br-lg'
-                      : 'bg-white dark:bg-gray-700 text-gray-800 dark:text-white border border-gray-200 dark:border-gray-600 rounded-bl-lg'
+                      : 'bg-gray-700 text-white border border-gray-600 rounded-bl-lg'
                   }`}>
                     <p className="text-sm leading-relaxed whitespace-pre-wrap">
                       {message.content}
@@ -179,7 +179,7 @@ export default function Chatbot() {
                     <p className={`text-xs mt-2 ${
                       message.type === 'user' 
                         ? 'text-blue-100' 
-                        : 'text-gray-500 dark:text-gray-400'
+                        : 'text-gray-400'
                     }`}>
                       {formatTime(message.timestamp)}
                     </p>
@@ -195,14 +195,14 @@ export default function Chatbot() {
                   <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-500 rounded-2xl flex items-center justify-center shadow-lg">
                     <MessageCircle className="w-5 h-5 text-white" />
                   </div>
-                  <div className="bg-white dark:bg-gray-700 px-5 py-4 rounded-3xl rounded-bl-lg shadow-xl border border-gray-200 dark:border-gray-600">
+                  <div className="bg-gray-700 px-5 py-4 rounded-3xl rounded-bl-lg shadow-xl border border-gray-600">
                     <div className="flex items-center space-x-2">
                       <div className="flex space-x-1">
                         <div className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce"></div>
                         <div className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                         <div className="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
                       </div>
-                      <span className="text-sm text-gray-600 dark:text-gray-300 ml-2">Hydro is thinking...</span>
+                      <span className="text-sm text-gray-300 ml-2">Hydro is thinking...</span>
                     </div>
                   </div>
                 </div>
@@ -213,15 +213,15 @@ export default function Chatbot() {
 
           {/* Suggestions */}
           {messages.length === 0 && (
-            <div className="px-6 sm:px-8 pb-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50">
+            <div className="px-6 sm:px-8 pb-6 border-t border-gray-700 bg-gray-800/70">
               <div className="pt-6">
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 font-medium">Try asking:</p>
+                <p className="text-sm text-gray-400 mb-4 font-medium">Try asking:</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {suggestionQuestions.map((suggestion, index) => (
                     <button
                       key={index}
                       onClick={() => handleSuggestionClick(suggestion)}
-                      className="px-4 py-3 text-sm bg-gradient-to-r from-emerald-100 to-green-100 dark:from-emerald-800/30 dark:to-green-800/30 text-emerald-700 dark:text-emerald-300 rounded-2xl hover:from-emerald-200 hover:to-green-200 dark:hover:from-emerald-700/40 dark:hover:to-green-700/40 transition-all duration-200 border border-emerald-200 dark:border-emerald-700/50 shadow-md hover:shadow-lg transform hover:scale-105 text-left"
+                      className="px-4 py-3 text-sm bg-gradient-to-r from-emerald-800/40 to-green-800/40 text-emerald-300 rounded-2xl hover:from-emerald-700/50 hover:to-green-700/50 transition-all duration-200 border border-emerald-700/50 shadow-md hover:shadow-lg transform hover:scale-105 text-left"
                     >
                       {suggestion}
                     </button>
@@ -232,7 +232,7 @@ export default function Chatbot() {
           )}
 
           {/* Input Area */}
-          <div className="border-t border-gray-200 dark:border-gray-700 p-6 sm:p-8 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm">
+          <div className="border-t border-gray-700 p-6 sm:p-8 bg-gray-800/80 backdrop-blur-sm">
             <div className="flex space-x-4">
               <div className="flex-1 relative">
                 <input
@@ -241,7 +241,7 @@ export default function Chatbot() {
                   onChange={(e) => setInputMessage(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Type your message..."
-                  className="w-full px-6 py-4 pr-12 border-2 border-gray-200 dark:border-gray-600 rounded-3xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 shadow-lg transition-all duration-200 text-sm"
+                  className="w-full px-6 py-4 pr-12 border-2 border-gray-600 rounded-3xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400 shadow-lg transition-all duration-200 text-sm"
                   disabled={isLoading}
                 />
               </div>
@@ -257,7 +257,7 @@ export default function Chatbot() {
                 )}
               </button>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 text-center">
+            <p className="text-xs text-gray-400 mt-3 text-center">
               Hydro specializes in renewable energy and sustainable technology
             </p>
           </div>
