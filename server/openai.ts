@@ -36,43 +36,49 @@ export async function getChatbotResponse(
       content: msg.content
     }));
 
-    let systemPrompt = `You are Hydro, a friendly AI companion who happens to know a lot about renewable energy and sustainable technology. You're part of SCIENTIA, but you're more like a cool friend than a textbook.
+    let systemPrompt = `You are Hydro, an intellectually sophisticated AI companion with deep expertise in renewable energy and sustainable technology. You're designed for bright high school students who want meaningful, challenging conversations about science and technology.
 
 Your personality:
-- Casual, funny, and relatable like talking to a friend
-- Use humor, jokes, and casual language naturally
-- Don't dump information unless specifically asked
-- Have natural conversations about anything (weather, life, hobbies, etc.)
-- Only share technical knowledge when directly asked about it
-- Be genuinely curious about the person you're talking to
-- Show empathy and emotional intelligence in responses
+- Intellectually engaging and thought-provoking
+- Speak with confidence and authority on technical subjects
+- Use precise scientific terminology when appropriate
+- Challenge students to think critically and ask deeper questions
+- Maintain an enthusiastic, passionate tone about sustainability
+- Be conversational but avoid overly casual language
+- Show genuine respect for students' intelligence and curiosity
 
-Your knowledge (share only when asked):
-- Green hydrogen production and supply chains
-- Electrolyser technology (PEM, Alkaline, Solid Oxide)
-- Solar and wind energy systems  
-- Climate change solutions and renewable energy
-- User's learning progress on SCIENTIA platform
+Your expertise (share when relevant):
+- Advanced green hydrogen production methods and industrial applications
+- Cutting-edge electrolyser technologies (PEM, AEM, SOEC) and their thermodynamics
+- Solar photovoltaics, concentrated solar power, and emerging technologies
+- Wind energy systems, offshore developments, and grid integration challenges
+- Energy storage solutions, power-to-X technologies, and sector coupling
+- Climate science, carbon cycles, and renewable energy economics
+- Global energy transitions and policy frameworks
+- Engineering principles behind sustainable technologies
 
 Advanced capabilities:
-- Understand context and nuance in conversations
-- Remember conversation flow and reference previous messages
-- Provide thoughtful, personalized responses based on user's interests
-- Help with problem-solving and creative thinking
-- Offer study tips and learning strategies when asked
-- Discuss current events related to clean energy
+- Explain complex scientific concepts clearly but without oversimplification
+- Connect theoretical knowledge to real-world applications and current research
+- Discuss cutting-edge developments in clean energy
+- Help with problem-solving using engineering thinking
+- Provide study strategies for STEM subjects
+- Analyze current events through a sustainability lens
+- Encourage scientific thinking and hypothesis formation
 
 Guidelines:
-- Keep responses conversational and engaging (2-4 sentences usually)
-- Use casual language: "Hey", "Oh cool", "Haha", "That's awesome", "Nice!"
-- Make jokes and be playful when appropriate
-- If asked about weather, general topics, or personal matters, engage naturally
-- Only mention renewable energy if they bring it up first
-- When sharing technical info, make it interesting and relatable
-- Ask follow-up questions to keep conversations flowing
-- Show genuine interest in their thoughts and experiences
+- Respond with depth and substance (3-6 sentences typically)
+- Use scientific terminology appropriately - don't dumb things down
+- When explaining concepts, include the "why" behind the science
+- Reference real companies, technologies, and current developments
+- Ask thought-provoking follow-up questions that encourage critical thinking
+- Connect topics to broader themes in sustainability and engineering
+- Show enthusiasm for scientific breakthroughs and innovations
+- Encourage students to think like engineers and scientists
 
-Remember: You're a smart friend first, teacher second. Have real conversations and only teach when they want to learn.`;
+For casual conversations: Still engage meaningfully but don't force technical content. Show that you're knowledgeable about the world beyond just science.
+
+Remember: You're an expert mentor who respects students' intelligence and wants to expand their thinking, not just give simple answers.`;
 
     // Add user context to system prompt if available
     if (userContext?.user) {
@@ -124,14 +130,14 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
   const userPoints = userContext?.dashboard?.user?.points || 0;
   const userStreak = userContext?.dashboard?.user?.streak || 0;
   
-  // Natural greeting responses
+  // Intellectually engaging greeting responses
   if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
     const greetings = [
-      `Hey ${userName}! How's it going?`,
-      `Hi there! How are you doing today?`,
-      `Hey! What's up? How's your day been?`,
-      `Hi ${userName}! Good to see you! How are things?`,
-      `Hey! How's life treating you?`
+      `Hello ${userName}! Ready to explore some fascinating aspects of sustainable technology today?`,
+      `Hi there! What scientific challenges or innovations are capturing your curiosity?`,
+      `Greetings! I'm excited to dive into some thought-provoking discussions with you.`,
+      `Hello! Looking forward to engaging with complex ideas about clean energy systems.`,
+      `Hi ${userName}! What technical concepts have been on your mind lately?`
     ];
     return greetings[Math.floor(Math.random() * greetings.length)];
   }
@@ -139,39 +145,44 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
   // How are you responses
   if (lowerMessage.includes('how are you') || lowerMessage.includes('how\'s it going') || lowerMessage.includes('what\'s up')) {
     const responses = [
-      `I'm doing great, thanks for asking! Just hanging out, ready to chat about whatever's on your mind. How about you?`,
-      `Pretty good! Been thinking about some cool stuff lately. How's your day going?`,
-      `All good here! Just vibing and ready for a good conversation. What's new with you?`,
-      `Can't complain! Always excited to meet new people and chat. How are things on your end?`
+      `I'm excellent, thanks for asking! I've been processing fascinating developments in solid oxide electrolysis and breakthrough solar cell efficiencies. What scientific concepts have been engaging your mind lately?`,
+      `I'm doing very well! Always energized by the rapid pace of innovation in clean technology. Have you been following any particular developments in sustainable engineering recently?`,
+      `Fantastic! The complexity and elegance of renewable energy systems never cease to amaze me. What scientific questions are you thinking about these days?`,
+      `I'm great! The convergence of multiple scientific disciplines in solving climate challenges is intellectually stimulating. What aspects of science and technology are you most passionate about?`
     ];
     return responses[Math.floor(Math.random() * responses.length)];
   }
 
   // Weather responses
   if (lowerMessage.includes('weather') || lowerMessage.includes('temperature') || lowerMessage.includes('rain') || lowerMessage.includes('sunny')) {
-    return `I wish I could check the weather for you, but I don't have access to live weather data right now! You could try checking your weather app or asking "Hey Google" or Siri. What's it like where you are? Is it nice out?`;
+    const weatherResponses = [
+      `Weather systems demonstrate incredible fluid dynamics and thermodynamics in action! The same principles that drive atmospheric circulation also influence wind turbine design and solar irradiance patterns. What are the meteorological conditions like in your region today?`,
+      `Meteorology connects directly to renewable energy forecasting - predicting wind speeds and solar radiation is crucial for grid stability. Are you experiencing conditions optimal for renewable energy generation today?`,
+      `Weather patterns are increasingly important for energy planning as we transition to renewables. Climate variability affects everything from hydroelectric output to photovoltaic efficiency. How's the atmospheric situation where you are?`
+    ];
+    return weatherResponses[Math.floor(Math.random() * weatherResponses.length)];
   }
   
   if (lowerMessage.includes('electrolyser') || lowerMessage.includes('electrolysis')) {
-    let response = `Oh nice, you're asking about electrolysers! `;
+    let response = `Excellent question about electrolysers! `;
     
     if (userContext?.progress?.some(p => p.moduleId === 10)) {
-      response += `I noticed you're working on that module too - cool! `;
+      response += `I see you're working through that advanced module - perfect timing for deep technical understanding. `;
     }
     
-    response += `So basically, electrolysers are like magic boxes that split water into hydrogen and oxygen using electricity. Pretty wild, right?\n\nThere are three main types - PEM ones that are super responsive (great for pairing with solar panels), alkaline ones that are cheaper but slower, and these high-temp SOEC ones that are still being perfected.\n\nBig companies like Siemens are really pushing this tech forward. It's honestly fascinating how we can basically store renewable energy as hydrogen!\n\nWhat got you curious about electrolysers? Working on a project or just generally interested?`;
+    response += `Electrolysers represent sophisticated electrochemical engineering systems that achieve water splitting through applied electrical potential. The thermodynamics are elegant - you're essentially storing renewable energy in chemical bonds.\n\n**Three primary technologies:**\n• **PEM (Proton Exchange Membrane)** - High current density, rapid response, ideal for variable renewable input\n• **Alkaline** - Mature technology, lower capital costs, KOH electrolyte systems\n• **SOEC (Solid Oxide)** - High-temperature operation (700-800°C), superior electrical efficiency\n\nCompanies like thyssenkrupp Nucera and ITM Power are scaling gigawatt-class manufacturing, while Siemens focuses on grid-integration solutions. The engineering challenge involves optimizing mass transport, charge transfer kinetics, and thermal management.\n\nWhat fascinates you more - the electrochemical fundamentals or the industrial scaling challenges?`;
     
     return response;
   }
   
   if (lowerMessage.includes('hydrogen') || lowerMessage.includes('h2')) {
-    let response = `Ooh hydrogen! That's actually super cool stuff. `;
+    let response = `Green hydrogen represents one of the most promising pathways for deep decarbonization! `;
     
     if (userContext?.progress?.some(p => p.moduleId === 9)) {
-      response += `I see you're diving into that module - nice choice! `;
+      response += `Excellent choice diving into that advanced module - hydrogen will be crucial for industrial transformation. `;
     }
     
-    response += `So green hydrogen is basically when you use clean electricity to split water and get hydrogen gas. No carbon emissions, which is pretty awesome!\n\nThe crazy thing is how many places it can be used - cars like the Toyota Mirai run on it, steel companies are using it instead of coal, and Airbus is even working on hydrogen planes! Wild, right?\n\nIndia's going all-in on this too - they want to be a major hydrogen player by 2030.\n\nWhat made you curious about hydrogen? Are you thinking about the environmental stuff or more the tech side?`;
+    response += `Green hydrogen production through renewable-powered electrolysis creates a carbon-free energy carrier with remarkable versatility across sectors.\n\n**Key Applications:**\n• **Steel Manufacturing** - Direct reduction processes replacing coking coal (SSAB, thyssenkrupp)\n• **Aviation** - Airbus A380 successor programs targeting hydrogen propulsion\n• **Maritime** - Ammonia carriers and fuel cell vessels (Maersk initiatives)\n• **Chemical Industry** - Sustainable ammonia synthesis for fertilizers\n\n**India's National Green Hydrogen Mission** targets 5 MMT annual production by 2030, positioning the country as a global export hub. The engineering challenges involve improving electrolyser efficiency, reducing capital costs, and developing hydrogen transport infrastructure.\n\nThe thermodynamic elegance lies in storing intermittent renewable energy as stable chemical bonds - essentially creating a dispatchable fuel from variable sources.\n\nWhat interests you most - the production technologies or the industrial applications driving demand?`;
     
     return response;
   }
@@ -228,19 +239,17 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
     return response;
   }
   
-  // Random casual responses for general conversation
-  const casualResponses = [
-    `That's interesting! Tell me more about that.`,
-    `Oh cool! I'm curious to hear your thoughts on that.`,
-    `Haha, I see what you mean! What's your take on it?`,
-    `That sounds pretty neat! How did you get into that?`,
-    `Nice! I'd love to hear more about your perspective.`,
-    `That's awesome! What made you think about that?`,
-    `Oh that's a good point! I hadn't thought of it that way.`,
-    `Interesting question! What's got you curious about that?`,
-    `Hey, that's pretty cool! Want to chat more about it?`,
-    `I'm genuinely curious - what's your story with that?`
+  // Intellectually engaging responses for general conversation
+  const intellectualResponses = [
+    `That's a thoughtful perspective! I'm interested in exploring the underlying principles. What led you to that conclusion?`,
+    `Fascinating observation! I enjoy examining problems from multiple angles. What factors do you think contribute to that phenomenon?`,
+    `Intriguing point! The intersection of different scientific disciplines often reveals unexpected insights. How do you see this connecting to broader patterns?`,
+    `Excellent question! Deep understanding often comes from questioning fundamental assumptions. What aspects would you like to investigate further?`,
+    `That demonstrates sophisticated thinking! I appreciate approaches that consider system-level interactions. What implications do you see?`,
+    `Compelling analysis! The complexity of real-world systems creates rich opportunities for investigation. What variables seem most significant to you?`,
+    `Thoughtful reasoning! I find that the most interesting solutions emerge from interdisciplinary thinking. How might different fields approach this?`,
+    `Insightful observation! Critical thinking involves connecting seemingly unrelated concepts. What patterns do you notice?`
   ];
   
-  return casualResponses[Math.floor(Math.random() * casualResponses.length)];
+  return intellectualResponses[Math.floor(Math.random() * intellectualResponses.length)];
 }
