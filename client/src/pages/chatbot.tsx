@@ -90,11 +90,7 @@ export default function Chatbot() {
 
   const suggestionQuestions = [
     "Hey! How's it going?",
-    "What's the weather like today?",
-    "Tell me something cool about hydrogen",
-    "How am I doing with my progress?",
-    "What's new with clean energy?",
-    "Any interesting tech news lately?"
+    "Tell me something cool about hydrogen"
   ];
 
   const handleSuggestionClick = (question: string) => {
