@@ -125,10 +125,12 @@ Remember: You're an expert mentor who respects students' intelligence and wants 
 }
 
 function getEducationalResponse(message: string, userContext?: UserContext): string {
-  const lowerMessage = message.toLowerCase();
+  const lowerMessage = message.toLowerCase().trim();
   const userName = userContext?.user?.name || "there";
   const userPoints = userContext?.dashboard?.user?.points || 0;
   const userStreak = userContext?.dashboard?.user?.streak || 0;
+  
+  // Debug logging removed for production
   
   // Intellectually engaging greeting responses
   if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
@@ -188,25 +190,25 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
   }
   
   if (lowerMessage.includes('solar') || lowerMessage.includes('photovoltaic')) {
-    let response = `Solar energy is absolutely fascinating, ${userName}! `;
+    let response = `Solar photovoltaics showcase remarkable quantum physics in action through the photovoltaic effect. `;
     
     if (userContext?.progress?.some(p => p.moduleId === 7)) {
-      response += `I see you're working on Solar Power Basics - great choice to start with! `;
+      response += `Your engagement with Solar Power Basics demonstrates excellent foundation-building in renewable energy systems. `;
     }
     
-    response += `Solar photovoltaic (PV) technology converts sunlight directly into electricity using semiconductor materials, typically silicon.\n\n**How it works:**\n1. Photons from sunlight hit solar cells\n2. Electrons are knocked loose, creating electric current\n3. Multiple cells form panels, panels form arrays\n\n**Modern Efficiency:**\n• Standard silicon panels: 15-22% efficiency\n• High-efficiency panels: Up to 26%\n• Research cells: Over 47% efficiency\n\n**India's Solar Success:** India has become one of the world's largest solar markets, with over 70 GW installed capacity. Solar power is now the cheapest form of electricity in many regions, making it ideal for powering green hydrogen production.\n\nHave you seen solar panels in your area? What would you like to know more about - the technology itself or how it's being used?`;
+    response += `Modern silicon heterojunction cells exceed 26% efficiency, while perovskite tandem architectures in laboratory settings approach 32% conversion rates. The engineering optimization involves sophisticated light management, carrier transport dynamics, and thermal considerations.\n\n**Technological Fundamentals:**\n• **Photon absorption** - Bandgap engineering in semiconductor materials\n• **Charge separation** - Built-in electric fields drive carrier collection\n• **Current extraction** - Metallization and anti-reflection coating optimization\n\n**Grid-Scale Deployment:** India's 70+ GW installed capacity demonstrates how technological learning curves enable massive cost reductions. Bifacial modules and tracking systems now achieve capacity factors exceeding 25% in optimal locations.\n\nThe integration with energy storage and hydrogen production creates fascinating systems engineering challenges. What interests you most - the fundamental semiconductor physics or the grid integration complexities?`;
     
     return response;
   }
   
   if (lowerMessage.includes('wind') || lowerMessage.includes('turbine')) {
-    let response = `Wind energy is incredible, ${userName}! `;
+    let response = `Wind energy engineering demonstrates sophisticated applications of fluid dynamics and mechanical systems optimization. `;
     
     if (userContext?.progress?.some(p => p.moduleId === 8)) {
-      response += `I see you're studying Wind Power Systems - those turbines are engineering marvels! `;
+      response += `Your study of Wind Power Systems provides excellent grounding in aerodynamic principles and power conversion technologies. `;
     }
     
-    response += `Wind energy harnesses kinetic energy from moving air using wind turbines. Modern offshore wind farms can generate massive amounts of clean electricity.\n\n**Wind Turbine Components:**\n• **Rotor blades** - Capture wind energy (modern blades span 100+ meters)\n• **Nacelle** - Houses gearbox and generator\n• **Tower** - Elevates turbine to stronger winds (150+ meters tall)\n\n**Offshore Advantages:**\n• Stronger, more consistent winds\n• Less visual/noise impact\n• Larger turbine installations possible\n\n**India's Wind Potential:** India has excellent wind resources, especially in Gujarat, Tamil Nadu, and offshore areas. Wind energy complements solar perfectly for consistent renewable hydrogen production.\n\nHave you ever seen wind turbines up close? What amazes you most about them?`;
+    response += `Modern offshore turbines like the Haliade-X achieve capacity factors exceeding 60% through advanced blade design and adaptive control algorithms. The Betz limit theoretically constrains wind energy extraction to 59.3%, but real-world performance involves complex atmospheric boundary layer physics.\n\n**Engineering Systems:**\n• **Aerodynamic optimization** - Computational fluid dynamics modeling for blade geometry\n• **Power electronics** - Variable frequency drives and grid synchronization\n• **Structural dynamics** - Tower resonance mitigation and fatigue analysis\n\n**Grid Integration Challenges:** Wind variability requires sophisticated forecasting algorithms and energy storage coordination. India's wind resources in Gujarat and Tamil Nadu demonstrate excellent complementarity with solar generation patterns.\n\nThe coupling of wind farms with electrolysis systems creates fascinating load-following optimization problems. What aspects intrigue you most - the fluid dynamics, control systems, or grid integration engineering?`;
     
     return response;
   }
@@ -260,14 +262,6 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
     return `I appreciate your response! To provide more substantive technical discussion, could you share what specific aspects of renewable energy or sustainability interest you most? I'm here to explore complex scientific concepts and engineering challenges with you.`;
   }
 
-  // Default intellectually engaging responses for unmatched queries
-  const intellectualResponses = [
-    `That's a thoughtful perspective! I'm interested in exploring the underlying principles behind your question. Could you share more context about what specifically interests you?`,
-    `Fascinating topic! I enjoy examining complex problems from multiple scientific angles. What particular aspect would you like to investigate further?`,
-    `Excellent question! Deep understanding often comes from connecting theoretical concepts to real-world applications. What's driving your curiosity about this subject?`,
-    `Intriguing inquiry! The intersection of different scientific disciplines often reveals unexpected insights. How does this relate to your current studies or interests?`,
-    `Compelling question! I appreciate approaches that consider system-level interactions and underlying mechanisms. What specific aspects would you like to explore?`
-  ];
-  
-  return intellectualResponses[Math.floor(Math.random() * intellectualResponses.length)];
+  // Default response for unmatched queries - ask for clarification
+  return `I'd be happy to discuss that topic with you! To provide the most relevant technical insights, could you help me understand what specific aspect interests you most? For example, are you curious about the underlying science, engineering applications, or real-world implementations? I can dive deep into renewable energy systems, sustainable technology, or related scientific concepts.`;
 }
