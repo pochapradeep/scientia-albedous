@@ -218,7 +218,10 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
   }
   
   // User stats when asked
-  if (lowerMessage.includes('progress') || lowerMessage.includes('points') || lowerMessage.includes('streak') || lowerMessage.includes('stats') || lowerMessage.includes('how am i doing')) {
+  if (lowerMessage.includes('progress') || lowerMessage.includes('points') || lowerMessage.includes('streak') || 
+      lowerMessage.includes('stats') || lowerMessage.includes('status') || lowerMessage.includes('how am i doing') ||
+      lowerMessage.includes('how is my') || lowerMessage.includes('my progress') || lowerMessage.includes('my status')) {
+
     let response = `Your academic progress demonstrates strong commitment to systematic learning. `;
     
     if (userPoints > 0) {
