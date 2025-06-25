@@ -211,44 +211,62 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
     return response;
   }
   
-  if (lowerMessage.includes('climate') || lowerMessage.includes('carbon')) {
-    let response = `Oh climate stuff - yeah that's pretty important! `;
-    
-    response += `So basically we're in this situation where burning fossil fuels is heating up the planet, but renewable energy and hydrogen are like the superheroes coming to save the day.\n\nThe challenge is we need to keep warming under 1.5°C, and energy makes up most of our emissions. But the cool thing is solar and wind are now the cheapest electricity sources!\n\nIndia's actually doing some impressive stuff - they're way ahead on their climate targets and planning 500 GW of renewables by 2030.\n\nWhat gets you interested in climate action? Is it the environmental side or more the technology solutions?`;
-    
-    return response;
+  if (lowerMessage.includes('climate') || lowerMessage.includes('warming') || lowerMessage.includes('carbon')) {
+    return `Climate science reveals the intricate coupling between atmospheric chemistry, radiative forcing, and energy systems. The exponential growth in renewable deployment - 260 GW added globally in 2022 - demonstrates how engineering solutions can address planetary-scale challenges. Carbon intensity of electricity generation has dropped 50% in many regions through technological innovation. India's National Green Hydrogen Mission and 500 GW renewable target by 2030 represent systematic approaches to decarbonization. The engineering challenge involves optimizing intermittent renewable integration while maintaining grid stability. Which fascinates you more: the atmospheric physics of climate change or the engineering solutions for mitigation?`;
   }
   
   // User stats when asked
   if (lowerMessage.includes('progress') || lowerMessage.includes('points') || lowerMessage.includes('streak') || lowerMessage.includes('stats') || lowerMessage.includes('how am i doing')) {
-    let response = `Let me check your stats! `;
+    let response = `Your academic progress demonstrates strong commitment to systematic learning. `;
     
     if (userPoints > 0) {
-      response += `You've racked up ${userPoints} points - not bad at all! `;
+      response += `You've accumulated ${userPoints} points through consistent engagement with complex technical content. `;
     }
     
     if (userStreak > 0) {
-      response += `Plus you're on a ${userStreak}-day streak, which is pretty impressive. `;
+      response += `Your ${userStreak}-day learning streak shows disciplined approach to mastering challenging concepts. `;
     }
     
     if (userContext?.badges && userContext.badges.length > 0) {
-      response += `Oh and you've got these badges: ${userContext.badges.map(b => b.name).join(', ')}. Nice! `;
+      response += `Your earned achievements include: ${userContext.badges.map(b => b.name).join(', ')} - indicating solid foundational understanding. `;
     }
     
-    response += `Keep it up! You're doing great.`;
+    response += `This systematic approach to understanding renewable energy systems will serve you well in advanced STEM fields. What technical concepts are you finding most challenging or intriguing?`;
     return response;
   }
   
-  // Intellectually engaging responses for general conversation
+  // Check for learning and study questions
+  if (lowerMessage.includes('learn') || lowerMessage.includes('study') || lowerMessage.includes('module') || lowerMessage.includes('course')) {
+    return `Mastering clean energy technologies requires understanding multiple scientific disciplines - from quantum mechanics in semiconductors to thermodynamics in energy conversion systems. The field evolves rapidly, with breakthrough research from institutions like NREL and Fraunhofer ISE constantly advancing the state of the art. These technical foundations will be crucial as you develop problem-solving skills for the energy transition. Which scientific principles are you most excited to explore in depth?`;
+  }
+
+  // Check for renewable energy general questions
+  if (lowerMessage.includes('renewable') || lowerMessage.includes('clean energy') || lowerMessage.includes('sustainable') || lowerMessage.includes('green')) {
+    return `Renewable energy systems represent sophisticated integration of multiple engineering disciplines - from semiconductor physics in solar cells to control theory in grid-tied inverters. India's renewable capacity additions demonstrate how technological learning curves drive cost reductions and enable massive scaling. Companies like Adani Green and ReNew Power are deploying gigawatt-scale projects that require advanced grid integration strategies. What technical aspects of these systems capture your engineering curiosity most?`;
+  }
+
+  // Check for wind energy questions
+  if (lowerMessage.includes('wind') || lowerMessage.includes('turbine')) {
+    return `Wind energy engineering demonstrates beautiful applications of fluid dynamics and mechanical systems. Modern offshore turbines like the Haliade-X achieve capacity factors over 60% through sophisticated aerodynamic design and adaptive control systems. The Betz limit constrains theoretical maximum efficiency to 59.3%, but real-world factors like wake effects and atmospheric boundary layer physics create complex optimization problems. What aspects intrigue you most - the aerodynamics, power electronics, or grid integration challenges?`;
+  }
+
+  // Check for thanks or appreciation
+  if (lowerMessage.includes('thank') || lowerMessage.includes('thanks') || lowerMessage.includes('appreciate')) {
+    return `You're very welcome! I find these technical discussions intellectually stimulating. The complexity of renewable energy systems creates rich opportunities for scientific exploration. Feel free to dive deeper into any concept that captures your curiosity - whether it's the fundamental physics, engineering applications, or systems integration challenges.`;
+  }
+
+  // Check for simple yes/no or short responses
+  if (lowerMessage.match(/^(yes|no|yeah|nah|ok|okay|sure|maybe)$/)) {
+    return `I appreciate your response! To provide more substantive technical discussion, could you share what specific aspects of renewable energy or sustainability interest you most? I'm here to explore complex scientific concepts and engineering challenges with you.`;
+  }
+
+  // Default intellectually engaging responses for unmatched queries
   const intellectualResponses = [
-    `That's a thoughtful perspective! I'm interested in exploring the underlying principles. What led you to that conclusion?`,
-    `Fascinating observation! I enjoy examining problems from multiple angles. What factors do you think contribute to that phenomenon?`,
-    `Intriguing point! The intersection of different scientific disciplines often reveals unexpected insights. How do you see this connecting to broader patterns?`,
-    `Excellent question! Deep understanding often comes from questioning fundamental assumptions. What aspects would you like to investigate further?`,
-    `That demonstrates sophisticated thinking! I appreciate approaches that consider system-level interactions. What implications do you see?`,
-    `Compelling analysis! The complexity of real-world systems creates rich opportunities for investigation. What variables seem most significant to you?`,
-    `Thoughtful reasoning! I find that the most interesting solutions emerge from interdisciplinary thinking. How might different fields approach this?`,
-    `Insightful observation! Critical thinking involves connecting seemingly unrelated concepts. What patterns do you notice?`
+    `That's a thoughtful perspective! I'm interested in exploring the underlying principles behind your question. Could you share more context about what specifically interests you?`,
+    `Fascinating topic! I enjoy examining complex problems from multiple scientific angles. What particular aspect would you like to investigate further?`,
+    `Excellent question! Deep understanding often comes from connecting theoretical concepts to real-world applications. What's driving your curiosity about this subject?`,
+    `Intriguing inquiry! The intersection of different scientific disciplines often reveals unexpected insights. How does this relate to your current studies or interests?`,
+    `Compelling question! I appreciate approaches that consider system-level interactions and underlying mechanisms. What specific aspects would you like to explore?`
   ];
   
   return intellectualResponses[Math.floor(Math.random() * intellectualResponses.length)];
