@@ -132,39 +132,20 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
   
   // Debug logging removed for production
   
-  // Intellectually engaging greeting responses
-  if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
-    const greetings = [
-      `Hello ${userName}! Ready to explore some fascinating aspects of sustainable technology today?`,
-      `Hi there! What scientific challenges or innovations are capturing your curiosity?`,
-      `Greetings! I'm excited to dive into some thought-provoking discussions with you.`,
-      `Hello! Looking forward to engaging with complex ideas about clean energy systems.`,
-      `Hi ${userName}! What technical concepts have been on your mind lately?`
-    ];
-    return greetings[Math.floor(Math.random() * greetings.length)];
+  // Check for hydrogen/electrolyser questions FIRST (before greetings to avoid "hi" false matches)
+  if (lowerMessage.includes('hydrogen') || lowerMessage.includes('h2')) {
+
+    let response = `Green hydrogen represents one of the most promising pathways for deep decarbonization! `;
+    
+    if (userContext?.progress?.some(p => p.moduleId === 9)) {
+      response += `Excellent choice diving into that advanced module - hydrogen will be crucial for industrial transformation. `;
+    }
+    
+    response += `Green hydrogen production through renewable-powered electrolysis creates a carbon-free energy carrier with remarkable versatility across sectors.\n\n**Key Applications:**\n• **Steel Manufacturing** - Direct reduction processes replacing coking coal (SSAB, thyssenkrupp)\n• **Aviation** - Airbus A380 successor programs targeting hydrogen propulsion\n• **Maritime** - Ammonia carriers and fuel cell vessels (Maersk initiatives)\n• **Chemical Industry** - Sustainable ammonia synthesis for fertilizers\n\n**India's National Green Hydrogen Mission** targets 5 MMT annual production by 2030, positioning the country as a global export hub. The engineering challenges involve improving electrolyser efficiency, reducing capital costs, and developing hydrogen transport infrastructure.\n\nThe thermodynamic elegance lies in storing intermittent renewable energy as stable chemical bonds - essentially creating a dispatchable fuel from variable sources.\n\nWhat interests you most - the production technologies or the industrial applications driving demand?`;
+    
+    return response;
   }
 
-  // How are you responses
-  if (lowerMessage.includes('how are you') || lowerMessage.includes('how\'s it going') || lowerMessage.includes('what\'s up')) {
-    const responses = [
-      `I'm excellent, thanks for asking! I've been processing fascinating developments in solid oxide electrolysis and breakthrough solar cell efficiencies. What scientific concepts have been engaging your mind lately?`,
-      `I'm doing very well! Always energized by the rapid pace of innovation in clean technology. Have you been following any particular developments in sustainable engineering recently?`,
-      `Fantastic! The complexity and elegance of renewable energy systems never cease to amaze me. What scientific questions are you thinking about these days?`,
-      `I'm great! The convergence of multiple scientific disciplines in solving climate challenges is intellectually stimulating. What aspects of science and technology are you most passionate about?`
-    ];
-    return responses[Math.floor(Math.random() * responses.length)];
-  }
-
-  // Weather responses
-  if (lowerMessage.includes('weather') || lowerMessage.includes('temperature') || lowerMessage.includes('rain') || lowerMessage.includes('sunny')) {
-    const weatherResponses = [
-      `Weather systems demonstrate incredible fluid dynamics and thermodynamics in action! The same principles that drive atmospheric circulation also influence wind turbine design and solar irradiance patterns. What are the meteorological conditions like in your region today?`,
-      `Meteorology connects directly to renewable energy forecasting - predicting wind speeds and solar radiation is crucial for grid stability. Are you experiencing conditions optimal for renewable energy generation today?`,
-      `Weather patterns are increasingly important for energy planning as we transition to renewables. Climate variability affects everything from hydroelectric output to photovoltaic efficiency. How's the atmospheric situation where you are?`
-    ];
-    return weatherResponses[Math.floor(Math.random() * weatherResponses.length)];
-  }
-  
   if (lowerMessage.includes('electrolyser') || lowerMessage.includes('electrolysis')) {
     let response = `Excellent question about electrolysers! `;
     
@@ -176,18 +157,37 @@ function getEducationalResponse(message: string, userContext?: UserContext): str
     
     return response;
   }
-  
-  if (lowerMessage.includes('hydrogen') || lowerMessage.includes('h2')) {
-    let response = `Green hydrogen represents one of the most promising pathways for deep decarbonization! `;
-    
-    if (userContext?.progress?.some(p => p.moduleId === 9)) {
-      response += `Excellent choice diving into that advanced module - hydrogen will be crucial for industrial transformation. `;
-    }
-    
-    response += `Green hydrogen production through renewable-powered electrolysis creates a carbon-free energy carrier with remarkable versatility across sectors.\n\n**Key Applications:**\n• **Steel Manufacturing** - Direct reduction processes replacing coking coal (SSAB, thyssenkrupp)\n• **Aviation** - Airbus A380 successor programs targeting hydrogen propulsion\n• **Maritime** - Ammonia carriers and fuel cell vessels (Maersk initiatives)\n• **Chemical Industry** - Sustainable ammonia synthesis for fertilizers\n\n**India's National Green Hydrogen Mission** targets 5 MMT annual production by 2030, positioning the country as a global export hub. The engineering challenges involve improving electrolyser efficiency, reducing capital costs, and developing hydrogen transport infrastructure.\n\nThe thermodynamic elegance lies in storing intermittent renewable energy as stable chemical bonds - essentially creating a dispatchable fuel from variable sources.\n\nWhat interests you most - the production technologies or the industrial applications driving demand?`;
-    
-    return response;
+
+  // Intellectually engaging greeting responses (use word boundaries to avoid false matches)
+  if (lowerMessage.match(/^(hello|hi|hey|greetings)\b/) || 
+      lowerMessage.match(/^(good\s+(morning|afternoon|evening))\b/) ||
+      lowerMessage.match(/^(hi\s+there|hello\s+there|hey\s+there)\b/) ||
+      lowerMessage.match(/\b(how\s+are\s+you|how's\s+it\s+going|what's\s+up)(\?|$)/)) {
+    const greetings = [
+      `Hello ${userName}! Ready to explore some fascinating aspects of sustainable technology today?`,
+      `Hi there! What scientific challenges or innovations are capturing your curiosity?`,
+      `Greetings! I'm excited to dive into some thought-provoking discussions with you.`,
+      `Hello! Looking forward to engaging with complex ideas about clean energy systems.`,
+      `Hi ${userName}! What technical concepts have been on your mind lately?`
+    ];
+    return greetings[Math.floor(Math.random() * greetings.length)];
   }
+
+  // Remove duplicate how are you handling since it's now in greetings above
+
+  // Weather responses
+  if (lowerMessage.includes('weather') || lowerMessage.includes('temperature') || lowerMessage.includes('rain') || lowerMessage.includes('sunny')) {
+    const weatherResponses = [
+      `Weather systems demonstrate incredible fluid dynamics and thermodynamics in action! The same principles that drive atmospheric circulation also influence wind turbine design and solar irradiance patterns. What are the meteorological conditions like in your region today?`,
+      `Meteorology connects directly to renewable energy forecasting - predicting wind speeds and solar radiation is crucial for grid stability. Are you experiencing conditions optimal for renewable energy generation today?`,
+      `Weather patterns are increasingly important for energy planning as we transition to renewables. Climate variability affects everything from hydroelectric output to photovoltaic efficiency. How's the atmospheric situation where you are?`
+    ];
+    return weatherResponses[Math.floor(Math.random() * weatherResponses.length)];
+  }
+  
+  // Electrolyser questions already handled above in priority order
+  
+  // Hydrogen questions already handled above in priority order
   
   if (lowerMessage.includes('solar') || lowerMessage.includes('photovoltaic')) {
     let response = `Solar photovoltaics showcase remarkable quantum physics in action through the photovoltaic effect. `;
