@@ -285,7 +285,7 @@ export default function Welcome() {
               <CardHeader className="text-center">
                 <div className="flex items-center justify-center space-x-2 mb-2">
                   <BookOpen className="h-8 w-8 text-blue-600" />
-                  <CardTitle className="text-xl text-gray-900 dark:text-white">Student Mode</CardTitle>
+                  <CardTitle className="text-xl text-gray-900 dark:text-white">Student Login</CardTitle>
                 </div>
                 <CardDescription className="text-base">
                   Full access to learning modules, progress tracking, communities, and AI chatbot
@@ -322,7 +322,7 @@ export default function Welcome() {
               <CardHeader className="text-center">
                 <div className="flex items-center justify-center space-x-2 mb-2">
                   <Building2 className="h-8 w-8 text-blue-600" />
-                  <CardTitle className="text-xl text-gray-900 dark:text-white">Industry Mode</CardTitle>
+                  <CardTitle className="text-xl text-gray-900 dark:text-white">Industry Login</CardTitle>
                 </div>
                 <CardDescription className="text-base">
                   Professional platform for renewable energy companies

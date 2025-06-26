@@ -85,7 +85,7 @@ SCIENTIA is a comprehensive gamified renewable energy learning platform targetin
 
 ### Welcome Page Implementation (January 26, 2025)
 - **New Feature**: Created comprehensive "Welcome to SCIENTIA" landing page
-- Implemented dual mode selection (Student Mode + Industry Mode) with authentication
+- Implemented dual mode selection (Student Login + Industry Login) with authentication
 - Added "Continue as Guest" option for immediate platform access
 - Features overview showcasing AI chatbot, gamification, and community learning
 - Professional design with blue water droplet logo and enhanced gradient backgrounds
