@@ -5,56 +5,56 @@
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(222.2, 84%, 4.9%);
-  --muted: hsl(210, 50%, 96%);
-  --muted-foreground: hsl(215.4, 20%, 50%);
+  --muted: hsl(210, 35%, 97%);
+  --muted-foreground: hsl(215.4, 15%, 55%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(222.2, 84%, 4.9%);
   --card: hsl(0, 0%, 100%);
   --card-foreground: hsl(222.2, 84%, 4.9%);
-  --border: hsl(214.3, 40%, 88%);
-  --input: hsl(214.3, 40%, 88%);
-  --primary: hsl(142.1, 82%, 42%);
+  --border: hsl(214.3, 25%, 92%);
+  --input: hsl(214.3, 25%, 92%);
+  --primary: hsl(142.1, 60%, 55%);
   --primary-foreground: hsl(355.7, 100%, 97.3%);
-  --secondary: hsl(199.1, 92%, 52%);
+  --secondary: hsl(199.1, 70%, 65%);
   --secondary-foreground: hsl(210, 40%, 98%);
-  --accent: hsl(263.4, 75%, 55%);
+  --accent: hsl(263.4, 55%, 70%);
   --accent-foreground: hsl(210, 40%, 98%);
-  --warning: hsl(35.5, 95%, 38%);
+  --warning: hsl(35.5, 75%, 55%);
   --warning-foreground: hsl(48, 96%, 89%);
-  --destructive: hsl(0, 88%, 65%);
+  --destructive: hsl(0, 70%, 75%);
   --destructive-foreground: hsl(210, 40%, 98%);
   --ring: hsl(222.2, 84%, 4.9%);
   --radius: 0.75rem;
 
   /* Custom colors for renewable energy theme */
-  --green-primary: hsl(142.1, 82%, 42%);
-  --green-primary-dark: hsl(160.1, 88%, 45%);
-  --blue-secondary: hsl(199.1, 92%, 52%);
-  --purple-accent: hsl(263.4, 75%, 55%);
-  --orange-warning: hsl(35.5, 95%, 38%);
-  --red-danger: hsl(0, 88%, 65%);
+  --green-primary: hsl(142.1, 60%, 55%);
+  --green-primary-dark: hsl(160.1, 65%, 60%);
+  --blue-secondary: hsl(199.1, 70%, 65%);
+  --purple-accent: hsl(263.4, 55%, 70%);
+  --orange-warning: hsl(35.5, 75%, 55%);
+  --red-danger: hsl(0, 70%, 75%);
 }
 
 .dark {
-  --background: hsl(222.2, 84%, 6%);
+  --background: hsl(222.2, 50%, 8%);
   --foreground: hsl(210, 40%, 98%);
-  --muted: hsl(217.2, 40%, 20%);
-  --muted-foreground: hsl(215, 25%, 70%);
-  --popover: hsl(222.2, 84%, 6%);
+  --muted: hsl(217.2, 25%, 25%);
+  --muted-foreground: hsl(215, 20%, 75%);
+  --popover: hsl(222.2, 50%, 8%);
   --popover-foreground: hsl(210, 40%, 98%);
-  --card: hsl(222.2, 84%, 8%);
+  --card: hsl(222.2, 40%, 12%);
   --card-foreground: hsl(210, 40%, 98%);
-  --border: hsl(217.2, 40%, 22%);
-  --input: hsl(217.2, 40%, 22%);
-  --primary: hsl(142.1, 82%, 42%);
+  --border: hsl(217.2, 25%, 28%);
+  --input: hsl(217.2, 25%, 28%);
+  --primary: hsl(142.1, 60%, 55%);
   --primary-foreground: hsl(355.7, 100%, 97.3%);
-  --secondary: hsl(217.2, 40%, 22%);
+  --secondary: hsl(217.2, 25%, 28%);
   --secondary-foreground: hsl(210, 40%, 98%);
-  --accent: hsl(217.2, 40%, 25%);
+  --accent: hsl(217.2, 25%, 32%);
   --accent-foreground: hsl(210, 40%, 98%);
-  --destructive: hsl(0, 75%, 45%);
+  --destructive: hsl(0, 55%, 60%);
   --destructive-foreground: hsl(210, 40%, 98%);
-  --ring: hsl(212.7, 35%, 85%);
+  --ring: hsl(212.7, 25%, 88%);
 }
 
 @layer base {
