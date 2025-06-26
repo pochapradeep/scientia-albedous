@@ -1,4 +1,4 @@
-import { Bell, Menu, Coins, User, BookOpen, Award, Calendar, Info, Users, Bot } from "lucide-react";
+import { Bell, Menu, Coins, User, BookOpen, Award, Calendar, Info, Users, Bot, Droplets } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -28,13 +28,14 @@ export default function Header({ user, activeSection, onSectionChange }: HeaderP
         <div className="flex items-center justify-between h-16">
           {/* Logo and Brand */}
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary to-green-600 rounded-lg flex items-center justify-center">
-              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
-              </svg>
+            <div className="relative">
+              <Droplets className="h-8 w-8 text-blue-600 drop-shadow-lg" />
+              <div className="absolute inset-0 bg-blue-200 rounded-full blur-md opacity-30"></div>
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-900">SCIENTIA</h1>
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-emerald-600 via-blue-600 to-emerald-500 bg-clip-text text-transparent">
+                SCIENTIA
+              </h1>
               <p className="text-xs text-slate-500 hidden sm:block">Green Energy Learning</p>
             </div>
           </div>
