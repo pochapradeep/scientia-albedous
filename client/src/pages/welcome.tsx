@@ -233,125 +233,164 @@ export default function Welcome() {
     <div className="min-h-screen bg-gradient-to-br from-emerald-100 to-blue-100 dark:from-gray-800 dark:to-gray-700">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center space-x-3 mb-6">
-            <Droplets className="h-12 w-12 text-blue-600" />
-            <h1 className="text-5xl font-bold text-gray-900 dark:text-white">SCIENTIA</h1>
+        <div className="text-center mb-20">
+          <div className="flex items-center justify-center space-x-3 mb-8">
+            <div className="relative">
+              <Droplets className="h-16 w-16 text-blue-600 drop-shadow-lg" />
+              <div className="absolute inset-0 bg-blue-200 rounded-full blur-xl opacity-30"></div>
+            </div>
+            <h1 className="text-6xl font-bold bg-gradient-to-r from-emerald-600 via-blue-600 to-emerald-500 bg-clip-text text-transparent">
+              SCIENTIA
+            </h1>
           </div>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="text-2xl text-gray-700 dark:text-gray-200 max-w-3xl mx-auto leading-relaxed font-light">
             A gamified renewable energy learning ecosystem powered by AI, designed to inspire the next generation of sustainable technology leaders
           </p>
         </div>
 
         {/* Main Content Layout */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-16 items-start mt-16">
           {/* Left Side - Vision */}
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Our Vision</h2>
-            <div className="prose prose-lg text-gray-700 dark:text-gray-300">
-              <p className="text-lg leading-relaxed">
-                SCIENTIA envisions a world where renewable energy education transcends traditional boundaries through innovative technology and community collaboration. We believe that the future of sustainable energy lies in empowering both students and industry professionals with cutting-edge knowledge, practical skills, and meaningful connections.
-              </p>
-              <p className="text-lg leading-relaxed">
-                Our platform bridges the gap between academic learning and industry application, creating a dynamic ecosystem where theoretical knowledge meets real-world innovation. Through AI-driven personalization, gamified experiences, and collaborative communities, we're building the next generation of renewable energy leaders who will drive India's green transformation.
-              </p>
-              <p className="text-lg leading-relaxed">
-                Join us in this mission to democratize renewable energy education and create sustainable solutions for tomorrow's challenges.
-              </p>
+          <div className="space-y-8">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl blur-sm opacity-20"></div>
+              <div className="relative bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl p-8 shadow-2xl">
+                <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
+                  <div className="w-2 h-8 bg-white rounded-full mr-3"></div>
+                  Our Vision
+                </h2>
+                <div className="space-y-6 text-emerald-50">
+                  <p className="text-lg leading-relaxed font-medium">
+                    SCIENTIA envisions a world where renewable energy education transcends traditional boundaries through innovative technology and community collaboration. We believe that the future of sustainable energy lies in empowering both students and industry professionals with cutting-edge knowledge, practical skills, and meaningful connections.
+                  </p>
+                  <p className="text-lg leading-relaxed font-medium">
+                    Our platform bridges the gap between academic learning and industry application, creating a dynamic ecosystem where theoretical knowledge meets real-world innovation. Through AI-driven personalization, gamified experiences, and collaborative communities, we're building the next generation of renewable energy leaders who will drive India's green transformation.
+                  </p>
+                  <p className="text-lg leading-relaxed font-semibold text-white">
+                    Join us in this mission to democratize renewable energy education and create sustainable solutions for tomorrow's challenges.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Right Side - Login Modes */}
-          <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Choose Your Access</h2>
+          <div className="space-y-8">
+            <div className="text-center">
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent mb-3">
+                Choose Your Access
+              </h2>
+              <p className="text-gray-600 dark:text-gray-300 text-lg">
+                Select your preferred way to explore SCIENTIA
+              </p>
+            </div>
             
-            <div className="grid gap-6">
-              <Card className="cursor-pointer hover:shadow-lg transition-shadow border-2 hover:border-emerald-500 dark:hover:border-emerald-400"
-                    onClick={handleStudentModeSelect}>
-                <CardHeader className="text-center">
-                  <div className="flex items-center justify-center space-x-2 mb-2">
-                    <BookOpen className="h-8 w-8 text-blue-600" />
-                    <CardTitle className="text-xl text-gray-900 dark:text-white">Student Login</CardTitle>
-                  </div>
-                  <CardDescription className="text-base">
-                    Full access to learning modules, progress tracking, communities, and AI chatbot
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-2 gap-4 text-sm">
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
-                        <span className="text-gray-700 dark:text-gray-300">Progress tracking & badges</span>
+            <div className="grid gap-8">
+              <div className="relative group">
+                <div className="absolute inset-0 bg-gradient-to-br from-emerald-400 to-green-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-300"></div>
+                <Card className="relative cursor-pointer hover:shadow-2xl transition-all duration-300 border-2 border-emerald-200 hover:border-emerald-400 dark:hover:border-emerald-400 transform hover:-translate-y-1 bg-white/80 backdrop-blur-sm"
+                      onClick={handleStudentModeSelect}>
+                  <CardHeader className="text-center pb-4">
+                    <div className="flex items-center justify-center space-x-3 mb-3">
+                      <div className="relative">
+                        <BookOpen className="h-10 w-10 text-emerald-600" />
+                        <div className="absolute inset-0 bg-emerald-200 rounded-full blur-md opacity-40"></div>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
-                        <span className="text-gray-700 dark:text-gray-300">School leaderboards</span>
+                      <CardTitle className="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">
+                        Student Login
+                      </CardTitle>
+                    </div>
+                    <CardDescription className="text-base text-gray-600 dark:text-gray-300">
+                      Full access to learning modules, progress tracking, communities, and AI chatbot
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-2 gap-4 text-sm">
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-emerald-400 to-green-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Progress tracking & badges</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-emerald-400 to-green-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">School leaderboards</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-emerald-400 to-green-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Community participation</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-emerald-400 to-green-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">AI-powered learning assistant</span>
+                        </div>
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
-                        <span className="text-gray-700 dark:text-gray-300">Community participation</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
-                        <span className="text-gray-700 dark:text-gray-300">AI-powered learning assistant</span>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </div>
 
-              <Card className="cursor-pointer hover:shadow-lg transition-shadow border-2 hover:border-blue-500 dark:hover:border-blue-400"
-                    onClick={handleIndustryModeSelect}>
-                <CardHeader className="text-center">
-                  <div className="flex items-center justify-center space-x-2 mb-2">
-                    <Building2 className="h-8 w-8 text-blue-600" />
-                    <CardTitle className="text-xl text-gray-900 dark:text-white">Industry Login</CardTitle>
-                  </div>
-                  <CardDescription className="text-base">
-                    Professional platform for renewable energy companies
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-2 gap-4 text-sm">
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        <span className="text-gray-700 dark:text-gray-300">Talent discovery & recruitment</span>
+              <div className="relative group">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-300"></div>
+                <Card className="relative cursor-pointer hover:shadow-2xl transition-all duration-300 border-2 border-blue-200 hover:border-blue-400 dark:hover:border-blue-400 transform hover:-translate-y-1 bg-white/80 backdrop-blur-sm"
+                      onClick={handleIndustryModeSelect}>
+                  <CardHeader className="text-center pb-4">
+                    <div className="flex items-center justify-center space-x-3 mb-3">
+                      <div className="relative">
+                        <Building2 className="h-10 w-10 text-blue-600" />
+                        <div className="absolute inset-0 bg-blue-200 rounded-full blur-md opacity-40"></div>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        <span className="text-gray-700 dark:text-gray-300">CSR impact tracking</span>
+                      <CardTitle className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                        Industry Login
+                      </CardTitle>
+                    </div>
+                    <CardDescription className="text-base text-gray-600 dark:text-gray-300">
+                      Professional platform for renewable energy companies
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-2 gap-4 text-sm">
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Talent discovery & recruitment</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">CSR impact tracking</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Workshop facilitation</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Content collaboration</span>
+                        </div>
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        <span className="text-gray-700 dark:text-gray-300">Workshop facilitation</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        <span className="text-gray-700 dark:text-gray-300">Content collaboration</span>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
 
             {/* Continue as Guest */}
-            <div className="text-center">
-              <Button
-                variant="ghost"
-                onClick={() => setLocation("/dashboard")}
-                className="text-gray-600 dark:text-gray-400 hover:text-emerald-600"
-              >
-                Continue as Guest
-                <ChevronRight className="h-4 w-4 ml-2" />
-              </Button>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+            <div className="text-center mt-8">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-gray-400 to-gray-500 rounded-xl blur opacity-20"></div>
+                <Button
+                  variant="ghost"
+                  onClick={() => setLocation("/dashboard")}
+                  className="relative bg-white/60 backdrop-blur-sm border border-gray-300 hover:bg-gray-50 hover:border-emerald-400 text-gray-700 hover:text-emerald-700 transition-all duration-300 px-6 py-3 rounded-xl shadow-lg"
+                >
+                  Continue as Guest
+                  <ChevronRight className="h-5 w-5 ml-2" />
+                </Button>
+              </div>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-3 font-medium">
                 Explore the platform with limited features
               </p>
             </div>
@@ -359,8 +398,13 @@ export default function Welcome() {
         </div>
 
         {/* Footer */}
-        <div className="text-center mt-16 pt-8 border-t border-gray-200 dark:border-gray-700">
-          <p className="text-gray-600 dark:text-gray-400">
+        <div className="text-center mt-20 pt-12 border-t border-emerald-200 dark:border-gray-600">
+          <div className="flex items-center justify-center space-x-2 mb-4">
+            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+            <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" style={{animationDelay: '1s'}}></div>
+          </div>
+          <p className="text-gray-600 dark:text-gray-400 text-lg font-medium">
             Designed for the youth • Empowering sustainable technology education
           </p>
         </div>
