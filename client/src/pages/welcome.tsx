@@ -227,7 +227,7 @@ export default function Welcome() {
         {/* Footer */}
         <div className="text-center mt-16 pt-8 border-t border-gray-200 dark:border-gray-700">
           <p className="text-gray-600 dark:text-gray-400">
-            Designed for DPS Vizag • Empowering sustainable technology education
+            Designed for the youth • Empowering sustainable technology education
           </p>
         </div>
       </div>
