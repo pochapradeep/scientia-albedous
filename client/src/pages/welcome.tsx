@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Droplets, Zap, Users, BookOpen, ChevronRight, Leaf } from "lucide-react";
+import { Droplets, Zap, Users, BookOpen, ChevronRight, Leaf, Building2 } from "lucide-react";
 
 export default function Welcome() {
   const [, setLocation] = useLocation();
@@ -17,9 +17,18 @@ export default function Welcome() {
     setShowAuth(true);
   };
 
+  const handleIndustryModeSelect = () => {
+    setSelectedMode("industry");
+    setShowAuth(true);
+  };
+
   const handleContinueWithoutLogin = () => {
-    // For now, navigate directly to the main application
-    setLocation("/dashboard");
+    // Navigate based on selected mode
+    if (selectedMode === "industry") {
+      setLocation("/industry-dashboard");
+    } else {
+      setLocation("/dashboard");
+    }
   };
 
   if (showAuth && selectedMode === "student") {
@@ -99,6 +108,107 @@ export default function Welcome() {
               variant="ghost"
               onClick={handleContinueWithoutLogin}
               className="text-gray-600 dark:text-gray-400 hover:text-emerald-600"
+            >
+              Continue without login
+              <ChevronRight className="h-4 w-4 ml-1" />
+            </Button>
+          </div>
+
+          <div className="text-center">
+            <Button
+              variant="outline"
+              onClick={() => setShowAuth(false)}
+              className="text-sm"
+            >
+              ← Back to mode selection
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (showAuth && selectedMode === "industry") {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4">
+        <div className="w-full max-w-md space-y-6">
+          <div className="text-center space-y-2">
+            <div className="flex items-center justify-center space-x-2 mb-6">
+              <Droplets className="h-8 w-8 text-blue-600" />
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">SCIENTIA</h1>
+            </div>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Industry Portal</h2>
+            <p className="text-gray-600 dark:text-gray-400">Partner with us to build renewable energy talent</p>
+          </div>
+
+          <Tabs defaultValue="login" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="login">Login</TabsTrigger>
+              <TabsTrigger value="signup">Sign Up</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="login">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Industry Partner Login</CardTitle>
+                  <CardDescription>Access your company dashboard and talent management tools</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="company-email">Company Email</Label>
+                    <Input id="company-email" type="email" placeholder="manager@greenfuture.com" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="industry-password">Password</Label>
+                    <Input id="industry-password" type="password" />
+                  </div>
+                  <Button onClick={handleContinueWithoutLogin} className="w-full bg-blue-600 hover:bg-blue-700">
+                    Login
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            
+            <TabsContent value="signup">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Join as Industry Partner</CardTitle>
+                  <CardDescription>Create your company profile to start talent collaboration</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="manager-name">Manager Name</Label>
+                    <Input id="manager-name" placeholder="e.g., Arjun Sharma" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="company-name">Company Name</Label>
+                    <Input id="company-name" placeholder="e.g., GreenFuture Innovations" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="company-email-signup">Company Email</Label>
+                    <Input id="company-email-signup" type="email" placeholder="manager@greenfuture.com" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="company-role">Your Role</Label>
+                    <Input id="company-role" placeholder="e.g., Senior Manager" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="industry-password-signup">Password</Label>
+                    <Input id="industry-password-signup" type="password" />
+                  </div>
+                  <Button onClick={handleContinueWithoutLogin} className="w-full bg-blue-600 hover:bg-blue-700">
+                    Create Company Account
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <div className="text-center">
+            <Button
+              variant="ghost"
+              onClick={handleContinueWithoutLogin}
+              className="text-gray-600 dark:text-gray-400 hover:text-blue-600"
             >
               Continue without login
               <ChevronRight className="h-4 w-4 ml-1" />
@@ -201,6 +311,43 @@ export default function Welcome() {
                     <div className="flex items-center space-x-2">
                       <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
                       <span className="text-gray-700 dark:text-gray-300">AI-powered learning assistant</span>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="cursor-pointer hover:shadow-lg transition-shadow border-2 hover:border-blue-500 dark:hover:border-blue-400"
+                  onClick={handleIndustryModeSelect}>
+              <CardHeader className="text-center">
+                <div className="flex items-center justify-center space-x-2 mb-2">
+                  <Building2 className="h-8 w-8 text-blue-600" />
+                  <CardTitle className="text-xl text-gray-900 dark:text-white">Industry Mode</CardTitle>
+                </div>
+                <CardDescription className="text-base">
+                  Professional platform for renewable energy companies
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-2 gap-4 text-sm">
+                  <div className="space-y-2">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span className="text-gray-700 dark:text-gray-300">Content collaboration tools</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span className="text-gray-700 dark:text-gray-300">Workshop facilitation</span>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span className="text-gray-700 dark:text-gray-300">Talent recruitment system</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span className="text-gray-700 dark:text-gray-300">CSR impact reporting</span>
                     </div>
                   </div>
                 </div>

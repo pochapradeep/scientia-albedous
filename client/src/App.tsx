@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Welcome from "@/pages/welcome";
 import Dashboard from "@/pages/dashboard";
+import IndustryDashboard from "@/pages/industry-dashboard";
 import About from "@/pages/about";
 import Community from "@/pages/community";
 import Chatbot from "@/pages/chatbot";
@@ -16,6 +17,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Welcome} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/industry-dashboard" component={IndustryDashboard} />
       <Route path="/community" component={Community} />
       <Route path="/chatbot" component={Chatbot} />
       <Route path="/about" component={About} />
