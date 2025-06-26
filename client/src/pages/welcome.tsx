@@ -28,6 +28,7 @@ export default function Welcome() {
         <div className="w-full max-w-md space-y-6">
           <div className="text-center space-y-2">
             <div className="flex items-center justify-center space-x-2 mb-6">
+              <span className="text-3xl font-bold text-blue-600">S</span>
               <Droplets className="h-8 w-8 text-blue-600" />
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white">SCIENTIA</h1>
             </div>
@@ -125,6 +126,7 @@ export default function Welcome() {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center space-x-3 mb-6">
+            <span className="text-5xl font-bold text-blue-600">S</span>
             <Droplets className="h-12 w-12 text-blue-600" />
             <h1 className="text-5xl font-bold text-gray-900 dark:text-white">SCIENTIA</h1>
           </div>
@@ -174,7 +176,8 @@ export default function Welcome() {
                   onClick={handleStudentModeSelect}>
               <CardHeader className="text-center">
                 <div className="flex items-center justify-center space-x-2 mb-2">
-                  <BookOpen className="h-8 w-8 text-blue-600" />
+                  <span className="text-2xl font-bold text-blue-600">S</span>
+                  <Droplets className="h-8 w-8 text-blue-600" />
                   <CardTitle className="text-xl text-gray-900 dark:text-white">Student Mode</CardTitle>
                 </div>
                 <CardDescription className="text-base">
