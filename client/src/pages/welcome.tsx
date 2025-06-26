@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Leaf, Zap, Users, BookOpen, ChevronRight } from "lucide-react";
+import { Droplets, Zap, Users, BookOpen, ChevronRight, Leaf } from "lucide-react";
 
 export default function Welcome() {
   const [, setLocation] = useLocation();
@@ -28,7 +28,7 @@ export default function Welcome() {
         <div className="w-full max-w-md space-y-6">
           <div className="text-center space-y-2">
             <div className="flex items-center justify-center space-x-2 mb-6">
-              <Leaf className="h-8 w-8 text-emerald-600" />
+              <Droplets className="h-8 w-8 text-blue-600" />
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white">SCIENTIA</h1>
             </div>
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Student Portal</h2>
@@ -125,7 +125,7 @@ export default function Welcome() {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center space-x-3 mb-6">
-            <Leaf className="h-12 w-12 text-emerald-600" />
+            <Droplets className="h-12 w-12 text-blue-600" />
             <h1 className="text-5xl font-bold text-gray-900 dark:text-white">SCIENTIA</h1>
           </div>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
@@ -174,7 +174,7 @@ export default function Welcome() {
                   onClick={handleStudentModeSelect}>
               <CardHeader className="text-center">
                 <div className="flex items-center justify-center space-x-2 mb-2">
-                  <BookOpen className="h-8 w-8 text-emerald-600" />
+                  <BookOpen className="h-8 w-8 text-blue-600" />
                   <CardTitle className="text-xl text-gray-900 dark:text-white">Student Mode</CardTitle>
                 </div>
                 <CardDescription className="text-base">
