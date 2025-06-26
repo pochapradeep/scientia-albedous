@@ -72,9 +72,9 @@ export default function Dashboard() {
             <Achievements />
             
             {/* Upcoming Event Section */}
-            <section className="py-8 bg-slate-50">
+            <section className="py-8 bg-emerald-50 dark:bg-emerald-900/10">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-2xl font-bold text-slate-900 mb-6">Upcoming Event</h2>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Upcoming Event</h2>
                 <UpcomingEventCard 
                   event={{
                     id: 1,
@@ -95,9 +95,9 @@ export default function Dashboard() {
             </section>
 
             {/* School Leaderboard Section */}
-            <section className="py-8 bg-white">
+            <section className="py-8 bg-blue-50 dark:bg-blue-900/10">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-2xl font-bold text-slate-900 mb-6">School Rankings</h2>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">School Rankings</h2>
                 <SchoolLeaderboard currentUser={dashboardData.user} />
               </div>
             </section>
