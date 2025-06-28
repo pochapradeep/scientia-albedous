@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import TalentPool from "./talent-pool";
+import { useLocation } from "wouter";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -55,8 +55,6 @@ interface IndustryDashboardData {
 }
 
 export default function IndustryDashboard() {
-  const [activeSection, setActiveSection] = useState<'dashboard' | 'content' | 'workshops' | 'talent' | 'analytics'>('dashboard');
-
   // Mock data for demo - in real app this would come from API
   const dashboardData: IndustryDashboardData = {
     company: {
@@ -111,8 +109,7 @@ export default function IndustryDashboard() {
     window.location.href = '/';
   };
 
-  if (activeSection === 'dashboard') {
-    return (
+  return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-emerald-50 dark:from-gray-800 dark:to-gray-700">
         {/* Header */}
         <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
@@ -142,17 +139,18 @@ export default function IndustryDashboard() {
           <div className="container mx-auto px-4">
             <div className="flex space-x-8">
               {[
-                { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
-                { id: 'content', label: 'Content Hub', icon: BookOpen },
-                { id: 'workshops', label: 'Workshops', icon: Video },
-                { id: 'talent', label: 'Talent Pool', icon: Users },
-                { id: 'analytics', label: 'Analytics', icon: TrendingUp }
-              ].map(({ id, label, icon: Icon }) => (
+                { id: 'industry-dashboard', label: 'Dashboard', icon: BarChart3, path: '/industry-dashboard' },
+                { id: 'workshops', label: 'Workshops', icon: Video, path: '/workshops' },
+                { id: 'talent-pool', label: 'Talent Pool', icon: Users, path: '/talent-pool' },
+                { id: 'community', label: 'Community', icon: BookOpen, path: '/community' },
+                { id: 'chatbot', label: 'AI Assistant', icon: Target, path: '/chatbot' },
+                { id: 'about', label: 'About', icon: TrendingUp, path: '/about' }
+              ].map(({ id, label, icon: Icon, path }) => (
                 <button
                   key={id}
-                  onClick={() => setActiveSection(id as any)}
+                  onClick={() => window.location.href = path}
                   className={`flex items-center space-x-2 py-4 px-2 border-b-2 transition-colors ${
-                    activeSection === id
+                    window.location.pathname === path
                       ? 'border-blue-600 text-blue-600'
                       : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
@@ -325,27 +323,4 @@ export default function IndustryDashboard() {
         </main>
       </div>
     );
-  }
-
-  // Render specific sections
-  if (activeSection === 'talent') {
-    return <TalentPool />;
-  }
-
-  // Other sections would be implemented here
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-      <div className="text-center">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-          {activeSection.charAt(0).toUpperCase() + activeSection.slice(1)} Section
-        </h2>
-        <p className="text-gray-600 dark:text-gray-400 mb-6">
-          This section is under development. Features will include comprehensive tools for {activeSection}.
-        </p>
-        <Button onClick={() => setActiveSection('dashboard')}>
-          Back to Dashboard
-        </Button>
-      </div>
-    </div>
-  );
 }

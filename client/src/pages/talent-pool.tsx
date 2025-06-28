@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NavigationHeader from "@/components/navigation-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -330,14 +331,24 @@ export default function TalentPool() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-emerald-50 dark:from-gray-800 dark:to-gray-700">
-      {/* Header */}
-      <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <NavigationHeader 
+        mode="industry"
+        currentPath="/talent-pool"
+        userInfo={{
+          name: "Arjun Reddy",
+          status: "Gold Partner",
+          company: "GreenFuture Innovations"
+        }}
+      />
+      
+      {/* Sub-header */}
+      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <Users className="h-8 w-8 text-blue-600" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Talent Pool</h1>
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white">Talent Pool</h2>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Discover and recruit renewable energy talent</p>
               </div>
             </div>
@@ -359,7 +370,7 @@ export default function TalentPool() {
             </div>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
