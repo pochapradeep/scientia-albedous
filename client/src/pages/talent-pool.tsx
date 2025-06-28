@@ -24,7 +24,16 @@ import {
   Zap,
   Clock,
   TrendingUp,
-  ArrowLeft
+  ArrowLeft,
+  Plus,
+  Briefcase,
+  FileText,
+  Eye,
+  Edit,
+  CheckCircle,
+  XCircle,
+  MessageSquare,
+  BarChart3
 } from "lucide-react";
 
 interface Student {
@@ -63,7 +72,7 @@ interface TalentFilters {
 }
 
 export default function TalentPool() {
-  const [activeTab, setActiveTab] = useState<'discover' | 'saved' | 'applications'>('discover');
+  const [activeTab, setActiveTab] = useState<'discover' | 'saved' | 'applications' | 'post-job' | 'my-postings'>('discover');
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [savedCandidates, setSavedCandidates] = useState<number[]>([1, 5, 8]);
@@ -336,7 +345,14 @@ export default function TalentPool() {
               <Badge variant="secondary" className="bg-blue-100 text-blue-800">
                 {filteredStudents.length} candidates available
               </Badge>
-              <Button>
+              <Button 
+                onClick={() => setActiveTab('post-job')}
+                className="bg-blue-600 hover:bg-blue-700"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                Post Job/Internship
+              </Button>
+              <Button variant="outline">
                 <Download className="h-4 w-4 mr-2" />
                 Export List
               </Button>
@@ -348,18 +364,26 @@ export default function TalentPool() {
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as any)}>
-          <TabsList className="grid w-full grid-cols-3 mb-8">
+          <TabsList className="grid w-full grid-cols-5 mb-8">
             <TabsTrigger value="discover" className="flex items-center space-x-2">
               <Search className="h-4 w-4" />
               <span>Discover Talent</span>
             </TabsTrigger>
             <TabsTrigger value="saved" className="flex items-center space-x-2">
               <Heart className="h-4 w-4" />
-              <span>Saved Candidates ({savedCandidates.length})</span>
+              <span>Saved ({savedCandidates.length})</span>
             </TabsTrigger>
             <TabsTrigger value="applications" className="flex items-center space-x-2">
               <Target className="h-4 w-4" />
               <span>Applications</span>
+            </TabsTrigger>
+            <TabsTrigger value="post-job" className="flex items-center space-x-2">
+              <Plus className="h-4 w-4" />
+              <span>Post Job</span>
+            </TabsTrigger>
+            <TabsTrigger value="my-postings" className="flex items-center space-x-2">
+              <Briefcase className="h-4 w-4" />
+              <span>My Postings</span>
             </TabsTrigger>
           </TabsList>
 
@@ -475,16 +499,279 @@ export default function TalentPool() {
           </TabsContent>
 
           <TabsContent value="applications">
-            <div className="text-center py-12">
-              <Target className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">Application Management</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Track and manage internship applications and hiring pipeline
-              </p>
-              <Button>
-                <Building2 className="h-4 w-4 mr-2" />
-                Post New Internship
-              </Button>
+            <div className="space-y-6">
+              <div className="bg-white dark:bg-gray-800 rounded-lg border p-6">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Application Pipeline</h3>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-blue-600">45</div>
+                      <div className="text-sm text-gray-600">New Applications</div>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-yellow-600">12</div>
+                      <div className="text-sm text-gray-600">Under Review</div>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-emerald-600">8</div>
+                      <div className="text-sm text-gray-600">Shortlisted</div>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-green-600">3</div>
+                      <div className="text-sm text-gray-600">Offers Made</div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-medium">Recent Applications</h4>
+                    <Button variant="outline" size="sm">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      View Analytics
+                    </Button>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    {[
+                      { name: "Aadhya Patel", position: "Green Hydrogen Intern", status: "New", time: "2 hours ago", score: 95 },
+                      { name: "Ravi Kumar", position: "PEM Research Assistant", status: "Under Review", time: "1 day ago", score: 88 },
+                      { name: "Priya Singh", position: "Solar Tech Intern", status: "Shortlisted", time: "2 days ago", score: 92 }
+                    ].map((application, idx) => (
+                      <div key={idx} className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="flex items-center space-x-4">
+                          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold">
+                            {application.name.split(' ').map(n => n[0]).join('')}
+                          </div>
+                          <div>
+                            <div className="font-medium">{application.name}</div>
+                            <div className="text-sm text-gray-600">{application.position} • {application.time}</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-4">
+                          <div className="text-right">
+                            <div className="text-sm font-medium">Match Score: {application.score}%</div>
+                            <Badge variant={application.status === 'New' ? 'default' : application.status === 'Under Review' ? 'secondary' : 'outline'}>
+                              {application.status}
+                            </Badge>
+                          </div>
+                          <div className="flex space-x-2">
+                            <Button size="sm" variant="outline">
+                              <Eye className="h-4 w-4" />
+                            </Button>
+                            <Button size="sm" variant="outline">
+                              <MessageSquare className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="post-job">
+            <div className="bg-white dark:bg-gray-800 rounded-lg border p-6">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Post Job/Internship Opportunity</h3>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="space-y-6">
+                  <div>
+                    <Label htmlFor="job-title">Position Title</Label>
+                    <Input id="job-title" placeholder="e.g., Green Hydrogen Research Intern" />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="job-type">Job Type</Label>
+                    <select className="w-full p-2 border rounded-md">
+                      <option>Internship</option>
+                      <option>Full-time Job</option>
+                      <option>Part-time Job</option>
+                      <option>Research Project</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="duration">Duration</Label>
+                    <Input id="duration" placeholder="e.g., 3 months, 6 months" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="location">Location</Label>
+                    <Input id="location" placeholder="e.g., Hyderabad, Remote, Hybrid" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="compensation">Compensation</Label>
+                    <Input id="compensation" placeholder="e.g., ₹15,000/month + Certificate" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="application-deadline">Application Deadline</Label>
+                    <Input id="application-deadline" type="date" />
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <div>
+                    <Label htmlFor="description">Job Description & Responsibilities</Label>
+                    <textarea 
+                      id="description" 
+                      className="w-full p-3 border rounded-md h-32"
+                      placeholder="Describe the role, key responsibilities, and learning outcomes..."
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="requirements">Eligibility & Qualification Criteria</Label>
+                    <textarea 
+                      id="requirements" 
+                      className="w-full p-3 border rounded-md h-24"
+                      placeholder="Required qualifications, skills, and experience..."
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="goals">Project Goals & Learning Objectives</Label>
+                    <textarea 
+                      id="goals" 
+                      className="w-full p-3 border rounded-md h-24"
+                      placeholder="What will the intern achieve and learn..."
+                    />
+                  </div>
+
+                  <div className="space-y-3">
+                    <Label>Required Specializations</Label>
+                    <div className="flex flex-wrap gap-2">
+                      {["Green Hydrogen", "PEM Electrolyzers", "Solar Technology", "Wind Energy", "Battery Storage"].map((spec) => (
+                        <Badge key={spec} variant="outline" className="cursor-pointer hover:bg-blue-50">
+                          {spec}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex space-x-4">
+                    <Button className="flex-1 bg-blue-600 hover:bg-blue-700">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Post Opportunity
+                    </Button>
+                    <Button variant="outline">
+                      Save Draft
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="my-postings">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">My Job Postings</h3>
+                <Button onClick={() => setActiveTab('post-job')} className="bg-blue-600 hover:bg-blue-700">
+                  <Plus className="h-4 w-4 mr-2" />
+                  New Posting
+                </Button>
+              </div>
+
+              <div className="grid gap-6">
+                {[
+                  {
+                    id: 1,
+                    title: "Green Hydrogen Research Intern",
+                    type: "Internship",
+                    posted: "3 days ago",
+                    applications: 23,
+                    status: "Active",
+                    deadline: "Feb 15, 2025"
+                  },
+                  {
+                    id: 2,
+                    title: "PEM Electrolyzer Testing Assistant",
+                    type: "Internship",
+                    posted: "1 week ago",
+                    applications: 18,
+                    status: "Active",
+                    deadline: "Feb 20, 2025"
+                  },
+                  {
+                    id: 3,
+                    title: "Solar Panel Efficiency Analyst",
+                    type: "Part-time",
+                    posted: "2 weeks ago",
+                    applications: 45,
+                    status: "Closed",
+                    deadline: "Jan 30, 2025"
+                  }
+                ].map((posting) => (
+                  <Card key={posting.id}>
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="text-lg">{posting.title}</CardTitle>
+                          <CardDescription>{posting.type} • Posted {posting.posted}</CardDescription>
+                        </div>
+                        <Badge variant={posting.status === 'Active' ? 'default' : 'secondary'}>
+                          {posting.status}
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div className="flex items-center space-x-2">
+                          <Users className="h-4 w-4 text-gray-500" />
+                          <span className="text-sm">{posting.applications} applications</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Calendar className="h-4 w-4 text-gray-500" />
+                          <span className="text-sm">Deadline: {posting.deadline}</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <TrendingUp className="h-4 w-4 text-gray-500" />
+                          <span className="text-sm">High interest</span>
+                        </div>
+                      </div>
+                      <div className="flex space-x-3">
+                        <Button size="sm" variant="outline">
+                          <Eye className="h-4 w-4 mr-2" />
+                          View Applications
+                        </Button>
+                        <Button size="sm" variant="outline">
+                          <Edit className="h-4 w-4 mr-2" />
+                          Edit Posting
+                        </Button>
+                        <Button size="sm" variant="outline">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Analytics
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <Card className="border-2 border-dashed border-gray-300 dark:border-gray-600">
+                <CardContent className="flex flex-col items-center justify-center py-12">
+                  <Briefcase className="h-12 w-12 text-gray-400 mb-4" />
+                  <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-2">Create More Opportunities</h4>
+                  <p className="text-gray-600 dark:text-gray-400 text-center mb-6">
+                    Post internships, research projects, and career counseling events to engage with top renewable energy talent
+                  </p>
+                  <Button onClick={() => setActiveTab('post-job')} className="bg-blue-600 hover:bg-blue-700">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Post New Opportunity
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
           </TabsContent>
         </Tabs>

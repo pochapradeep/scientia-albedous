@@ -68,12 +68,34 @@ SCIENTIA is a comprehensive gamified renewable energy learning platform targetin
 
 ## Recent Changes (January 2025)
 
+### Comprehensive Talent Management Enhancement (January 27, 2025)
+- **Persona Update**: Changed industry representative from Arjun Sharma to Arjun Reddy across all components
+- **Complete Hiring Workflow**: Implemented full talent management system for Mr. Arjun Reddy as GreenFuture Innovations Gold Partner
+- **Job Posting System**: 
+  - Comprehensive job/internship posting interface with detailed fields (role, duration, goals, eligibility, compensation, location)
+  - Application deadline management and specialization requirements selection
+  - Draft saving and posting analytics capabilities
+- **Application Management Pipeline**:
+  - Visual pipeline dashboard showing application stages (New, Under Review, Shortlisted, Offers Made)
+  - Individual application tracking with match scoring and relevance ranking
+  - Candidate communication and review tools
+  - Selection process implementation with tests and interviews
+- **My Postings Dashboard**:
+  - Overview of all posted opportunities with application counts and status tracking
+  - Performance analytics and deadline management
+  - Edit and modify existing postings functionality
+- **Enhanced Gold Partner Features**:
+  - Access to full student profiles and contact information
+  - Certificate and feedback provision for completed internships
+  - Career counseling event participation capabilities
+  - Advanced talent discovery with Olympiad rankings integration
+
 ### Industry Mode Implementation (January 26, 2025)
 - **Major Feature**: Implemented comprehensive Industry Mode for renewable energy companies
 - Created Industry Portal authentication with company-specific login/signup forms
 - Built professional Industry Dashboard with same design layout as Student Mode
 - Integrated CSR impact tracking, talent pipeline management, and recruitment tools
-- Added content collaboration and workshop facilitation features based on Mr. Arjun Sharma persona
+- Added content collaboration and workshop facilitation features based on Mr. Arjun Reddy persona
 - Implemented dual-mode navigation (Student/Industry) with mode-specific dashboards
 - **Talent Pool System**: Created comprehensive talent discovery and recruitment platform
   - Advanced search and filtering capabilities (location, grade, specialization, platform score)

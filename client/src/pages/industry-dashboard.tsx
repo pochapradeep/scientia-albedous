@@ -62,7 +62,7 @@ export default function IndustryDashboard() {
     company: {
       id: 1,
       name: "GreenFuture Innovations",
-      manager: "Arjun Sharma",
+      manager: "Arjun Reddy",
       sector: "Solar & Green Hydrogen",
       partnershipStatus: "Gold Partner"
     },

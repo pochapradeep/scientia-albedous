@@ -178,7 +178,7 @@ export default function Welcome() {
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="manager-name">Manager Name</Label>
-                    <Input id="manager-name" placeholder="e.g., Arjun Sharma" />
+                    <Input id="manager-name" placeholder="e.g., Arjun Reddy" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="company-name">Company Name</Label>
