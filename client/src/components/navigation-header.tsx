@@ -11,7 +11,8 @@ import {
   Video,
   Target,
   Wrench,
-  Briefcase
+  Briefcase,
+  HandHeart
 } from "lucide-react";
 
 interface NavigationHeaderProps {
@@ -32,6 +33,7 @@ export default function NavigationHeader({ mode, currentPath, userInfo, onLogout
     { id: 'talent-pool', label: 'Talent Pool', icon: Users, path: '/talent-pool' },
     { id: 'community', label: 'Community', icon: BookOpen, path: '/community' },
     { id: 'chatbot', label: 'AI Assistant', icon: MessageSquare, path: '/chatbot' },
+    { id: 'sponsorship-packages', label: 'Sponsorship Packages', icon: HandHeart, path: '/sponsorship-packages' },
     { id: 'about', label: 'About', icon: Info, path: '/about' }
   ] : [
     { id: 'dashboard', label: 'Dashboard', icon: BarChart3, path: '/dashboard' },
