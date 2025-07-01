@@ -85,82 +85,15 @@ export default function CollegeAuth() {
               </Card>
             </div>
 
-            {/* Key Features */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <GraduationCap className="h-5 w-5 mr-2" />
-                  Platform Features for Educational Institutions
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-1 gap-4">
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
-                    <div>
-                      <h3 className="font-semibold">Curriculum Integration</h3>
-                      <p className="text-sm text-gray-600">Seamlessly embed renewable energy modules into existing coursework</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-indigo-500 rounded-full mt-2"></div>
-                    <div>
-                      <h3 className="font-semibold">Faculty Training & Support</h3>
-                      <p className="text-sm text-gray-600">Comprehensive workshops and AI-assisted teaching resources</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-emerald-500 rounded-full mt-2"></div>
-                    <div>
-                      <h3 className="font-semibold">Industry Partnership Portal</h3>
-                      <p className="text-sm text-gray-600">Connect students with renewable energy companies for workshops and internships</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
-                    <div>
-                      <h3 className="font-semibold">Analytics & Progress Tracking</h3>
-                      <p className="text-sm text-gray-600">Comprehensive dashboards for monitoring student engagement and outcomes</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-orange-500 rounded-full mt-2"></div>
-                    <div>
-                      <h3 className="font-semibold">Olympiad & Competition Support</h3>
-                      <p className="text-sm text-gray-600">Bulk registration and preparation for national renewable energy competitions</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-red-500 rounded-full mt-2"></div>
-                    <div>
-                      <h3 className="font-semibold">Global University Partnerships</h3>
-                      <p className="text-sm text-gray-600">Access to certifications from German technical universities</p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
 
-            {/* Success Story */}
+
+            {/* Simple Feature Highlight */}
             <Card className="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200">
-              <CardHeader>
-                <CardTitle className="text-purple-800">Success Story</CardTitle>
-                <CardDescription className="text-purple-600">
-                  Shree Vidya Mandir Engineering College, Andhra Pradesh
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <blockquote className="text-purple-700 italic">
-                  "The renewable energy learning ecosystem has transformed our approach to sustainability education. With Ms. Swati Panda leading the chemical engineering integration, we've seen unprecedented student engagement and industry recognition."
-                </blockquote>
-                <div className="mt-3 text-sm text-purple-600">
-                  — Ms. Kavita Patel, Principal (35 years educational experience)
-                </div>
+              <CardContent className="p-6 text-center">
+                <h3 className="font-semibold text-purple-800 mb-2">Comprehensive Educational Platform</h3>
+                <p className="text-sm text-purple-700">
+                  Curriculum integration • Faculty training • Industry partnerships • Student analytics
+                </p>
               </CardContent>
             </Card>
           </div>
@@ -350,6 +283,20 @@ export default function CollegeAuth() {
                 </p>
               </CardContent>
             </Card>
+
+            {/* Continue Without Login */}
+            <div className="text-center">
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                Want to explore the platform first?
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => navigate("/college-dashboard")}
+                className="w-full border-purple-200 text-purple-600 hover:bg-purple-50"
+              >
+                Continue without Login
+              </Button>
+            </div>
           </div>
         </div>
       </div>
