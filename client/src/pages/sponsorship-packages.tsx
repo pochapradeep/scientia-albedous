@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, Users, Trophy, Zap, Globe, Star, TrendingUp, Award, Building } from "lucide-react";
 
-export default function SponsorshipPackages() {
+export default function InvestmentPackages() {
   const packages = [
     {
       tier: "Bronze",
@@ -13,7 +13,7 @@ export default function SponsorshipPackages() {
       color: "from-amber-400 to-amber-600",
       bgColor: "bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-950 dark:to-amber-900",
       features: [
-        "Fully tax-deductible engagement opportunity",
+        "Fully tax-deductible investment opportunity",
         "Visibility at regional SCIENTIA live events",
         "Early access to highly motivated talent pool",
         "Students passionate about green energy & hydrogen technology",
@@ -31,7 +31,7 @@ export default function SponsorshipPackages() {
       color: "from-gray-400 to-gray-600",
       bgColor: "bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900",
       features: [
-        "All Bronze sponsorship benefits included",
+        "All Bronze investment benefits included",
         "Logo integration on SCIENTIA app start screen",
         "Over 6 million annual brand impressions",
         "Brand presence in educational & climate campaigns",
@@ -50,7 +50,7 @@ export default function SponsorshipPackages() {
       color: "from-yellow-400 to-yellow-600",
       bgColor: "bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-950 dark:to-yellow-900",
       features: [
-        "All Silver sponsorship benefits included",
+        "All Silver investment benefits included",
         "Custom quiz questions featuring your technologies",
         "Didactic integration of use cases & vision",
         "Students experience innovations as future missions",
@@ -73,12 +73,12 @@ export default function SponsorshipPackages() {
           <div className="inline-flex items-center gap-3 mb-6">
             <Building className="w-12 h-12 text-emerald-600" />
             <h1 className="text-5xl font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
-              Sponsorship Packages
+              Investment Packages
             </h1>
           </div>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed">
             Partner with SCIENTIA to shape the future of renewable energy education. 
-            Our sponsorship packages offer strategic opportunities to engage with passionate students, 
+            Our investment packages offer strategic opportunities to engage with passionate students, 
             enhance your ESG profile, and access tomorrow's green technology talent pool.
           </p>
           <div className="mt-8 flex items-center justify-center gap-8 text-sm text-gray-500 dark:text-gray-400">
@@ -97,7 +97,7 @@ export default function SponsorshipPackages() {
           </div>
         </div>
 
-        {/* Sponsorship Packages Grid */}
+        {/* Investment Packages Grid */}
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
           {packages.map((pkg, index) => (
             <Card key={pkg.tier} className={`relative overflow-hidden ${pkg.bgColor} border-2 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 ${index === 1 ? 'lg:scale-105 border-emerald-400' : 'border-gray-200 dark:border-gray-700'}`}>
@@ -112,7 +112,7 @@ export default function SponsorshipPackages() {
                   {pkg.icon}
                 </div>
                 <CardTitle className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-                  {pkg.tier} Sponsorship
+                  {pkg.tier} Investment
                 </CardTitle>
                 <div className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-2">
                   {pkg.price}

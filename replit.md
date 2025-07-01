@@ -68,9 +68,9 @@ SCIENTIA is a comprehensive gamified renewable energy learning platform targetin
 
 ## Recent Changes (January 2025)
 
-### Sponsorship Packages Implementation (January 29, 2025)
-- **New Feature**: Created comprehensive Sponsorship Packages page for industry partners
-- **Content Translation**: Translated German sponsorship content to professional English format
+### Investment Packages Implementation (January 29, 2025)
+- **New Feature**: Created comprehensive Investment Packages page for industry partners
+- **Content Translation**: Translated German investment content to professional English format
 - **Three-Tier System**: 
   - Bronze (€20,000): Regional foundation and early talent access
   - Silver (€50,000): Nationwide visibility with 6M+ annual impressions
@@ -82,6 +82,7 @@ SCIENTIA is a comprehensive gamified renewable energy learning platform targetin
   - Call-to-action sections for partnership engagement
 - **Navigation Integration**: Added to industry mode navigation before About page
 - **Strategic Focus**: Emphasizes renewable energy education partnership, ESG compliance, and talent acquisition
+- **Terminology Update**: Changed from "sponsorship" to "investment" throughout the platform
 
 ### Comprehensive Workshop Platform & Navigation Enhancement (January 27, 2025)
 - **Workshop Management System**: Created comprehensive workshop platform with four main sections:
