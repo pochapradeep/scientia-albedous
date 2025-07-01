@@ -377,22 +377,6 @@ export default function Welcome() {
                   <p className="text-xl leading-relaxed font-semibold text-white">
                     Join us in democratizing renewable energy education and creating sustainable solutions for tomorrow's challenges.
                   </p>
-                  <div className="pt-6">
-                    <div className="grid grid-cols-3 gap-4 text-center">
-                      <div className="bg-white/20 rounded-lg p-4">
-                        <div className="text-2xl font-bold text-white">50K+</div>
-                        <div className="text-sm text-emerald-100">Students</div>
-                      </div>
-                      <div className="bg-white/20 rounded-lg p-4">
-                        <div className="text-2xl font-bold text-white">100+</div>
-                        <div className="text-sm text-emerald-100">Companies</div>
-                      </div>
-                      <div className="bg-white/20 rounded-lg p-4">
-                        <div className="text-2xl font-bold text-white">25+</div>
-                        <div className="text-sm text-emerald-100">Universities</div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
