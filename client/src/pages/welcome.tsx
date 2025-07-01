@@ -261,13 +261,13 @@ export default function Welcome() {
                 </h2>
                 <div className="space-y-6 text-emerald-50">
                   <p className="text-lg leading-relaxed font-medium">
-                    SCIENTIA envisions a world where renewable energy education transcends traditional boundaries through innovative technology and community collaboration. We believe that the future of sustainable energy lies in empowering both students and industry professionals with cutting-edge knowledge, practical skills, and meaningful connections.
+                    SCIENTIA transforms renewable energy education through innovative technology and community collaboration, empowering students and industry professionals with cutting-edge knowledge and practical skills.
                   </p>
                   <p className="text-lg leading-relaxed font-medium">
-                    Our platform bridges the gap between academic learning and industry application, creating a dynamic ecosystem where theoretical knowledge meets real-world innovation. Through AI-driven personalization, gamified experiences, and collaborative communities, we're building the next generation of renewable energy leaders who will drive India's green transformation.
+                    Our platform bridges academic learning with industry application, creating a dynamic ecosystem where AI-driven personalization and gamified experiences build tomorrow's renewable energy leaders for India's green transformation.
                   </p>
                   <p className="text-lg leading-relaxed font-semibold text-white">
-                    Join us in this mission to democratize renewable energy education and create sustainable solutions for tomorrow's challenges.
+                    Join us in democratizing renewable energy education and creating sustainable solutions for tomorrow's challenges.
                   </p>
                 </div>
               </div>
