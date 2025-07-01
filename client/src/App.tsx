@@ -13,6 +13,7 @@ import ModuleDetail from "@/pages/module-detail";
 import Workshops from "@/pages/workshops";
 import TalentPool from "@/pages/talent-pool";
 import SponsorshipPackages from "@/pages/sponsorship-packages";
+import Partnerships from "@/pages/partnerships";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/workshops" component={Workshops} />
       <Route path="/talent-pool" component={TalentPool} />
       <Route path="/sponsorship-packages" component={SponsorshipPackages} />
+      <Route path="/partnerships" component={Partnerships} />
       <Route path="/chatbot" component={Chatbot} />
       <Route path="/about" component={About} />
       <Route path="/module/:id" component={ModuleDetail} />

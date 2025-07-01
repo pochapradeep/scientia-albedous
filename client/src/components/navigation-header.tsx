@@ -12,7 +12,8 @@ import {
   Target,
   Wrench,
   Briefcase,
-  HandHeart
+  HandHeart,
+  GraduationCap
 } from "lucide-react";
 
 interface NavigationHeaderProps {
@@ -40,6 +41,7 @@ export default function NavigationHeader({ mode, currentPath, userInfo, onLogout
     { id: 'community', label: 'Community', icon: BookOpen, path: '/community' },
     { id: 'workshops', label: 'Events', icon: Calendar, path: '/workshops' },
     { id: 'chatbot', label: 'Your Chatbot', icon: MessageSquare, path: '/chatbot' },
+    { id: 'partnerships', label: 'Partnerships', icon: GraduationCap, path: '/partnerships' },
     { id: 'about', label: 'About Us', icon: Info, path: '/about' }
   ];
 

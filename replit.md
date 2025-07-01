@@ -68,8 +68,18 @@ SCIENTIA is a comprehensive gamified renewable energy learning platform targetin
 
 ## Recent Changes (January 2025)
 
-### Investment Packages Implementation (January 29, 2025)
-- **New Feature**: Created comprehensive Investment Packages page for industry partners
+### University Partnerships & Investment Packages Implementation (January 29, 2025)
+- **New Feature - University Partnerships**: Created comprehensive partnerships page for student login mode
+- **German Technical Universities**: Featured 4 prestigious institutions:
+  - Technical University of Munich (TUM) - #1 in Germany
+  - RWTH Aachen University - #2 in Germany  
+  - Karlsruhe Institute of Technology (KIT) - #3 in Germany
+  - Technical University of Berlin (TU Berlin) - #4 in Germany
+- **Certification Program**: Prominent notice "You get to receive certifications from our partners in this app"
+- **University Details**: Each institution includes specializations, available certifications, student counts, research projects
+- **Professional Design**: Gradient cards with university-specific colors, interactive hover effects, partnership benefits section
+- **Navigation Integration**: Added to student mode navigation after chatbot page before About Us
+- **Investment Packages**: Created comprehensive Investment Packages page for industry partners
 - **Content Translation**: Translated German investment content to professional English format
 - **Three-Tier System**: 
   - Bronze (€20,000): Regional foundation and early talent access
