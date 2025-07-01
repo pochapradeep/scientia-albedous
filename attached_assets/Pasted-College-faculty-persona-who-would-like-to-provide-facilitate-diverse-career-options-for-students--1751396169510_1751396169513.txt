@@ -1,0 +1,180 @@
+College faculty persona who would like to provide & facilitate diverse career options for students:  Dean Ms. Kavita Patel and HOD, Chemical engineering department Ms Swati Panda
+
+Profile: Ms. Kavita Patel, 58, is the principal of Shree Vidya Mandir, an engineering college in Andhra Pradesh, India. With 35 years of educational experience, she is committed to enhancing her students’ skills and aligning the curriculum with national priorities like sustainability. The college has approx. 3000 students, with a high interest in STEM. Shree Vidya Mandir has been a pioneer in exposing the students to new age career options.
+Ms Swati Panda has worked in couple of NIT for 25 years, before joining Shree Vidya Mandir. Her department is reputed to publish the maximum number of papers and partner with global companies on leading research topics. She is very passionate about renewable energy.
+Goals: Enroll students in the Renewable Energy Learning Ecosystem, integrate it into the curriculum, monitor progress, engage with industry partners, evaluate impact, and expand the program to benefit more students, preparing them for India’s renewable energy jobs.
+Challenges: Resistance from teachers to adopt another new tool with increase in workload, and ensuring equitable participation across her diverse student body.
+ 
+
+Journey Overview
+
+The Renewable Energy Learning Ecosystem empowers Ms. Kavita to enroll her students in a gamified, AI-driven, multi-lingual platform integrated with the curriculum. From raising awareness to expanding the program, her journey is designed to enhance educational outcomes, foster sustainability awareness, and connect students to renewable energy careers, aligning with India’s 2030 renewable energy targets.
+
+ 
+
+Stage 1: Awareness – Learning About the Opportunity
+
+ 
+
+Touchpoint:
+
+·        Ms Kavitha receives a mail from the education ministry about the platform, highlighting its alignment with science curricula and state’s renewable energy goals.
+
+·        She attends a virtual orientation webinar hosted by the platform, learning about its gamified modules and internship opportunities.
+
+·        Discusses the program with her teaching staff during a staff meeting. She nominates Ms Swati Panda, HOD of chemical engineering department to lead this program.
+
+ 
+
+Product & Service capabilities:
+
+·        Webinars
+
+·        Teachers training sessions and workshops
+
+ 
+
+Faculty experience:
+
+·        Ms Kavitha & Ms Swati are very Intrigued by the potential to modernize the college’s offerings and is hopeful that it will inspire students toward sustainable careers.
+
+ 
+
+Stage 2: Enrolment – Signing Up the School
+
+ 
+
+Touchpoint:
+
+·        Ms Swati works with the IT team to register the college on the platform, providing student and faculty details (575 students from year 2 & year 3, 15 professors/ lecturers).
+
+·        She opts for the subsidized freemium model to ensure affordability.
+
+·        The IT lead attends a setup call with the ecosystem team to configure access for students and staff.
+
+ 
+
+Product & Service capabilities:
+
+·        Platform registration portal, setup call, freemium agreement.
+
+·        A bulk upload feature for student data to streamline registration.
+
+·        Robust offline setup options to accommodate connectivity issues.
+
+ 
+
+Faculty experience:
+
+·        Ms Swati is relieved that the platform has a freemium model that fits her budget and lets her validate the potential of the platform.
+
+ 
+
+Stage 3: Integration – Embedding in Curriculum
+
+ 
+
+Touchpoint:
+
+·        Ms Kavitha asks Ms Swati and other HODs to integrate ecosystem modules (e.g., solar energy) into the curriculum.
+
+·        The teaching faculty attend an online training workshop on using the platform.
+
+·        The IT department monitors initial student sign-ups (50 students in the first week) via the admin dashboard.
+
+ 
+
+Product & Service capabilities:
+
+·        Curriculum alignment guide, faculty workshop, admin dashboard
+
+·        AI assist support for teaching staff to ease adoption
+
+·        Curation of offline content for classroom discussion
+
+ 
+
+Faculty experience:
+
+·        Ms Kavitha is satisfied seeing lecturers embrace the training and students signing up though she is anxious about ensuring all 575 students participate equitably.
+
+·        Ms Swati raises a minor concern to Ms Kavitha about resistance from some faculty due to unfamiliarity of technology and work overload
+
+ 
+
+Stage 4: Monitoring – Tracking Progress
+
+ 
+
+Touchpoint:
+
+·        Ms Swati reviews weekly analytics on the admin dashboard, noting a 60% module completion rate among enrolled students.
+
+·        The IT team addresses technical issues (e.g., app crashes) by contacting the platform support team.
+
+·        The professors nudge their students by creating a competitive environment, referring with the class ranks & school ranks. Mr Kavitha also encourages them during her address to the students. The monthly awards & social recognition enthuse the top performers. Students aspire to qualify for the workshop and internships.
+
+ 
+
+Product & Service capabilities:
+
+·        Admin dashboard, motivational email templates
+
+·        Feedback analysis and close the loop with School admin and Scientia for future improvements.
+
+·        Live support by AI chatbot & human intervention if required.
+
+ 
+
+Faculty experience:
+
+Ms Kavitha & Ms Swati are quite pleased with the progress of engaged students and hope it will sustain. They are sceptical about the remaining students using this platform.
+Ms Swati requests Scientia if they can have career counselling or mentoring from past students as a service available for students to motivate them & guide them towards renewable energy careers. She requested Scientia to conduct a career opportunity webinar, exclusively for her school parents
+ 
+
+Stage 5: Engagement – Connecting with Industry
+
+  Touchpoint
+
+Ms Swati Panda is very excited about the platform and its services. She invites a renewable energy company, Tata Power to host a virtual workshop on solar panel installation for 50 students.
+She facilitates student participation in the National Renewable Energy Olympiad, registering most engaged 30 students for the district round.
+Ms Kavitha directed her marketing team to include the student success stories (e.g., Olympiad qualifiers) with all parents via a college newsletter.
+ 
+
+Product & Service capabilities:
+
+The workshop portal allows schools & colleges to search for relevant companies in local region & reach out to them to conduct workshops for schools to integrate such simulations into student’s daily learning regime.
+The Olympiad registration portal allows individual students to register or schools to register students in bulk on their behalf.
+ 
+
+Faculty experience
+
+Ms Swati was very happy that the first workshop was received very well by students. The event was covered in local newspaper. She hopes that this program and association with one of the international universities registered on the platform will increase her college ranking.
+ 
+
+Stage 6: Evaluation – Assessing Impact
+
+ Touchpoint
+
+Ms Swati reviews an end-of-term report from the platform, showing 70% of enrolled students completed modules and 5 won Olympiad awards.
+Ms Swati leads a teacher feedback session, noting positive responses and areas for improvement (e.g., more hands-on activities) and uploads it on Scientia app.
+Ms Kavitha & Ms Swati prepare a presentation for the college board, highlighting the program’s alignment with national sustainability goals.
+ 
+
+Product & Service capabilities:
+
+End-of-term report, faculty feedback
+ 
+
+Faculty experience
+
+Ms Kavitha was delighted with the accomplishments of her students and was proud of the participation of nominated faculty & leadership demonstrated by Ms Swati. She decided to award badges and certificates to the consistent performers and winners of the Olympiad at district level.
+Ms Swati makes a recommendation to Ms Kavitha to extend the platform invitations to students of year 4 as they would benefit most from the industry internships.
+ 
+
+Key Metrics and Impact
+
+Enrollment: 1015 students enrolled, with 75% module completion in Year 1.
+Engagement: 30 students participate in the Olympiad, with 5 advancing to state level.
+Skill Development: 115 students attend workshops, gaining hands-on experience in renewable energy. 25 students enrolled in 6 month internships provided by various companies on the platform.
+Alignment: Supports India’s 2030 goal of 2+ million renewable energy jobs, enhancing the college reputation.

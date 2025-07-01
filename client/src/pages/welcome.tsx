@@ -23,8 +23,7 @@ export default function Welcome() {
   };
 
   const handleCollegeModeSelect = () => {
-    setSelectedMode("college");
-    setShowAuth(true);
+    setLocation("/college-auth");
   };
 
   const handleContinueWithoutLogin = () => {
