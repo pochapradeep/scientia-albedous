@@ -362,21 +362,37 @@ export default function Welcome() {
           <div className="space-y-8">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl blur-sm opacity-20"></div>
-              <div className="relative bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl p-8 shadow-2xl">
-                <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-                  <div className="w-2 h-8 bg-white rounded-full mr-3"></div>
+              <div className="relative bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl p-12 shadow-2xl">
+                <h2 className="text-4xl font-bold text-white mb-8 flex items-center">
+                  <div className="w-3 h-10 bg-white rounded-full mr-4"></div>
                   Our Vision
                 </h2>
-                <div className="space-y-6 text-emerald-50">
-                  <p className="text-lg leading-relaxed font-medium">
+                <div className="space-y-8 text-emerald-50">
+                  <p className="text-xl leading-relaxed font-medium">
                     SCIENTIA transforms renewable energy education through innovative technology and community collaboration, empowering students and industry professionals with cutting-edge knowledge and practical skills.
                   </p>
-                  <p className="text-lg leading-relaxed font-medium">
+                  <p className="text-xl leading-relaxed font-medium">
                     Our platform bridges academic learning with industry application, creating a dynamic ecosystem where AI-driven personalization and gamified experiences build tomorrow's renewable energy leaders for India's green transformation.
                   </p>
-                  <p className="text-lg leading-relaxed font-semibold text-white">
+                  <p className="text-xl leading-relaxed font-semibold text-white">
                     Join us in democratizing renewable energy education and creating sustainable solutions for tomorrow's challenges.
                   </p>
+                  <div className="pt-6">
+                    <div className="grid grid-cols-3 gap-4 text-center">
+                      <div className="bg-white/20 rounded-lg p-4">
+                        <div className="text-2xl font-bold text-white">50K+</div>
+                        <div className="text-sm text-emerald-100">Students</div>
+                      </div>
+                      <div className="bg-white/20 rounded-lg p-4">
+                        <div className="text-2xl font-bold text-white">100+</div>
+                        <div className="text-sm text-emerald-100">Companies</div>
+                      </div>
+                      <div className="bg-white/20 rounded-lg p-4">
+                        <div className="text-2xl font-bold text-white">25+</div>
+                        <div className="text-sm text-emerald-100">Universities</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -404,11 +420,11 @@ export default function Welcome() {
                         <BookOpen className="h-10 w-10 text-emerald-600" />
                         <div className="absolute inset-0 bg-emerald-200 rounded-full blur-md opacity-40"></div>
                       </div>
-                      <CardTitle className="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">
+                      <CardTitle className="text-xl font-bold bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">
                         Student Login
                       </CardTitle>
                     </div>
-                    <CardDescription className="text-base text-gray-600 dark:text-gray-300">
+                    <CardDescription className="text-sm text-gray-600 dark:text-gray-300">
                       Full access to learning modules, progress tracking, communities, and AI chatbot
                     </CardDescription>
                   </CardHeader>
@@ -449,11 +465,11 @@ export default function Welcome() {
                         <Building2 className="h-10 w-10 text-blue-600" />
                         <div className="absolute inset-0 bg-blue-200 rounded-full blur-md opacity-40"></div>
                       </div>
-                      <CardTitle className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                      <CardTitle className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
                         Industry Login
                       </CardTitle>
                     </div>
-                    <CardDescription className="text-base text-gray-600 dark:text-gray-300">
+                    <CardDescription className="text-sm text-gray-600 dark:text-gray-300">
                       Professional platform for renewable energy companies
                     </CardDescription>
                   </CardHeader>
@@ -494,11 +510,11 @@ export default function Welcome() {
                         <GraduationCap className="h-10 w-10 text-purple-600" />
                         <div className="absolute inset-0 bg-purple-200 rounded-full blur-md opacity-40"></div>
                       </div>
-                      <CardTitle className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                      <CardTitle className="text-xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
                         College Login
                       </CardTitle>
                     </div>
-                    <CardDescription className="text-base text-gray-600 dark:text-gray-300">
+                    <CardDescription className="text-sm text-gray-600 dark:text-gray-300">
                       Institutional platform for universities and educational institutions
                     </CardDescription>
                   </CardHeader>
