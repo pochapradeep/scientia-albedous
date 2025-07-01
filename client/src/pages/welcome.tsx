@@ -377,6 +377,44 @@ export default function Welcome() {
                   <p className="text-xl leading-relaxed font-semibold text-white">
                     Join us in democratizing renewable energy education and creating sustainable solutions for tomorrow's challenges.
                   </p>
+                  <div className="pt-8">
+                    <div className="bg-white/20 rounded-xl p-6 backdrop-blur-sm">
+                      <h3 className="text-lg font-bold text-white mb-4">Platform Features</h3>
+                      <div className="grid grid-cols-2 gap-4 text-emerald-100">
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-sm">AI-Powered Learning</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-sm">Industry Partnerships</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-sm">Gamified Experience</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-sm">Global Certifications</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-sm">Community Learning</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                          <span className="text-sm">Real-World Projects</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="pt-6">
+                    <div className="text-center">
+                      <p className="text-emerald-100 text-sm leading-relaxed">
+                        Transforming renewable energy education for a sustainable future through innovation, collaboration, and excellence in learning.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
