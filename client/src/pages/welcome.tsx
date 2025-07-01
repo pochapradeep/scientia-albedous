@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Droplets, BookOpen, ChevronRight, Building2 } from "lucide-react";
+import { Droplets, BookOpen, ChevronRight, Building2, GraduationCap } from "lucide-react";
 
 export default function Welcome() {
   const [, setLocation] = useLocation();
@@ -22,10 +22,17 @@ export default function Welcome() {
     setShowAuth(true);
   };
 
+  const handleCollegeModeSelect = () => {
+    setSelectedMode("college");
+    setShowAuth(true);
+  };
+
   const handleContinueWithoutLogin = () => {
     // Navigate based on selected mode
     if (selectedMode === "industry") {
       setLocation("/industry-dashboard");
+    } else if (selectedMode === "college") {
+      setLocation("/dashboard"); // College uses student-like interface
     } else {
       setLocation("/dashboard");
     }
@@ -229,6 +236,107 @@ export default function Welcome() {
     );
   }
 
+  if (showAuth && selectedMode === "college") {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-100 to-indigo-100 dark:from-gray-800 dark:to-gray-700 flex items-center justify-center p-4">
+        <div className="w-full max-w-md space-y-6">
+          <div className="text-center space-y-2">
+            <div className="flex items-center justify-center space-x-2 mb-6">
+              <Droplets className="h-8 w-8 text-purple-600" />
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">SCIENTIA</h1>
+            </div>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">College Portal</h2>
+            <p className="text-gray-600 dark:text-gray-400">Access institutional renewable energy programs</p>
+          </div>
+
+          <Tabs defaultValue="login" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="login">Login</TabsTrigger>
+              <TabsTrigger value="signup">Sign Up</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="login">
+              <Card>
+                <CardHeader>
+                  <CardTitle>College Login</CardTitle>
+                  <CardDescription>Access your institution's renewable energy portal</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="college-email">Institution Email</Label>
+                    <Input id="college-email" type="email" placeholder="professor@university.edu" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="college-password">Password</Label>
+                    <Input id="college-password" type="password" />
+                  </div>
+                  <Button onClick={handleContinueWithoutLogin} className="w-full bg-purple-600 hover:bg-purple-700">
+                    Login to College Portal
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            
+            <TabsContent value="signup">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Register Your Institution</CardTitle>
+                  <CardDescription>Create an institutional account for renewable energy education</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="institution-name">Institution Name</Label>
+                    <Input id="institution-name" placeholder="e.g., University of Technology" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="admin-name">Administrator Name</Label>
+                    <Input id="admin-name" placeholder="e.g., Prof. Dr. Smith" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="institution-email-signup">Institution Email</Label>
+                    <Input id="institution-email-signup" type="email" placeholder="admin@university.edu" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="department">Department</Label>
+                    <Input id="department" placeholder="e.g., Environmental Engineering" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="college-password-signup">Password</Label>
+                    <Input id="college-password-signup" type="password" />
+                  </div>
+                  <Button onClick={handleContinueWithoutLogin} className="w-full bg-purple-600 hover:bg-purple-700">
+                    Create Institution Account
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <div className="text-center">
+            <Button
+              variant="ghost"
+              onClick={handleContinueWithoutLogin}
+              className="text-gray-600 dark:text-gray-400 hover:text-purple-600"
+            >
+              Continue without login
+              <ChevronRight className="h-4 w-4 ml-1" />
+            </Button>
+          </div>
+
+          <div className="text-center">
+            <Button
+              variant="outline"
+              onClick={() => setShowAuth(false)}
+              className="text-sm"
+            >
+              ← Back to mode selection
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-100 to-blue-100 dark:from-gray-800 dark:to-gray-700">
       <div className="container mx-auto px-4 py-8">
@@ -369,6 +477,51 @@ export default function Welcome() {
                         <div className="flex items-center space-x-3">
                           <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full shadow-sm"></div>
                           <span className="text-gray-700 dark:text-gray-300 font-medium">Content collaboration</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="relative group">
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-300"></div>
+                <Card className="relative cursor-pointer hover:shadow-2xl transition-all duration-300 border-2 border-purple-200 hover:border-purple-400 dark:hover:border-purple-400 transform hover:-translate-y-1 bg-white/80 backdrop-blur-sm"
+                      onClick={handleCollegeModeSelect}>
+                  <CardHeader className="text-center pb-4">
+                    <div className="flex items-center justify-center space-x-3 mb-3">
+                      <div className="relative">
+                        <GraduationCap className="h-10 w-10 text-purple-600" />
+                        <div className="absolute inset-0 bg-purple-200 rounded-full blur-md opacity-40"></div>
+                      </div>
+                      <CardTitle className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                        College Login
+                      </CardTitle>
+                    </div>
+                    <CardDescription className="text-base text-gray-600 dark:text-gray-300">
+                      Institutional platform for universities and educational institutions
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-2 gap-4 text-sm">
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-indigo-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Curriculum integration</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-indigo-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Student progress analytics</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-indigo-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Faculty collaboration tools</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-indigo-500 rounded-full shadow-sm"></div>
+                          <span className="text-gray-700 dark:text-gray-300 font-medium">Certification management</span>
                         </div>
                       </div>
                     </div>
