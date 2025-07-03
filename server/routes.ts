@@ -54,10 +54,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/user/:id/dashboard", async (req, res) => {
     try {
       const userId = parseInt(req.params.id);
+      console.log("Fetching dashboard for user:", userId);
       const dashboard = await storage.getUserDashboard(userId);
       res.json(dashboard);
-    } catch (error) {
-      res.status(500).json({ error: "Failed to fetch dashboard data" });
+    } catch (error: any) {
+      console.error("Dashboard error:", error);
+      res.status(500).json({ error: "Failed to fetch dashboard data", details: error?.message || "Unknown error" });
     }
   });
 

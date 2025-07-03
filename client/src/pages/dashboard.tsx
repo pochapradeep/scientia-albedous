@@ -18,13 +18,31 @@ import { User, BookOpen, Award, Calendar, Info, Users, Bot } from "lucide-react"
 import { DashboardData } from "@/lib/types";
 
 export default function Dashboard() {
-  // Mock user ID for demo - in real app this would come from auth
-  const userId = 2;
   const [activeSection, setActiveSection] = useState<'profile' | 'learn' | 'community' | 'events' | 'chatbot' | 'about'>('profile');
+
+  // Get user ID from localStorage after login
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+  const userId = user.id;
 
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: [`/api/user/${userId}/dashboard`],
+    enabled: !!userId, // Only run query if userId exists
   });
+
+  // Redirect to welcome if no user is logged in
+  if (!userId) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Please log in</h2>
+          <p className="text-gray-600 mb-4">You need to be logged in to access the dashboard.</p>
+          <Button onClick={() => window.location.href = "/"} className="bg-emerald-600 hover:bg-emerald-700">
+            Go to Login
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
@@ -39,7 +57,10 @@ export default function Dashboard() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Unable to load dashboard</h2>
-          <p className="text-gray-600">Please try refreshing the page.</p>
+          <p className="text-gray-600 mb-4">Please try refreshing the page.</p>
+          <Button onClick={() => window.location.href = "/"} className="bg-emerald-600 hover:bg-emerald-700">
+            Back to Login
+          </Button>
         </div>
       </div>
     );
