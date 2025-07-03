@@ -7,6 +7,332 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 
 const codeFiles = [
   {
+    category: "Login Functioning",
+    files: [
+      {
+        name: "Authentication System Overview",
+        description: "Complete authentication flow with React Hook Form, Zod validation, and database integration",
+        language: "typescript",
+        code: `// AUTHENTICATION SYSTEM ARCHITECTURE
+// =====================================
+// 
+// The SCIENTIA platform implements a comprehensive authentication system
+// with the following components:
+//
+// 1. Frontend Forms (React Hook Form + Zod validation)
+// 2. Backend API Routes (Express.js with validation)
+// 3. Database Storage (PostgreSQL with Drizzle ORM)
+// 4. User Session Management (localStorage)
+//
+// Flow: User Input → Form Validation → API Call → Database → Response → Dashboard Redirect
+
+// Key Features:
+// - Real-time form validation with error messages
+// - Password visibility toggle
+// - Loading states during authentication
+// - Toast notifications for success/error feedback
+// - Separate student and industry authentication flows
+// - Test credentials for easy development testing`
+      },
+      {
+        name: "Frontend Authentication Forms",
+        description: "React Hook Form implementation with Zod validation schemas",
+        language: "typescript",
+        code: `// VALIDATION SCHEMAS
+import { z } from "zod";
+
+const loginSchema = z.object({
+  username: z.string().min(3, "Username must be at least 3 characters"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+const registerSchema = z.object({
+  username: z.string().min(3, "Username must be at least 3 characters"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  email: z.string().email("Please enter a valid email address"),
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  grade: z.string().min(1, "Please enter your grade"),
+  school: z.string().min(2, "School name must be at least 2 characters"),
+});
+
+const industryLoginSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+// FORM INSTANCES
+const loginForm = useForm<LoginFormData>({
+  resolver: zodResolver(loginSchema),
+  defaultValues: { username: "", password: "" },
+});
+
+const registerForm = useForm<RegisterFormData>({
+  resolver: zodResolver(registerSchema),
+  defaultValues: { 
+    username: "", password: "", email: "", name: "", 
+    grade: "", school: "DPS Vizag" 
+  },
+});
+
+// AUTHENTICATION MUTATIONS
+const loginMutation = useMutation({
+  mutationFn: async (data: LoginFormData) => {
+    const response = await apiRequest("POST", "/api/auth/login", data);
+    return await response.json();
+  },
+  onSuccess: (data: any) => {
+    toast({
+      title: "Login successful!",
+      description: \`Welcome back, \${data.user.name}!\`,
+    });
+    localStorage.setItem("user", JSON.stringify(data.user));
+    setLocation("/dashboard");
+  },
+  onError: (error: any) => {
+    toast({
+      title: "Login failed",
+      description: error.message || "Invalid credentials. Please try again.",
+      variant: "destructive",
+    });
+  },
+});`
+      },
+      {
+        name: "Login Form Component",
+        description: "React Hook Form with password visibility toggle and validation",
+        language: "typescript", 
+        code: `// STUDENT LOGIN FORM
+<Form {...loginForm}>
+  <form onSubmit={loginForm.handleSubmit((data) => loginMutation.mutate(data))} className="space-y-4">
+    <FormField
+      control={loginForm.control}
+      name="username"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>Username</FormLabel>
+          <FormControl>
+            <Input placeholder="Enter your username" {...field} />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+    <FormField
+      control={loginForm.control}
+      name="password"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>Password</FormLabel>
+          <FormControl>
+            <div className="relative">
+              <Input 
+                type={showPassword ? "text" : "password"} 
+                placeholder="Enter your password" 
+                {...field} 
+              />
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </Button>
+            </div>
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+    <Button 
+      type="submit" 
+      className="w-full bg-emerald-600 hover:bg-emerald-700"
+      disabled={loginMutation.isPending}
+    >
+      {loginMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+      {loginMutation.isPending ? "Logging in..." : "Login"}
+    </Button>
+  </form>
+</Form>`
+      },
+      {
+        name: "Backend Authentication Routes",
+        description: "Express.js API endpoints for login and registration with database integration",
+        language: "typescript",
+        code: `// AUTH ROUTES IN server/routes.ts
+export async function registerRoutes(app: Express): Promise<Server> {
+  
+  // User Registration
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const userData = insertUserSchema.parse(req.body);
+      const user = await storage.createUser(userData);
+      res.json({ user: { ...user, password: undefined } });
+    } catch (error) {
+      res.status(400).json({ error: "Registration failed", details: error });
+    }
+  });
+
+  // User Login
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      const user = await storage.getUserByUsername(username);
+      
+      if (!user || user.password !== password) {
+        return res.status(401).json({ error: "Invalid credentials" });
+      }
+
+      // Update last login timestamp
+      await storage.updateUserLastLogin(user.id);
+      
+      res.json({ user: { ...user, password: undefined } });
+    } catch (error) {
+      res.status(500).json({ error: "Login failed" });
+    }
+  });
+
+  // User Profile Endpoint
+  app.get("/api/user/:id", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.id);
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      res.json({ ...user, password: undefined });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch user" });
+    }
+  });
+
+  // ... rest of routes
+}`
+      },
+      {
+        name: "Database Storage Operations",
+        description: "User management with PostgreSQL and Drizzle ORM",
+        language: "typescript",
+        code: `// USER STORAGE OPERATIONS IN server/storage.ts
+export class DatabaseStorage implements IStorage {
+  
+  // Get user by ID
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  // Get user by username for login
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  // Create new user account
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
+    return user;
+  }
+
+  // Update login timestamp
+  async updateUserLastLogin(userId: number): Promise<void> {
+    await db
+      .update(users)
+      .set({ lastLoginDate: new Date() })
+      .where(eq(users.id, userId));
+  }
+
+  // Get complete user dashboard data
+  async getUserDashboard(userId: number): Promise<DashboardData> {
+    const user = await this.getUser(userId);
+    if (!user) throw new Error("User not found");
+
+    const userProgressData = await this.getUserProgress(userId);
+    const userBadgesData = await this.getUserBadges(userId);
+    
+    // Calculate weekly goal progress
+    const weeklyGoal = {
+      current: userProgressData.length * 25,
+      target: 100,
+      percentage: Math.min((userProgressData.length * 25 / 100) * 100, 100)
+    };
+
+    return {
+      user: {
+        id: user.id,
+        name: user.name,
+        points: user.points,
+        streak: user.streak,
+        profileImage: user.profileImage
+      },
+      weeklyGoal,
+      nextBadge: {
+        name: "Hydrogen Pioneer",
+        progress: userProgressData.length > 0 ? 75 : 0,
+        modulesLeft: Math.max(3 - userProgressData.length, 0)
+      }
+    };
+  }
+}`
+      },
+      {
+        name: "Test User Accounts",
+        description: "Pre-seeded test accounts for authentication testing",
+        language: "typescript",
+        code: `// TEST USERS IN server/seed.ts
+const sampleUsers = await db.insert(users).values([
+  {
+    username: "demo",
+    password: "demo123", 
+    email: "demo@student.com",
+    name: "Demo Student",
+    grade: "Grade 11-A",
+    school: "DPS Vizag",
+    language: "en",
+    points: 850,
+    streak: 3,
+    profileImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face"
+  },
+  {
+    username: "test",
+    password: "test123",
+    email: "test@student.com", 
+    name: "Test User",
+    grade: "Grade 12-C",
+    school: "DPS Vizag",
+    language: "en",
+    points: 450,
+    streak: 1,
+    profileImage: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face"
+  },
+  {
+    username: "industry@example.com",
+    password: "industry123",
+    email: "industry@example.com",
+    name: "Industry Partner", 
+    grade: "Professional",
+    school: "GreenFuture Innovations",
+    language: "en",
+    points: 0,
+    streak: 0,
+    profileImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face"
+  }
+]).returning();
+
+// USAGE INSTRUCTIONS:
+// Student Login: username "demo", password "demo123"
+// Industry Login: email "industry@example.com", password "industry123"
+// Alternative: username "test", password "test123"`
+      }
+    ]
+  },
+  {
     category: "Database Schema",
     files: [
       {
