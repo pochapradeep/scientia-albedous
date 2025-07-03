@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Droplets, BookOpen, ChevronRight, Building2, GraduationCap } from "lucide-react";
+import { Droplets, BookOpen, ChevronRight, Building2, GraduationCap, Code } from "lucide-react";
 
 export default function Welcome() {
   const [, setLocation] = useLocation();
@@ -556,9 +556,17 @@ export default function Welcome() {
             <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" style={{animationDelay: '1s'}}></div>
           </div>
-          <p className="text-gray-600 dark:text-gray-400 text-lg font-medium">
+          <p className="text-gray-600 dark:text-gray-400 text-lg font-medium mb-4">
             Designed for the youth • Empowering sustainable technology education
           </p>
+          <Button 
+            variant="ghost" 
+            onClick={() => setLocation("/code-repository")} 
+            className="text-sm hover:bg-blue-50 hover:text-blue-700 transition-all duration-300 flex items-center mx-auto"
+          >
+            <Code className="h-4 w-4 mr-2" />
+            View Complete Source Code
+          </Button>
         </div>
       </div>
     </div>
