@@ -16,6 +16,7 @@ import SponsorshipPackages from "@/pages/sponsorship-packages";
 import Partnerships from "@/pages/partnerships";
 import CollegeAuth from "@/pages/college-auth";
 import CollegeDashboard from "@/pages/college-dashboard";
+import CodeRepository from "@/pages/code-repository";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/college-auth" component={CollegeAuth} />
       <Route path="/college-dashboard" component={CollegeDashboard} />
       <Route path="/chatbot" component={Chatbot} />
+      <Route path="/code-repository" component={CodeRepository} />
       <Route path="/about" component={About} />
       <Route path="/module/:id" component={ModuleDetail} />
       <Route component={NotFound} />
