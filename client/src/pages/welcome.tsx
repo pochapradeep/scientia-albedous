@@ -5,12 +5,164 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Droplets, BookOpen, ChevronRight, Building2, GraduationCap, Code } from "lucide-react";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
+import { Droplets, BookOpen, ChevronRight, Building2, GraduationCap, Code, Loader2, Eye, EyeOff } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+
+// Validation schemas
+const loginSchema = z.object({
+  username: z.string().min(3, "Username must be at least 3 characters"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+const registerSchema = z.object({
+  username: z.string().min(3, "Username must be at least 3 characters"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  email: z.string().email("Please enter a valid email address"),
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  grade: z.string().min(1, "Please enter your grade"),
+  school: z.string().min(2, "School name must be at least 2 characters"),
+});
+
+const industryLoginSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+const industryRegisterSchema = z.object({
+  companyName: z.string().min(2, "Company name must be at least 2 characters"),
+  contactName: z.string().min(2, "Contact name must be at least 2 characters"),
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  industry: z.string().min(2, "Please specify your industry"),
+  role: z.string().min(2, "Please specify your role"),
+});
+
+type LoginFormData = z.infer<typeof loginSchema>;
+type RegisterFormData = z.infer<typeof registerSchema>;
+type IndustryLoginFormData = z.infer<typeof industryLoginSchema>;
+type IndustryRegisterFormData = z.infer<typeof industryRegisterSchema>;
 
 export default function Welcome() {
   const [, setLocation] = useLocation();
   const [selectedMode, setSelectedMode] = useState<string | null>(null);
   const [showAuth, setShowAuth] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const { toast } = useToast();
+
+  // Form instances
+  const loginForm = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { username: "", password: "" },
+  });
+
+  const registerForm = useForm<RegisterFormData>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: { 
+      username: "", 
+      password: "", 
+      email: "", 
+      name: "", 
+      grade: "", 
+      school: "DPS Vizag" 
+    },
+  });
+
+  const industryLoginForm = useForm<IndustryLoginFormData>({
+    resolver: zodResolver(industryLoginSchema),
+    defaultValues: { email: "", password: "" },
+  });
+
+  const industryRegisterForm = useForm<IndustryRegisterFormData>({
+    resolver: zodResolver(industryRegisterSchema),
+    defaultValues: { 
+      companyName: "", 
+      contactName: "", 
+      email: "", 
+      password: "", 
+      industry: "Renewable Energy", 
+      role: "" 
+    },
+  });
+
+  // Authentication mutations
+  const loginMutation = useMutation({
+    mutationFn: async (data: LoginFormData) => {
+      const response = await apiRequest("POST", "/api/auth/login", data);
+      return await response.json();
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: "Login successful!",
+        description: `Welcome back, ${data.user.name}!`,
+      });
+      localStorage.setItem("user", JSON.stringify(data.user));
+      setLocation("/dashboard");
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Login failed",
+        description: error.message || "Invalid credentials. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const registerMutation = useMutation({
+    mutationFn: async (data: RegisterFormData) => {
+      const response = await apiRequest("POST", "/api/auth/register", {
+        ...data,
+        language: "en",
+      });
+      return await response.json();
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: "Registration successful!",
+        description: `Welcome to SCIENTIA, ${data.user.name}!`,
+      });
+      localStorage.setItem("user", JSON.stringify(data.user));
+      setLocation("/dashboard");
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Registration failed",
+        description: error.message || "Please try again with different details.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const industryLoginMutation = useMutation({
+    mutationFn: async (data: IndustryLoginFormData) => {
+      // For now, simulate industry login by using regular login for demo
+      const response = await apiRequest("POST", "/api/auth/login", {
+        username: data.email,
+        password: data.password,
+      });
+      return await response.json();
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: "Login successful!",
+        description: `Welcome back to the Industry Portal!`,
+      });
+      localStorage.setItem("industryUser", JSON.stringify(data.user));
+      setLocation("/industry-dashboard");
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Login failed",
+        description: "Invalid credentials. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
 
   const handleStudentModeSelect = () => {
     setSelectedMode("student");
@@ -62,18 +214,60 @@ export default function Welcome() {
                   <CardTitle>Welcome Back</CardTitle>
                   <CardDescription>Enter your credentials to continue learning</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" placeholder="student@dps.edu" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="password">Password</Label>
-                    <Input id="password" type="password" />
-                  </div>
-                  <Button onClick={handleContinueWithoutLogin} className="w-full bg-emerald-600 hover:bg-emerald-700">
-                    Login
-                  </Button>
+                <CardContent>
+                  <Form {...loginForm}>
+                    <form onSubmit={loginForm.handleSubmit((data) => loginMutation.mutate(data))} className="space-y-4">
+                      <FormField
+                        control={loginForm.control}
+                        name="username"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Username</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter your username" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={loginForm.control}
+                        name="password"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Password</FormLabel>
+                            <FormControl>
+                              <div className="relative">
+                                <Input 
+                                  type={showPassword ? "text" : "password"} 
+                                  placeholder="Enter your password" 
+                                  {...field} 
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                  onClick={() => setShowPassword(!showPassword)}
+                                >
+                                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                </Button>
+                              </div>
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button 
+                        type="submit" 
+                        className="w-full bg-emerald-600 hover:bg-emerald-700"
+                        disabled={loginMutation.isPending}
+                      >
+                        {loginMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        {loginMutation.isPending ? "Logging in..." : "Login"}
+                      </Button>
+                    </form>
+                  </Form>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -84,26 +278,112 @@ export default function Welcome() {
                   <CardTitle>Join SCIENTIA</CardTitle>
                   <CardDescription>Create your account to start exploring renewable energy</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="fullname">Full Name</Label>
-                    <Input id="fullname" placeholder="Your Name" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email-signup">Email</Label>
-                    <Input id="email-signup" type="email" placeholder="student@dps.edu" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="class">Class</Label>
-                    <Input id="class" placeholder="e.g., 11th Science" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="password-signup">Password</Label>
-                    <Input id="password-signup" type="password" />
-                  </div>
-                  <Button onClick={handleContinueWithoutLogin} className="w-full bg-emerald-600 hover:bg-emerald-700">
-                    Create Account
-                  </Button>
+                <CardContent>
+                  <Form {...registerForm}>
+                    <form onSubmit={registerForm.handleSubmit((data) => registerMutation.mutate(data))} className="space-y-4">
+                      <FormField
+                        control={registerForm.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Full Name</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Your Full Name" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={registerForm.control}
+                        name="username"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Username</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Choose a username" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={registerForm.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Email</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="student@dps.edu" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={registerForm.control}
+                        name="grade"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Grade/Class</FormLabel>
+                            <FormControl>
+                              <Input placeholder="e.g., 11th Science" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={registerForm.control}
+                        name="school"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>School</FormLabel>
+                            <FormControl>
+                              <Input placeholder="School Name" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={registerForm.control}
+                        name="password"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Password</FormLabel>
+                            <FormControl>
+                              <div className="relative">
+                                <Input 
+                                  type={showPassword ? "text" : "password"} 
+                                  placeholder="Create a secure password" 
+                                  {...field} 
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                  onClick={() => setShowPassword(!showPassword)}
+                                >
+                                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                </Button>
+                              </div>
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button 
+                        type="submit" 
+                        className="w-full bg-emerald-600 hover:bg-emerald-700"
+                        disabled={registerMutation.isPending}
+                      >
+                        {registerMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        {registerMutation.isPending ? "Creating Account..." : "Create Account"}
+                      </Button>
+                    </form>
+                  </Form>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -159,18 +439,62 @@ export default function Welcome() {
                   <CardTitle>Industry Partner Login</CardTitle>
                   <CardDescription>Access your company dashboard and talent management tools</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="company-email">Company Email</Label>
-                    <Input id="company-email" type="email" placeholder="manager@greenfuture.com" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="industry-password">Password</Label>
-                    <Input id="industry-password" type="password" />
-                  </div>
-                  <Button onClick={handleContinueWithoutLogin} className="w-full bg-blue-600 hover:bg-blue-700">
-                    Login
-                  </Button>
+                <CardContent>
+                  <Form {...industryLoginForm}>
+                    <form onSubmit={industryLoginForm.handleSubmit((data) => industryLoginMutation.mutate(data))} className="space-y-4">
+                      <FormField
+                        control={industryLoginForm.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Company Email</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="industry@example.com" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            <p className="text-xs text-gray-500">Try: industry@example.com</p>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={industryLoginForm.control}
+                        name="password"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Password</FormLabel>
+                            <FormControl>
+                              <div className="relative">
+                                <Input 
+                                  type={showPassword ? "text" : "password"} 
+                                  placeholder="Enter your password" 
+                                  {...field} 
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                                  onClick={() => setShowPassword(!showPassword)}
+                                >
+                                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                </Button>
+                              </div>
+                            </FormControl>
+                            <FormMessage />
+                            <p className="text-xs text-gray-500">Try: industry123</p>
+                          </FormItem>
+                        )}
+                      />
+                      <Button 
+                        type="submit" 
+                        className="w-full bg-blue-600 hover:bg-blue-700"
+                        disabled={industryLoginMutation.isPending}
+                      >
+                        {industryLoginMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        {industryLoginMutation.isPending ? "Logging in..." : "Login to Industry Portal"}
+                      </Button>
+                    </form>
+                  </Form>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -546,6 +870,64 @@ export default function Welcome() {
                 Explore the platform with limited features
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* Test Credentials */}
+        <div className="mt-16 pt-8 border-t border-emerald-200 dark:border-gray-600">
+          <div className="text-center mb-6">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">🧪 Test Credentials</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Use these accounts to test the authentication system</p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {/* Student Credentials */}
+            <Card className="border-emerald-200 hover:border-emerald-300 transition-colors">
+              <CardHeader className="text-center pb-3">
+                <CardTitle className="text-sm font-medium text-emerald-600">Student Login</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm">
+                <div className="bg-emerald-50 dark:bg-emerald-900/20 p-3 rounded-lg">
+                  <p className="font-mono text-emerald-700 dark:text-emerald-300"><strong>Username:</strong> demo</p>
+                  <p className="font-mono text-emerald-700 dark:text-emerald-300"><strong>Password:</strong> demo123</p>
+                </div>
+                <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-lg">
+                  <p className="font-mono text-gray-600 dark:text-gray-400"><strong>Alt:</strong> test / test123</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Industry Credentials */}
+            <Card className="border-blue-200 hover:border-blue-300 transition-colors">
+              <CardHeader className="text-center pb-3">
+                <CardTitle className="text-sm font-medium text-blue-600">Industry Login</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm">
+                <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
+                  <p className="font-mono text-blue-700 dark:text-blue-300"><strong>Email:</strong> industry@example.com</p>
+                  <p className="font-mono text-blue-700 dark:text-blue-300"><strong>Password:</strong> industry123</p>
+                </div>
+                <div className="text-xs text-gray-500 text-center mt-2">
+                  Redirects to Industry Dashboard
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* College Credentials */}
+            <Card className="border-purple-200 hover:border-purple-300 transition-colors">
+              <CardHeader className="text-center pb-3">
+                <CardTitle className="text-sm font-medium text-purple-600">College Access</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm">
+                <div className="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg">
+                  <p className="text-purple-700 dark:text-purple-300">Click "College Login" above</p>
+                  <p className="text-xs text-purple-600 dark:text-purple-400 mt-1">→ Dedicated college portal</p>
+                </div>
+                <div className="text-xs text-gray-500 text-center mt-2">
+                  Full institutional dashboard
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
 

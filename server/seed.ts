@@ -10,19 +10,59 @@ export async function seedDatabase() {
       return;
     }
 
-    // Create sample user (Priya)
-    const [user] = await db.insert(users).values({
-      username: "priya_student",
-      password: "password123",
-      email: "priya@example.com",
-      name: "Priya Sharma",
-      grade: "Grade 10-B",
-      school: "CBSE School Gujarat",
-      language: "en",
-      points: 1250,
-      streak: 7,
-      profileImage: "https://images.unsplash.com/photo-1494790108755-2616b612b5bb?w=40&h=40&fit=crop&crop=face"
-    }).returning();
+    // Create sample users for testing
+    const sampleUsers = await db.insert(users).values([
+      {
+        username: "priya_student",
+        password: "password123",
+        email: "priya@example.com",
+        name: "Priya Sharma",
+        grade: "Grade 10-B",
+        school: "DPS Vizag",
+        language: "en",
+        points: 1250,
+        streak: 7,
+        profileImage: "https://images.unsplash.com/photo-1494790108755-2616b612b5bb?w=40&h=40&fit=crop&crop=face"
+      },
+      {
+        username: "demo",
+        password: "demo123",
+        email: "demo@student.com",
+        name: "Demo Student",
+        grade: "Grade 11-A",
+        school: "DPS Vizag",
+        language: "en",
+        points: 850,
+        streak: 3,
+        profileImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face"
+      },
+      {
+        username: "test",
+        password: "test123",
+        email: "test@student.com",
+        name: "Test User",
+        grade: "Grade 12-C",
+        school: "DPS Vizag",
+        language: "en",
+        points: 450,
+        streak: 1,
+        profileImage: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face"
+      },
+      {
+        username: "industry@example.com",
+        password: "industry123",
+        email: "industry@example.com",
+        name: "Industry Partner",
+        grade: "Professional",
+        school: "GreenFuture Innovations",
+        language: "en",
+        points: 0,
+        streak: 0,
+        profileImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face"
+      }
+    ]).returning();
+    
+    const [user] = sampleUsers;
 
     // Create learning modules with enhanced content
     const moduleData = [
