@@ -3,6 +3,7 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { seedDatabase } from "./seed";
+import path from "path";
 
 const app = express();
 app.use(express.json());
@@ -37,6 +38,12 @@ app.use((req, res, next) => {
 
   next();
 });
+
+function serveStatic(app) {
+  const staticDir = process.env.STATIC_DIR || path.join(__dirname, "public");
+  const resolvedPath = path.resolve(staticDir);
+  app.use(express.static(resolvedPath));
+}
 
 (async () => {
   // Initialize database with sample data
