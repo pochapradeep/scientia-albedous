@@ -35,6 +35,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Logout route (stateless for now; clears client-side state)
+  app.post("/api/auth/logout", async (_req, res) => {
+    try {
+      // If session management is added later, destroy session here
+      res.json({ message: "Logged out" });
+    } catch (_error) {
+      res.status(500).json({ error: "Logout failed" });
+    }
+  });
+
   // User routes
   app.get("/api/user/:id", async (req, res) => {
     try {
@@ -206,7 +216,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Get user context for personalization
-      let userContext = null;
+      let userContext: any = undefined;
       if (userId) {
         try {
           const user = await storage.getUser(userId);

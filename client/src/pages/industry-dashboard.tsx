@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
+import { logoutAndRedirect } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -105,9 +106,7 @@ export default function IndustryDashboard() {
     }
   };
 
-  const handleLogout = () => {
-    window.location.href = '/';
-  };
+  const handleLogout = () => logoutAndRedirect("/");
 
   return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-emerald-50 dark:from-gray-800 dark:to-gray-700">

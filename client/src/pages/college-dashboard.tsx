@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { logoutAndRedirect } from "@/lib/utils";
 
 interface CollegeDashboardData {
   college: {
@@ -122,6 +123,9 @@ export default function CollegeDashboard() {
             <div className="text-right">
               <div className="text-3xl font-bold">{dashboardData.enrollment.enrolledStudents}</div>
               <div className="text-purple-100">Students Enrolled</div>
+            </div>
+            <div>
+              <Button variant="outline" className="bg-white/10 hover:bg-white/20 border-white" onClick={() => logoutAndRedirect("/")}>Logout</Button>
             </div>
           </div>
         </div>

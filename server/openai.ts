@@ -32,7 +32,7 @@ export async function getChatbotResponse(
   try {
     // Build conversation context from history
     const contextMessages = conversationHistory.slice(-8).map(msg => ({
-      role: msg.type === 'user' ? 'user' : 'assistant',
+      role: (msg.type === 'user' ? 'user' : 'assistant') as 'user' | 'assistant',
       content: msg.content
     }));
 
@@ -110,7 +110,7 @@ Remember: You're an expert mentor who respects students' intelligence and wants 
         { role: "system", content: systemPrompt },
         ...contextMessages,
         { role: "user", content: message }
-      ],
+      ] as Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
       max_tokens: 300, // Keep responses conversational length
       temperature: 0.8, // More creative and varied responses
       presence_penalty: 0.3, // Encourage variety in language

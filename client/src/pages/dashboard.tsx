@@ -14,6 +14,7 @@ import Community from "@/pages/community";
 import Chatbot from "@/pages/chatbot";
 import MobileNavigation from "@/components/mobile-navigation";
 import { Button } from "@/components/ui/button";
+import { logoutAndRedirect } from "@/lib/utils";
 import { User, BookOpen, Award, Calendar, Info, Users, Bot } from "lucide-react";
 import { DashboardData } from "@/lib/types";
 
@@ -149,6 +150,9 @@ export default function Dashboard() {
         activeSection={activeSection}
         onSectionChange={setActiveSection}
       />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 flex justify-end">
+        <Button variant="outline" onClick={() => logoutAndRedirect("/")}>Logout</Button>
+      </div>
 
       {/* Content Section */}
       <div className="min-h-screen">

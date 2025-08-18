@@ -61,9 +61,9 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
-  // Serve the app on port 3000
-  // this serves both the API and the client.
-  const port = 3000;
+  // Serve the app on configurable port (required by most hosts)
+  // defaults to 3000 if PORT is not provided
+  const port = Number(process.env.PORT || 3000);
   server.listen({
     port,
     host: "0.0.0.0",

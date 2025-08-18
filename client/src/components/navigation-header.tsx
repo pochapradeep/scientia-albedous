@@ -15,6 +15,7 @@ import {
   HandHeart,
   GraduationCap
 } from "lucide-react";
+import { logoutAndRedirect } from "@/lib/utils";
 
 interface NavigationHeaderProps {
   mode: 'student' | 'industry';
@@ -50,11 +51,8 @@ export default function NavigationHeader({ mode, currentPath, userInfo, onLogout
   };
 
   const handleLogout = () => {
-    if (onLogout) {
-      onLogout();
-    } else {
-      window.location.href = '/';
-    }
+    if (onLogout) return onLogout();
+    logoutAndRedirect("/");
   };
 
   return (
