@@ -266,6 +266,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get lesson progress for a user in a module
+  app.get("/api/user/:userId/module/:moduleId/lesson-progress", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId);
+      const moduleId = parseInt(req.params.moduleId);
+      const progress = await storage.getUserLessonProgressInModule(userId, moduleId);
+      res.json(progress);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch lesson progress" });
+    }
+  });
+
+  // Get progress for all modules for a user
+  app.get("/api/user/:userId/modules-progress", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId);
+      const progress = await storage.getUserModulesProgress(userId);
+      res.json(progress);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch modules progress" });
+    }
+  });
+
   app.get("/api/lessons/:lessonId/questions", async (req, res) => {
     try {
       const lessonId = parseInt(req.params.lessonId);

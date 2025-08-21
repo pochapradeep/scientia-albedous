@@ -7,8 +7,19 @@ import { Progress } from "@/components/ui/progress";
 import { ModuleWithProgress } from "@/lib/types";
 
 export default function LearningModules() {
+  // Get user ID from localStorage
+  const storedUserRaw = typeof window !== "undefined" ? localStorage.getItem("user") : null;
+  const storedUser = storedUserRaw ? JSON.parse(storedUserRaw) : undefined as any;
+  const currentUserId: number | undefined = storedUser?.id;
+
   const { data: modules, isLoading } = useQuery<ModuleWithProgress[]>({
     queryKey: ["/api/modules"],
+  });
+
+  // Fetch real progress data for the user
+  const { data: modulesProgress } = useQuery<any[]>({
+    queryKey: [`/api/user/${currentUserId}/modules-progress`],
+    enabled: !!currentUserId,
   });
 
   const moduleData = [
@@ -130,8 +141,11 @@ export default function LearningModules() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {modulesToShow.map((module) => {
-            const progress = module.progress ?? 0;
-            const completed = module.completed === true;
+            // Get real progress data for this module
+            const moduleProgress = modulesProgress?.find((mp: any) => mp.moduleId === module.id);
+            const progress = moduleProgress?.completionPercentage || 0;
+            const completed = moduleProgress?.completed || false;
+            
             return (
             <Card 
               key={module.id}

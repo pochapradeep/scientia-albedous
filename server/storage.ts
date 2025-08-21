@@ -1,6 +1,6 @@
 import { users, modules, userProgress, badges, userBadges, challenges, userChallenges, events, eventRegistrations, lessons, questions, enrollments, lessonProgress, quizAttempts, certificates, type User, type InsertUser, type Module, type InsertModule, type UserProgress, type InsertUserProgress, type Badge, type UserBadge, type Challenge, type UserChallenge, type Event, type EventRegistration, type Lesson, type Question, type Enrollment, type InsertEnrollment, type LessonProgress, type InsertLessonProgress, type QuizAttempt, type InsertQuizAttempt, type Certificate, type InsertCertificate } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, sql } from "drizzle-orm";
+import { eq, desc, and, sql, inArray } from "drizzle-orm";
 import { DashboardData, LeaderboardEntry, ModuleWithProgress, Achievement, UpcomingEvent } from "@/lib/types";
 
 export interface IStorage {
@@ -59,27 +59,52 @@ export class DatabaseStorage implements IStorage {
     const user = await this.getUser(userId);
     if (!user) throw new Error("User not found");
 
-    // Get user progress for current module
-    const userProgressData = await db
+    // Get user's modules progress to find the current module
+    const modulesProgress = await this.getUserModulesProgress(userId);
+    
+    // Find the most recently accessed module based on lesson progress
+    const recentLessonProgress = await db
       .select()
-      .from(userProgress)
-      .where(and(eq(userProgress.userId, userId), eq(userProgress.completed, false)))
-      .orderBy(desc(userProgress.lastAccessedAt))
+      .from(lessonProgress)
+      .where(eq(lessonProgress.userId, userId))
+      .orderBy(desc(lessonProgress.lastAccessedAt))
       .limit(1);
+    
+    let currentModuleProgress;
+    if (recentLessonProgress.length > 0) {
+      // Get the module ID from the most recent lesson
+      const recentLesson = recentLessonProgress[0];
+      const lesson = await db
+        .select()
+        .from(lessons)
+        .where(eq(lessons.id, recentLesson.lessonId))
+        .limit(1);
+      
+      if (lesson.length > 0) {
+        const moduleId = lesson[0].moduleId;
+        currentModuleProgress = modulesProgress.find(mp => mp.moduleId === moduleId);
+      }
+    }
+    
+    // Fallback: if no recent activity, show the module with highest progress
+    if (!currentModuleProgress && modulesProgress.length > 0) {
+      currentModuleProgress = modulesProgress.sort((a, b) => b.completionPercentage - a.completionPercentage)[0];
+    }
 
     let currentModule = undefined;
-    if (userProgressData.length > 0) {
+    if (currentModuleProgress) {
+      // Get the full module details
       const moduleData = await db
         .select()
         .from(modules)
-        .where(eq(modules.id, userProgressData[0].moduleId))
+        .where(eq(modules.id, currentModuleProgress.moduleId))
         .limit(1);
       
       if (moduleData.length > 0) {
         currentModule = {
           id: moduleData[0].id,
           title: moduleData[0].title,
-          progress: userProgressData[0].progress
+          progress: currentModuleProgress.completionPercentage
         };
       }
     }
@@ -311,6 +336,102 @@ export class DatabaseStorage implements IStorage {
   async getLesson(lessonId: number): Promise<Lesson | undefined> {
     const [lesson] = await db.select().from(lessons).where(eq(lessons.id, lessonId));
     return lesson || undefined;
+  }
+
+  async getUserLessonProgressInModule(userId: number, moduleId: number): Promise<{
+    totalLessons: number;
+    completedLessons: number;
+    completionPercentage: number;
+    timeSpent: number;
+    lessons: Array<{
+      lessonId: number;
+      completed: boolean;
+      timeSpent: number;
+      score: number;
+    }>;
+  }> {
+    // Get all lessons for the module
+    const moduleLessons = await db
+      .select()
+      .from(lessons)
+      .where(eq(lessons.moduleId, moduleId))
+      .orderBy(lessons.order);
+
+    // Get progress for all lessons
+    const userLessonProgress = await db
+      .select()
+      .from(lessonProgress)
+      .where(
+        and(
+          eq(lessonProgress.userId, userId),
+          inArray(lessonProgress.lessonId, moduleLessons.map(l => l.id))
+        )
+      );
+
+    // Create a map of lesson progress
+    const progressMap = new Map(
+      userLessonProgress.map((p: any) => [p.lessonId, p])
+    );
+
+    // Calculate completion stats
+    let completedLessons = 0;
+    let totalTimeSpent = 0;
+
+    const lessonsWithProgress = moduleLessons.map(lesson => {
+      const progress = progressMap.get(lesson.id);
+      const completed = progress?.completed || false;
+      const timeSpent = progress?.timeSpent || 0;
+      const score = progress?.score || 0;
+
+      if (completed) {
+        completedLessons++;
+        totalTimeSpent += timeSpent;
+      }
+
+      return {
+        lessonId: lesson.id,
+        completed,
+        timeSpent,
+        score
+      };
+    });
+
+    const completionPercentage = moduleLessons.length > 0 
+      ? Math.round((completedLessons / moduleLessons.length) * 100)
+      : 0;
+
+    return {
+      totalLessons: moduleLessons.length,
+      completedLessons,
+      completionPercentage,
+      timeSpent: totalTimeSpent,
+      lessons: lessonsWithProgress
+    };
+  }
+
+  async getUserModulesProgress(userId: number): Promise<Array<{
+    moduleId: number;
+    completionPercentage: number;
+    completed: boolean;
+    totalLessons: number;
+    completedLessons: number;
+  }>> {
+    // Get all modules
+    const allModules = await db.select().from(modules).orderBy(modules.id);
+    
+    // Get progress for all modules
+    const progressPromises = allModules.map(async (module) => {
+      const progress = await this.getUserLessonProgressInModule(userId, module.id);
+      return {
+        moduleId: module.id,
+        completionPercentage: progress.completionPercentage,
+        completed: progress.completionPercentage === 100,
+        totalLessons: progress.totalLessons,
+        completedLessons: progress.completedLessons
+      };
+    });
+
+    return Promise.all(progressPromises);
   }
 
   async getLessonQuestions(lessonId: number): Promise<Question[]> {
