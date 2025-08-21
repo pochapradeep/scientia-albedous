@@ -10,6 +10,7 @@ import About from "@/pages/about";
 import Community from "@/pages/community";
 import Chatbot from "@/pages/chatbot";
 import ModuleDetail from "@/pages/module-detail";
+import LessonDetail from "@/pages/lesson-detail";
 import Workshops from "@/pages/workshops";
 import TalentPool from "@/pages/talent-pool";
 import SponsorshipPackages from "@/pages/sponsorship-packages";
@@ -36,6 +37,7 @@ function Router() {
       <Route path="/code-repository" component={CodeRepository} />
       <Route path="/about" component={About} />
       <Route path="/module/:id" component={ModuleDetail} />
+      <Route path="/lesson/:id" component={LessonDetail} />
       <Route component={NotFound} />
     </Switch>
   );

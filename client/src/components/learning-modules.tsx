@@ -129,11 +129,14 @@ export default function LearningModules() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {modulesToShow.map((module) => (
+          {modulesToShow.map((module) => {
+            const progress = module.progress ?? 0;
+            const completed = module.completed === true;
+            return (
             <Card 
               key={module.id}
               className={`hover:shadow-lg transition-all duration-300 cursor-pointer ${
-                module.progress > 0 && module.progress < 100 
+                progress > 0 && progress < 100 
                   ? 'border-2 border-primary/20' 
                   : 'border-2 border-transparent hover:border-primary/20'
               } ${module.isLocked ? 'opacity-75' : ''}`}
@@ -159,12 +162,12 @@ export default function LearningModules() {
                 </div>
                 
                 <div className="flex items-center justify-between mb-3">
-                  {module.completed ? (
+                  {completed ? (
                     <Badge className="bg-primary/10 text-primary hover:bg-primary/20">
                       <CheckCircle className="w-3 h-3 mr-1" />
                       Completed
                     </Badge>
-                  ) : module.progress > 0 ? (
+                  ) : progress > 0 ? (
                     <Badge className="bg-secondary/10 text-secondary hover:bg-secondary/20">
                       In Progress
                     </Badge>
@@ -177,7 +180,7 @@ export default function LearningModules() {
                     <Badge variant="outline">Available</Badge>
                   )}
                   
-                  {module.completed && module.stars && (
+                  {completed && module.stars && (
                     <div className="flex items-center space-x-1">
                       {[...Array(module.stars)].map((_, i) => (
                         <Star key={i} className="w-4 h-4 fill-warning text-warning" />
@@ -185,9 +188,9 @@ export default function LearningModules() {
                     </div>
                   )}
                   
-                  {module.progress > 0 && module.progress < 100 && (
+                  {progress > 0 && progress < 100 && (
                     <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">{module.progress}%</span>
+                      <span className="text-white text-xs font-bold">{progress}%</span>
                     </div>
                   )}
                 </div>
@@ -206,8 +209,8 @@ export default function LearningModules() {
                   </span>
                 </div>
                 
-                {module.progress > 0 && module.progress < 100 && (
-                  <Progress value={module.progress} className="mb-4" />
+                {progress > 0 && progress < 100 && (
+                  <Progress value={progress} className="mb-4" />
                 )}
                 
                 {module.isLocked && (
@@ -218,7 +221,7 @@ export default function LearningModules() {
                 )}
               </CardContent>
             </Card>
-          ))}
+          );})}
         </div>
       </div>
     </section>

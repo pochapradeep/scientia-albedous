@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRoute } from "wouter";
 import { ArrowLeft, Clock, Users, Award, BookOpen, FlaskConical, Activity, Calculator, Eye, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Module, Lesson, Question } from "@shared/schema";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 interface ModuleDetailData extends Module {
   learningObjectives: string[];
@@ -37,6 +39,11 @@ const getQuestionIcon = (type: string) => {
 export default function ModuleDetail() {
   const [match, params] = useRoute("/module/:id");
   const moduleId = params?.id ? parseInt(params.id) : 0;
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+  const storedUserRaw = typeof window !== "undefined" ? localStorage.getItem("user") : null;
+  const storedUser = storedUserRaw ? JSON.parse(storedUserRaw) : undefined as any;
+  const currentUserId: number | undefined = storedUser?.id;
 
   const { data: module, isLoading: moduleLoading } = useQuery<ModuleDetailData>({
     queryKey: [`/api/modules/${moduleId}`],
@@ -46,6 +53,75 @@ export default function ModuleDetail() {
   const { data: lessons, isLoading: lessonsLoading } = useQuery<Lesson[]>({
     queryKey: [`/api/modules/${moduleId}/lessons`],
     enabled: !!moduleId,
+  });
+
+  // Fetch enrollments for current user
+  const { data: enrollments } = useQuery<any[]>({
+    queryKey: [`/api/user/${currentUserId}/enrollments`],
+    enabled: !!currentUserId,
+  });
+
+  const isEnrolled = !!enrollments?.some((e) => e.moduleId === moduleId);
+
+  const enrollMutation = useMutation({
+    mutationFn: async () => {
+      if (!currentUserId) {
+        throw new Error("Not logged in");
+      }
+      const res = await apiRequest("POST", "/api/enrollments", {
+        userId: currentUserId,
+        moduleId,
+        status: "enrolled",
+      });
+      return await res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [`/api/user/${currentUserId}/enrollments`] });
+    },
+    onError: (err: any) => {
+      toast({ title: "Please log in", description: "You need to log in to enroll.", variant: "destructive" });
+      window.location.href = "/";
+    }
+  });
+
+  const lessonProgressMutation = useMutation({
+    mutationFn: async (payload: { lessonId: number; completed?: boolean; score?: number; timeSpent?: number }) => {
+      if (!currentUserId) {
+        throw new Error("Not logged in");
+      }
+      const res = await apiRequest("POST", "/api/lesson-progress", {
+        userId: currentUserId,
+        lessonId: payload.lessonId,
+        completed: payload.completed ?? false,
+        score: payload.score ?? 0,
+        timeSpent: payload.timeSpent ?? 0,
+      });
+      return await res.json();
+    },
+    onError: () => {
+      toast({ title: "Please log in", description: "Log in to track lesson progress.", variant: "destructive" });
+      window.location.href = "/";
+    }
+  });
+
+  const quizAttemptMutation = useMutation({
+    mutationFn: async (payload: { questionId: number; selectedAnswer?: string; isCorrect?: boolean; score?: number }) => {
+      if (!currentUserId) {
+        throw new Error("Not logged in");
+      }
+      const res = await apiRequest("POST", "/api/quiz-attempts", {
+        userId: currentUserId,
+        questionId: payload.questionId,
+        selectedAnswer: payload.selectedAnswer ?? "",
+        isCorrect: payload.isCorrect ?? false,
+        score: payload.score ?? 0,
+      });
+      return await res.json();
+    },
+    onError: () => {
+      toast({ title: "Please log in", description: "Log in to submit quiz attempts.", variant: "destructive" });
+      window.location.href = "/";
+    }
   });
 
   if (moduleLoading || lessonsLoading) {
@@ -105,7 +181,7 @@ export default function ModuleDetail() {
               <CardContent>
                 <div className="mb-6">
                   <img 
-                    src={module.imageUrl} 
+                    src={module.imageUrl || ''} 
                     alt={module.title}
                     className="w-full h-48 object-cover rounded-lg mb-4"
                   />
@@ -163,6 +239,18 @@ export default function ModuleDetail() {
                         lesson={lesson} 
                         index={index} 
                         IconComponent={IconComponent}
+                        onMarkComplete={(lessonId) =>
+                          lessonProgressMutation.mutate({ lessonId, completed: true, timeSpent: 1 })
+                        }
+                        onQuickQuiz={(_lessonId, firstQuestion) => {
+                          if (!firstQuestion) return;
+                          quizAttemptMutation.mutate({
+                            questionId: firstQuestion.id,
+                            selectedAnswer: "",
+                            isCorrect: false,
+                            score: 0,
+                          });
+                        }}
                       />
                     );
                   })}
@@ -212,9 +300,27 @@ export default function ModuleDetail() {
             <Card>
               <CardContent className="pt-6">
                 <div className="space-y-3">
-                  <Button className="w-full bg-primary text-white">
-                    Continue Learning
-                  </Button>
+                  {!isEnrolled ? (
+                    <Button
+                      className="w-full bg-primary text-white"
+                      disabled={enrollMutation.isPending}
+                      onClick={() => enrollMutation.mutate()}
+                    >
+                      {enrollMutation.isPending ? "Enrolling..." : "Enroll"}
+                    </Button>
+                  ) : (
+                    <Button
+                      className="w-full bg-primary text-white"
+                      disabled={lessonProgressMutation.isPending || !lessons?.length}
+                      onClick={() => {
+                        if (!lessons || lessons.length === 0) return;
+                        // Mark first lesson as started (timeSpent minimal)
+                        lessonProgressMutation.mutate({ lessonId: lessons[0].id, completed: false, timeSpent: 1 });
+                      }}
+                    >
+                      {lessonProgressMutation.isPending ? "Saving..." : "Continue Learning"}
+                    </Button>
+                  )}
                   <Button variant="outline" className="w-full">
                     Take Practice Quiz
                   </Button>
@@ -231,10 +337,12 @@ export default function ModuleDetail() {
   );
 }
 
-function LessonCard({ lesson, index, IconComponent }: { 
+function LessonCard({ lesson, index, IconComponent, onMarkComplete, onQuickQuiz }: { 
   lesson: Lesson; 
   index: number; 
   IconComponent: any;
+  onMarkComplete?: (lessonId: number) => void;
+  onQuickQuiz?: (lessonId: number, firstQuestion?: Question) => void;
 }) {
   const { data: questions } = useQuery<Question[]>({
     queryKey: [`/api/lessons/${lesson.id}/questions`],
@@ -262,7 +370,10 @@ function LessonCard({ lesson, index, IconComponent }: {
   };
 
   return (
-    <div className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer">
+    <div 
+      className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
+      onClick={() => window.location.href = `/lesson/${lesson.id}`}
+    >
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-start space-x-3">
           <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center">
@@ -310,7 +421,7 @@ function LessonCard({ lesson, index, IconComponent }: {
               {questions.reduce((sum, q) => sum + q.points, 0)} points total
             </span>
           </div>
-          <div className="flex items-center space-x-1">
+          <div className="flex items-center space-x-2">
             {questions.slice(0, 3).map((question, qIndex) => {
               const QuestionIcon = getQuestionIcon(question.type);
               return (
@@ -322,6 +433,27 @@ function LessonCard({ lesson, index, IconComponent }: {
             {questions.length > 3 && (
               <span className="text-xs text-slate-500 ml-1">+{questions.length - 3}</span>
             )}
+            <Button
+              size="sm"
+              variant="outline"
+              className="ml-2"
+              onClick={(e) => {
+                e.stopPropagation();
+                onMarkComplete?.(lesson.id);
+              }}
+            >
+              Mark Complete
+            </Button>
+            <Button
+              size="sm"
+              className="ml-1"
+              onClick={(e) => {
+                e.stopPropagation();
+                onQuickQuiz?.(lesson.id, questions[0]);
+              }}
+            >
+              Quick Quiz
+            </Button>
           </div>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { users, modules, userProgress, badges, userBadges, challenges, userChallenges, events, eventRegistrations, lessons, questions, type User, type InsertUser, type Module, type InsertModule, type UserProgress, type InsertUserProgress, type Badge, type UserBadge, type Challenge, type UserChallenge, type Event, type EventRegistration, type Lesson, type Question } from "@shared/schema";
+import { users, modules, userProgress, badges, userBadges, challenges, userChallenges, events, eventRegistrations, lessons, questions, enrollments, lessonProgress, quizAttempts, certificates, type User, type InsertUser, type Module, type InsertModule, type UserProgress, type InsertUserProgress, type Badge, type UserBadge, type Challenge, type UserChallenge, type Event, type EventRegistration, type Lesson, type Question, type Enrollment, type InsertEnrollment, type LessonProgress, type InsertLessonProgress, type QuizAttempt, type InsertQuizAttempt, type Certificate, type InsertCertificate } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sql } from "drizzle-orm";
 import { DashboardData, LeaderboardEntry, ModuleWithProgress, Achievement, UpcomingEvent } from "@/lib/types";
@@ -12,9 +12,15 @@ export interface IStorage {
   getModules(): Promise<ModuleWithProgress[]>;
   getModule(id: number): Promise<Module | undefined>;
   getModuleLessons(moduleId: number): Promise<Lesson[]>;
+  getLesson(lessonId: number): Promise<Lesson | undefined>;
   getLessonQuestions(lessonId: number): Promise<Question[]>;
   getUserProgress(userId: number): Promise<UserProgress[]>;
   updateProgress(progressData: InsertUserProgress): Promise<UserProgress>;
+  enrollInModule(data: InsertEnrollment): Promise<Enrollment>;
+  getEnrollments(userId: number): Promise<Enrollment[]>;
+  upsertLessonProgress(data: InsertLessonProgress): Promise<LessonProgress>;
+  recordQuizAttempt(data: InsertQuizAttempt): Promise<QuizAttempt>;
+  issueCertificate(data: InsertCertificate): Promise<Certificate>;
   getUserBadges(userId: number): Promise<Achievement[]>;
   getDailyChallenge(): Promise<Challenge | undefined>;
   completeChallenge(userId: number, challengeId: number, score?: number): Promise<UserChallenge>;
@@ -159,6 +165,43 @@ export class DatabaseStorage implements IStorage {
     return progress;
   }
 
+  async enrollInModule(data: InsertEnrollment): Promise<Enrollment> {
+    const [enrollment] = await db
+      .insert(enrollments)
+      .values(data)
+      .returning();
+    return enrollment;
+  }
+
+  async getEnrollments(userId: number): Promise<Enrollment[]> {
+    return await db.select().from(enrollments).where(eq(enrollments.userId, userId));
+  }
+
+  async upsertLessonProgress(data: InsertLessonProgress): Promise<LessonProgress> {
+    // Simple strategy: insert a new row; in a production system, use ON CONFLICT for upsert
+    const [lp] = await db
+      .insert(lessonProgress)
+      .values(data)
+      .returning();
+    return lp;
+  }
+
+  async recordQuizAttempt(data: InsertQuizAttempt): Promise<QuizAttempt> {
+    const [qa] = await db
+      .insert(quizAttempts)
+      .values(data)
+      .returning();
+    return qa;
+  }
+
+  async issueCertificate(data: InsertCertificate): Promise<Certificate> {
+    const [cert] = await db
+      .insert(certificates)
+      .values(data)
+      .returning();
+    return cert;
+  }
+
   async getUserBadges(userId: number): Promise<Achievement[]> {
     const userBadgeData = await db
       .select()
@@ -263,6 +306,11 @@ export class DatabaseStorage implements IStorage {
       .from(lessons)
       .where(eq(lessons.moduleId, moduleId))
       .orderBy(lessons.order);
+  }
+
+  async getLesson(lessonId: number): Promise<Lesson | undefined> {
+    const [lesson] = await db.select().from(lessons).where(eq(lessons.id, lessonId));
+    return lesson || undefined;
   }
 
   async getLessonQuestions(lessonId: number): Promise<Question[]> {

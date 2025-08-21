@@ -5,13 +5,15 @@ interface MobileNavigationProps {
   onSectionChange: (section: 'profile' | 'learn' | 'community' | 'events' | 'chatbot' | 'about') => void;
 }
 
+type NavItem = { icon: any; label: string; id: 'profile' | 'learn' | 'community' | 'events' | 'chatbot' | 'about'; hasNotification?: boolean };
+
 export default function MobileNavigation({ activeSection, onSectionChange }: MobileNavigationProps) {
-  const navItems = [
-    { icon: User, label: "Dashboard", id: "profile" as const },
-    { icon: Book, label: "Learn", id: "learn" as const },
-    { icon: Users, label: "Community", id: "community" as const },
-    { icon: Calendar, label: "Events", id: "events" as const },
-    { icon: Bot, label: "Chatbot", id: "chatbot" as const },
+  const navItems: NavItem[] = [
+    { icon: User, label: "Dashboard", id: "profile" },
+    { icon: Book, label: "Learn", id: "learn" },
+    { icon: Users, label: "Community", id: "community" },
+    { icon: Calendar, label: "Events", id: "events" },
+    { icon: Bot, label: "Chatbot", id: "chatbot" },
   ];
 
   return (
