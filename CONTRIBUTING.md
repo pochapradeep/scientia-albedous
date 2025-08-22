@@ -171,7 +171,7 @@ For feature requests:
 
 ## 📄 License
 
-By contributing to SCIENTIA, you agree that your contributions will be licensed under the MIT License.
+By contributing to SCIENTIA, you agree that your contributions will be subject to the proprietary license terms and that all intellectual property rights remain with SCIENTIA - Renewable Energy Learning Ecosystem.
 
 ---
 

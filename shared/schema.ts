@@ -74,6 +74,47 @@ export const userProgress = pgTable("user_progress", {
   completedAt: timestamp("completed_at"),
 });
 
+// New: user enrollments in modules
+export const enrollments = pgTable("enrollments", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  moduleId: integer("module_id").notNull(),
+  status: text("status").notNull().default("enrolled"), // "enrolled", "completed", "dropped"
+  enrolledAt: timestamp("enrolled_at").defaultNow().notNull(),
+});
+
+// New: detailed per-lesson progress tracking
+export const lessonProgress = pgTable("lesson_progress", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  lessonId: integer("lesson_id").notNull(),
+  completed: boolean("completed").notNull().default(false),
+  score: integer("score").notNull().default(0),
+  timeSpent: integer("time_spent").notNull().default(0), // in minutes
+  lastAccessedAt: timestamp("last_accessed_at").defaultNow().notNull(),
+  completedAt: timestamp("completed_at"),
+});
+
+// New: quiz attempts per question
+export const quizAttempts = pgTable("quiz_attempts", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  questionId: integer("question_id").notNull(),
+  selectedAnswer: text("selected_answer"),
+  isCorrect: boolean("is_correct").notNull().default(false),
+  score: integer("score").notNull().default(0),
+  attemptedAt: timestamp("attempted_at").defaultNow().notNull(),
+});
+
+// New: certificates when module/course completed
+export const certificates = pgTable("certificates", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  moduleId: integer("module_id").notNull(),
+  certificateCode: text("certificate_code").notNull(),
+  issuedAt: timestamp("issued_at").defaultNow().notNull(),
+});
+
 export const badges = pgTable("badges", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
@@ -181,6 +222,50 @@ export const userProgressRelations = relations(userProgress, ({ one }) => ({
   }),
 }));
 
+export const enrollmentsRelations = relations(enrollments, ({ one }) => ({
+  user: one(users, {
+    fields: [enrollments.userId],
+    references: [users.id],
+  }),
+  module: one(modules, {
+    fields: [enrollments.moduleId],
+    references: [modules.id],
+  }),
+}));
+
+export const lessonProgressRelations = relations(lessonProgress, ({ one }) => ({
+  user: one(users, {
+    fields: [lessonProgress.userId],
+    references: [users.id],
+  }),
+  lesson: one(lessons, {
+    fields: [lessonProgress.lessonId],
+    references: [lessons.id],
+  }),
+}));
+
+export const quizAttemptsRelations = relations(quizAttempts, ({ one }) => ({
+  user: one(users, {
+    fields: [quizAttempts.userId],
+    references: [users.id],
+  }),
+  question: one(questions, {
+    fields: [quizAttempts.questionId],
+    references: [questions.id],
+  }),
+}));
+
+export const certificatesRelations = relations(certificates, ({ one }) => ({
+  user: one(users, {
+    fields: [certificates.userId],
+    references: [users.id],
+  }),
+  module: one(modules, {
+    fields: [certificates.moduleId],
+    references: [modules.id],
+  }),
+}));
+
 export const badgesRelations = relations(badges, ({ many }) => ({
   userBadges: many(userBadges),
 }));
@@ -252,6 +337,27 @@ export const insertUserProgressSchema = createInsertSchema(userProgress).omit({
   lastAccessedAt: true,
 });
 
+export const insertEnrollmentSchema = createInsertSchema(enrollments).omit({
+  id: true,
+  enrolledAt: true,
+});
+
+export const insertLessonProgressSchema = createInsertSchema(lessonProgress).omit({
+  id: true,
+  lastAccessedAt: true,
+  completedAt: true,
+});
+
+export const insertQuizAttemptSchema = createInsertSchema(quizAttempts).omit({
+  id: true,
+  attemptedAt: true,
+});
+
+export const insertCertificateSchema = createInsertSchema(certificates).omit({
+  id: true,
+  issuedAt: true,
+});
+
 export const insertBadgeSchema = createInsertSchema(badges).omit({
   id: true,
 });
@@ -302,3 +408,11 @@ export type Lesson = typeof lessons.$inferSelect;
 export type InsertLesson = z.infer<typeof insertLessonSchema>;
 export type Question = typeof questions.$inferSelect;
 export type InsertQuestion = z.infer<typeof insertQuestionSchema>;
+export type Enrollment = typeof enrollments.$inferSelect;
+export type InsertEnrollment = z.infer<typeof insertEnrollmentSchema>;
+export type LessonProgress = typeof lessonProgress.$inferSelect;
+export type InsertLessonProgress = z.infer<typeof insertLessonProgressSchema>;
+export type QuizAttempt = typeof quizAttempts.$inferSelect;
+export type InsertQuizAttempt = z.infer<typeof insertQuizAttemptSchema>;
+export type Certificate = typeof certificates.$inferSelect;
+export type InsertCertificate = z.infer<typeof insertCertificateSchema>;

@@ -158,7 +158,12 @@ npm run start
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is proprietary software owned by SCIENTIA - Renewable Energy Learning Ecosystem. 
+All rights are reserved. Unauthorized use, reproduction, distribution, or modification is strictly prohibited.
+
+For licensing inquiries, please contact SCIENTIA - Renewable Energy Learning Ecosystem.
+
+See the [LICENSE](LICENSE) file for complete terms and conditions.
 
 ## 🙏 Acknowledgments
 

@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { users, modules, userProgress, badges, userBadges, challenges, events, lessons, questions } from "@shared/schema";
+import { users, modules, userProgress, badges, userBadges, challenges, events, lessons, questions, enrollments, certificates, lessonProgress } from "@shared/schema";
 
 export async function seedDatabase() {
   try {
@@ -178,6 +178,12 @@ export async function seedDatabase() {
         completed: false,
         timeSpent: 23
       }
+    ]);
+
+    // Enroll user to first two modules
+    await db.insert(enrollments).values([
+      { userId: user.id, moduleId: insertedModules[0].id, status: "enrolled" },
+      { userId: user.id, moduleId: insertedModules[1].id, status: "enrolled" }
     ]);
 
     // Create badges
@@ -749,6 +755,12 @@ export async function seedDatabase() {
     const allLessons = [...solarLessons, ...windLessons, ...hydrogenLessons, ...electrolyserLessons];
     const insertedLessons = await db.insert(lessons).values(allLessons).returning();
 
+    // Seed some lesson progress
+    await db.insert(lessonProgress).values([
+      { userId: user.id, lessonId: insertedLessons[0].id, completed: true, score: 100, timeSpent: 10, completedAt: new Date() },
+      { userId: user.id, lessonId: insertedLessons[1].id, completed: false, score: 0, timeSpent: 5 }
+    ]);
+
     // Create interactive questions for lessons
     const questionsData = [
       // Solar case study questions
@@ -958,6 +970,13 @@ export async function seedDatabase() {
     ];
 
     await db.insert(questions).values(questionsData);
+
+    // Issue a demo certificate
+    await db.insert(certificates).values({
+      userId: user.id,
+      moduleId: insertedModules[0].id,
+      certificateCode: "CERT-DEMO-0001"
+    });
 
     console.log("Database seeded successfully with enhanced content");
   } catch (error) {

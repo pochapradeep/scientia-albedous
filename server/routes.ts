@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertUserProgressSchema, insertEventRegistrationSchema } from "@shared/schema";
+import { insertUserSchema, insertUserProgressSchema, insertEventRegistrationSchema, insertEnrollmentSchema, insertLessonProgressSchema, insertQuizAttemptSchema, insertCertificateSchema } from "@shared/schema";
 import { z } from "zod";
 import { getChatbotResponse } from "./openai";
 
@@ -119,6 +119,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Enrollment routes
+  app.post("/api/enrollments", async (req, res) => {
+    try {
+      const data = insertEnrollmentSchema.parse(req.body);
+      const enrollment = await storage.enrollInModule(data);
+      res.json(enrollment);
+    } catch (error) {
+      res.status(400).json({ error: "Failed to enroll", details: error });
+    }
+  });
+
+  app.get("/api/user/:userId/enrollments", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId);
+      const enrolls = await storage.getEnrollments(userId);
+      res.json(enrolls);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch enrollments" });
+    }
+  });
+
+  // Lesson progress routes
+  app.post("/api/lesson-progress", async (req, res) => {
+    try {
+      const data = insertLessonProgressSchema.parse(req.body);
+      const lp = await storage.upsertLessonProgress(data);
+      res.json(lp);
+    } catch (error) {
+      res.status(400).json({ error: "Failed to update lesson progress", details: error });
+    }
+  });
+
+  // Quiz attempt routes
+  app.post("/api/quiz-attempts", async (req, res) => {
+    try {
+      const data = insertQuizAttemptSchema.parse(req.body);
+      const attempt = await storage.recordQuizAttempt(data);
+      res.json(attempt);
+    } catch (error) {
+      res.status(400).json({ error: "Failed to record quiz attempt", details: error });
+    }
+  });
+
+  // Certificates
+  app.post("/api/certificates", async (req, res) => {
+    try {
+      const data = insertCertificateSchema.parse(req.body);
+      const cert = await storage.issueCertificate(data);
+      res.json(cert);
+    } catch (error) {
+      res.status(400).json({ error: "Failed to issue certificate", details: error });
+    }
+  });
+
   // Badge routes
   app.get("/api/user/:userId/badges", async (req, res) => {
     try {
@@ -193,6 +247,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(lessons);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch lessons" });
+    }
+  });
+
+  // Individual lesson route
+  app.get("/api/lessons/:lessonId", async (req, res) => {
+    try {
+      const lessonId = parseInt(req.params.lessonId);
+      const lesson = await storage.getLesson(lessonId);
+      
+      if (!lesson) {
+        return res.status(404).json({ error: "Lesson not found" });
+      }
+
+      res.json(lesson);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch lesson" });
+    }
+  });
+
+  // Get lesson progress for a user in a module
+  app.get("/api/user/:userId/module/:moduleId/lesson-progress", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId);
+      const moduleId = parseInt(req.params.moduleId);
+      const progress = await storage.getUserLessonProgressInModule(userId, moduleId);
+      res.json(progress);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch lesson progress" });
+    }
+  });
+
+  // Get progress for all modules for a user
+  app.get("/api/user/:userId/modules-progress", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId);
+      const progress = await storage.getUserModulesProgress(userId);
+      res.json(progress);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch modules progress" });
     }
   });
 

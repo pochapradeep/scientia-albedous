@@ -160,8 +160,8 @@ To become the leading gamified renewable energy learning platform, empowering st
 
 ## 🤝 Community Involvement
 
-### Open Source Contributions
-- [ ] Open source core components
+### Community Contributions
+- [ ] Release core components for community use (with proper licensing)
 - [ ] Community plugin system
 - [ ] Developer documentation
 - [ ] Contribution guidelines

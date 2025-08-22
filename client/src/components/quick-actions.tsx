@@ -55,20 +55,20 @@ export default function QuickActions({ currentModule, dailyChallenge, onNavigate
                 <div>
                   <h3 className="font-bold text-lg">Continue Learning</h3>
                   <p className="text-white/80 text-sm">
-                    {currentModule?.title || "Green Hydrogen Supply Chain"}
+                    {currentModule?.title || "Select a module to start learning"}
                   </p>
                 </div>
               </div>
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-white/80">Progress</span>
-                  <span className="text-sm font-semibold">{currentModule?.progress || 65}%</span>
+                  <span className="text-sm font-semibold">{currentModule?.progress || 0}%</span>
                 </div>
                 <div className="w-full bg-white/20 rounded-full h-2">
-                  <div 
-                    className="bg-white h-2 rounded-full transition-all duration-300" 
-                    style={{ width: `${currentModule?.progress || 65}%` }}
-                  ></div>
+                                  <div 
+                  className="bg-white h-2 rounded-full transition-all duration-300" 
+                  style={{ width: `${currentModule?.progress || 0}%` }}
+                ></div>
                 </div>
               </div>
               <Button 
@@ -95,7 +95,7 @@ export default function QuickActions({ currentModule, dailyChallenge, onNavigate
               
               <div className="bg-slate-50 rounded-lg p-4 mb-4">
                 <h4 className="font-semibold text-slate-900 mb-2">
-                  {dailyChallenge?.title || "Solar Panel Efficiency Quiz"}
+                  {dailyChallenge?.title || "Complete challenges to earn bonus points"}
                 </h4>
                 <p className="text-slate-600 text-sm mb-3">
                   {dailyChallenge?.description || "Test your knowledge about factors affecting solar panel performance."}

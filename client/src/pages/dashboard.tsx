@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/header";
 import HeroSection from "@/components/hero-section";
 import QuickActions from "@/components/quick-actions";
@@ -20,6 +20,15 @@ import { DashboardData } from "@/lib/types";
 
 export default function Dashboard() {
   const [activeSection, setActiveSection] = useState<'profile' | 'learn' | 'community' | 'events' | 'chatbot' | 'about'>('profile');
+
+  // Check for section query parameter on component mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const section = urlParams.get('section') as 'profile' | 'learn' | 'community' | 'events' | 'chatbot' | 'about';
+    if (section && ['profile', 'learn', 'community', 'events', 'chatbot', 'about'].includes(section)) {
+      setActiveSection(section);
+    }
+  }, []);
 
   // Get user ID from localStorage after login
   const user = JSON.parse(localStorage.getItem("user") || "{}");
