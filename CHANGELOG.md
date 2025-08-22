@@ -103,5 +103,5 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduc
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is proprietary software owned by SCIENTIA - Renewable Energy Learning Ecosystem. All rights reserved. See the [LICENSE](LICENSE) file for complete terms and conditions.
 
