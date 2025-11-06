@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Comprehensive documentation for GitHub collaboration
 - Environment configuration templates
 - Contributing guidelines and development workflow
+- Chatbot UI Revamp
+  - Redesigned chatbot interface with a modern, conversational layout for improved usability
+  - Improved Markdown support
+  - Enhanced user experience and consistent theme alignment
+- Message Feedback System
+  - Added thumbs up/down feedback for every chatbot message
+  - Optional text feedback via popover for detailed comments
+  - Integrated backend API for feedback logging and analytics
 
 ## [1.0.0] - 2025-01-29
 

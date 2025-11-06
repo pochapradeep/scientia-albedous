@@ -6,7 +6,7 @@ A comprehensive gamified renewable energy learning platform targeting high schoo
 
 - **Student Portal**: Interactive learning modules, achievements, leaderboards
 - **Industry Portal**: Talent pool management, workshops, partnerships
-- **AI Chatbot**: Hydro AI assistant for renewable energy topics
+- **AI Chatbot**: scientia.ai assistant for renewable energy topics
 - **Community System**: Public/private renewable energy groups
 - **Gamification**: Points, badges, progress tracking, competitions
 - **Multi-language Support**: English and other languages
@@ -155,6 +155,14 @@ npm run dev
 npm run build
 npm run start
 ```
+
+## 🆕 Recent Updates
+
+### Chatbot UI Revamp (November 2025)
+
+- Redesigned chatbot interface for a modern and intuitive experience.  
+- Introduced a new feedback system for every AI response (thumbs up/down with optional comments).  
+- Enhanced message rendering with improved markdown support for better readability.  
 
 ## 📄 License
 
